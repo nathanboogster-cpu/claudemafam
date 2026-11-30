@@ -57,6 +57,14 @@ export default function HomePage() {
               <Link href={PATHS.mobile} className="font-semibold text-terracotta-dark hover:underline">
                 Pampered Puppies At Your Door
               </Link>
+              , including mobile visits in{" "}
+              <Link href="/mobile-dog-cat-grooming-hesperia-ca" className="font-semibold text-terracotta-dark hover:underline">
+                Hesperia
+              </Link>{" "}
+              and{" "}
+              <Link href="/mobile-dog-cat-grooming-apple-valley-ca" className="font-semibold text-terracotta-dark hover:underline">
+                Apple Valley
+              </Link>
               . One-on-one attention from owner-groomer Ellen Flores Karikari,
               35+ years of hands-on experience, minimal cage time.
             </p>
