@@ -161,7 +161,23 @@ export default function HomePage() {
         <Eyebrow>Service Areas</Eyebrow>
         <h2 className="mt-1 font-display text-3xl font-extrabold text-ink sm:text-4xl">Mobile Grooming Near You</h2>
         <p className="mx-auto mt-3 max-w-2xl text-ink-soft">
-          Based in San Bruno, our van comes to homes across the northern Peninsula and southern and western San Francisco.
+          Based in{" "}
+          <Link href="/mobile-dog-grooming-san-bruno-ca/" className="font-semibold text-brand hover:underline">
+            San Bruno
+          </Link>
+          , our van comes to homes across the Peninsula, south to{" "}
+          <Link href="/mobile-dog-grooming-hillsborough-ca/" className="font-semibold text-brand hover:underline">
+            Hillsborough
+          </Link>{" "}
+          and{" "}
+          <Link href="/mobile-dog-grooming-foster-city-ca/" className="font-semibold text-brand hover:underline">
+            Foster City
+          </Link>
+          , and into{" "}
+          <Link href="/mobile-dog-grooming-san-francisco-ca/" className="font-semibold text-brand hover:underline">
+            southern and western San Francisco
+          </Link>
+          .
         </p>
         <AreaLinks className="mt-8 justify-center" />
         <p className="mt-6">
