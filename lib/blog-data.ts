@@ -397,6 +397,43 @@ export const blogPosts: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: "understanding-double-coats-why-deshedding-matters",
+    title: "Understanding Double Coats: Why Deshedding Matters for Huskies, Shepherds, and Similar Breeds",
+    description:
+      "How a double coat's two layers work, why shaving it down can backfire, and why regular deshedding is the better approach for these breeds.",
+    date: "2026-11-30",
+    category: "Grooming Tips",
+    excerpt:
+      "Double-coated breeds have two distinct layers of fur working together, and that difference changes how they should actually be groomed.",
+    relatedPath: PATHS.dog,
+    relatedLabel: "See our Dog Grooming services",
+    content: [
+      {
+        type: "paragraph",
+        text: "Breeds like Huskies, German Shepherds, Corgis, and Golden Retrievers all share something that changes how they should be groomed: a double coat. Unlike a single-coated breed, a double coat has two distinct layers working together, and treating it like a regular coat can do more harm than good.",
+      },
+      { type: "heading", text: "What makes a double coat different" },
+      {
+        type: "paragraph",
+        text: "The topcoat is made of longer guard hairs that repel dirt and moisture and shield skin from sun. Underneath it, the undercoat is dense and soft, trapping air close to the skin for insulation. That trapped air actually helps regulate temperature in both directions — it's not just a winter feature. Shaving a double coat down for summer is a common instinct, but it removes the very layer that helps keep a dog cool and protects their skin from sunburn.",
+      },
+      { type: "heading", text: "Why deshedding beats shaving" },
+      {
+        type: "list",
+        items: [
+          "Deshedding tools remove loose, dead undercoat without cutting or damaging the topcoat",
+          "Shaving a double coat can lead to uneven, patchy regrowth and removes natural sun protection",
+          "Regular brushing between grooms helps prevent matting where the two coat layers meet",
+          "Shedding season (typically spring and fall) calls for more frequent deshedding sessions than the rest of the year",
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "If you have a double-coated breed, it's worth asking your groomer specifically for deshedding rather than a shave-down — especially heading into summer, when the instinct to shave is strongest but the coat is doing the most work to keep your dog comfortable.",
+      },
+    ],
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
