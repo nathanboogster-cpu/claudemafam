@@ -1,5 +1,5 @@
 import { buildStats } from "@/lib/client-builds";
-import { offer, headlineResult, gbpCallsProof } from "@/lib/site-data";
+import { offer, headlineResult, clientResults } from "@/lib/site-data";
 import { CheckIcon, GlobeIcon, PawIcon, ChartIcon, StarIcon } from "./icons";
 import { Reveal } from "./Reveal";
 
@@ -17,7 +17,7 @@ export function trustPills(variant: "full" | "compact" = "full"): Pill[] {
   if (headlineResult) {
     pills.push({
       icon: ChartIcon,
-      text: `${gbpCallsProof.before.calls} → ${gbpCallsProof.after.calls} calls in a month, one client`,
+      text: `${clientResults[0].from} → ${clientResults[0].to} calls a month from Google, one groomer`,
       // The measured result is the pill that matters most, so it is the one in colour.
       highlight: true,
     });

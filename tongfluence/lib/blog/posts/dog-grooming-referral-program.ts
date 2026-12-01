@@ -10,7 +10,7 @@ import type { BlogPost } from "../types";
 export const post: BlogPost = {
   slug: "dog-grooming-referral-program",
   title: "Dog Grooming Referral Program Ideas That Bring Repeat Clients",
-  metaTitle: "Dog Grooming Referral Program Ideas That Bring Repeat Clients",
+  metaTitle: "Dog Grooming Referral Program Ideas for Repeat Clients",
   metaDescription:
     "Simple dog grooming referral program ideas: one reward, both sides, asked at pickup. The script, the card, how to track it, and the one rule never to break.",
   excerpt:

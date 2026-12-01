@@ -7,9 +7,11 @@ import { videoPath } from "@/lib/videos";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Section, SectionHeading, Eyebrow } from "@/components/Section";
 import { BookingCalendar } from "@/components/BookingCalendar";
+import { CalendarViewTracker } from "@/components/CalendarViewTracker";
+import { TrackedLink } from "@/components/TrackedLink";
 import { ExplainerVideo } from "@/components/ExplainerVideo";
 import { TrustPills } from "@/components/TrustPills";
-import { GbpCallsProof } from "@/components/GbpCallsProof";
+import { MeasuredResults } from "@/components/MeasuredResults";
 import { Testimonials } from "@/components/Testimonials";
 import { ProofStrip } from "@/components/ProofStrip";
 import { PricingCard } from "@/components/PricingCard";
@@ -119,7 +121,9 @@ export default function BookPage() {
           </div>
           <TrustPills variant="compact" animate={false} />
         </div>
-        <BookingCalendar />
+        <CalendarViewTracker>
+          <BookingCalendar />
+        </CalendarViewTracker>
         <ul className="mt-6 grid gap-x-6 gap-y-2 sm:grid-cols-2">
           {whatTheCallIs.map((item) => (
             <li key={item} className="flex gap-2.5 text-sm leading-relaxed text-tf-ink-soft">
@@ -131,12 +135,14 @@ export default function BookPage() {
         {business.publicContactEmail ? (
           <p className="mt-4 text-sm text-tf-ink-soft">
             Prefer email? Write to{" "}
-            <a
+            <TrackedLink
               href={`mailto:${business.publicContactEmail}`}
+              event="email_click"
+              location="book_email"
               className="font-medium text-tf-brown-dark underline underline-offset-4"
             >
               {business.publicContactEmail}
-            </a>
+            </TrackedLink>
             .
           </p>
         ) : null}
@@ -148,10 +154,10 @@ export default function BookPage() {
       {headlineResult ? (
         <Section width="narrow" className="py-14" labelledBy="measured" band>
           <Reveal>
-            <SectionHeading eyebrow="Measured" id="measured" title="3× more calls from Google," accent="in one month." />
+            <SectionHeading eyebrow="Measured" id="measured" title="What the work did," accent="client by client." />
           </Reveal>
           <div className="mt-8">
-            <GbpCallsProof location="book_proof" />
+            <MeasuredResults location="book_proof" />
           </div>
         </Section>
       ) : null}

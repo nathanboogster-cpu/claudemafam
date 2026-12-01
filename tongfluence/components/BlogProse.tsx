@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { BlogBlock } from "@/lib/blog/types";
-import { GbpCallsProof } from "./GbpCallsProof";
+import { MeasuredResults } from "./MeasuredResults";
 import { headlineResult } from "@/lib/site-data";
 
 // Renders a blog post's blocks. Text supports two inline marks, **bold** and
@@ -77,7 +77,7 @@ export function BlogBlocks({ blocks, location }: { blocks: BlogBlock[]; location
           case "proof":
             return headlineResult ? (
               <div key={i} className="mt-6">
-                <GbpCallsProof location={location} />
+                <MeasuredResults location={location} />
               </div>
             ) : null;
         }

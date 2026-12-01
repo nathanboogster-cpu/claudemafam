@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { TrackedLink } from "./TrackedLink";
 import { PATHS, business, offer, serviceNav, socialProfiles } from "@/lib/site-data";
 import { caseStudyBuilds } from "@/lib/client-builds";
 import { caseStudyPath } from "@/lib/site-data";
@@ -90,9 +91,9 @@ export function Footer() {
               </Link>
             </li>
             <li>
-              <Link href={PATHS.book} className="inline-block py-1.5 hover:text-tf-brown-dark">
+              <TrackedLink href={PATHS.book} event="book_call_click" location="footer" className="inline-block py-1.5 hover:text-tf-brown-dark">
                 Book a call
-              </Link>
+              </TrackedLink>
             </li>
             <li>
               <Link href={PATHS.resources} className="inline-block py-1.5 hover:text-tf-brown-dark">

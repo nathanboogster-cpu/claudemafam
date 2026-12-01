@@ -11,7 +11,7 @@ import { CaseStudyCard } from "@/components/CaseStudyCard";
 import { BuildTable } from "@/components/BuildTable";
 import { CtaBand } from "@/components/CtaBand";
 import { RelatedLinks } from "@/components/RelatedLinks";
-import { GbpCallsProof } from "@/components/GbpCallsProof";
+import { MeasuredResults } from "@/components/MeasuredResults";
 import { Testimonials } from "@/components/Testimonials";
 import { Reveal } from "@/components/Reveal";
 
@@ -62,12 +62,12 @@ export default function CaseStudiesPage() {
         <SectionHeading
           eyebrow="Measured"
           id="measured"
-          title="The one performance figure"
-          accent="we can show you"
-          intro="What the profile work did to one client's calls from Google, with the reports the numbers came from."
+          title="What the work did,"
+          accent="client by client"
+          intro="Calls, profile actions and booking clicks, each with its period and where the number came from."
         />
         <div className="mt-8">
-          <GbpCallsProof location="case_studies_measured" />
+          <MeasuredResults location="case_studies_measured" />
         </div>
       </Section>
 

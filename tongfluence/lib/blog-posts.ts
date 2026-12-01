@@ -18,10 +18,14 @@ import { post as mobile } from "./blog/posts/mobile-dog-grooming-marketing";
 import { post as startingOut } from "./blog/posts/how-to-get-dog-grooming-clients-starting-out";
 import { post as openings } from "./blog/posts/fill-last-minute-grooming-openings";
 import { post as referrals } from "./blog/posts/dog-grooming-referral-program";
+import { post as askForReviews } from "./blog/posts/how-to-ask-for-google-reviews-dog-grooming";
+import { post as websiteSigns } from "./blog/posts/signs-your-grooming-website-is-not-getting-calls";
 
 export type { BlogPost, BlogBlock, BlogSection } from "./blog/types";
 
 export const blogPosts: BlogPost[] = [
+  askForReviews,
+  websiteSigns,
   moreAppointments,
   bestService,
   ideas,

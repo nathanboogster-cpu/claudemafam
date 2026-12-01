@@ -29,6 +29,8 @@ export const EVENTS = {
   caseStudyView: "case_study_view",
   videoPlay: "video_play",
   videoComplete: "video_complete",
+  calendarView: "calendar_view",
+  emailClick: "email_click",
 } as const;
 
 export type TrackEventName = (typeof EVENTS)[keyof typeof EVENTS];

@@ -9,10 +9,14 @@ import { PageHero } from "@/components/PageHero";
 import { pageDogPhoto } from "@/lib/dog-photos";
 import { PricingCard } from "@/components/PricingCard";
 import { FaqBlock } from "@/components/FaqBlock";
+import { SourceNote } from "@/components/SourceNote";
+import { PageProof } from "@/components/PageProof";
+import { FromTheBlog } from "@/components/FromTheBlog";
+import { ObjectionAnswers } from "@/components/ObjectionAnswers";
 import { CtaBand } from "@/components/CtaBand";
 import { RelatedLinks } from "@/components/RelatedLinks";
 import { Checklist } from "@/components/Checklist";
-import { GbpCallsProof } from "@/components/GbpCallsProof";
+import { MeasuredResults } from "@/components/MeasuredResults";
 
 // SEARCH INTENT
 //   Primary query:    google business profile for dog groomers
@@ -119,6 +123,8 @@ export default function GbpPage() {
           </p>
         </AnswerBlock>
       </Section>
+
+      <PageProof page="gbp" />
 
       {/* ---------------------------------------------------------------- */}
       <Section width="narrow" className="py-12" labelledBy="categories">
@@ -300,18 +306,19 @@ export default function GbpPage() {
             </>
           }
         />
+        <SourceNote source="localRanking" className="mt-5" />
       </Section>
 
       <Section width="narrow" className="py-12" labelledBy="gbp-measured">
         <SectionHeading
           eyebrow="Measured"
           id="gbp-measured"
-          title="What the profile work did"
-          accent="to one client's calls"
-          intro="The month before we started on the profile, and the month after."
+          title="What the profile work did,"
+          accent="client by client"
+          intro="Calls and profile actions, as Google's own reports count them."
         />
         <div className="mt-8">
-          <GbpCallsProof location="gbp_measured" />
+          <MeasuredResults location="gbp_measured" />
         </div>
       </Section>
 
@@ -326,6 +333,8 @@ export default function GbpPage() {
         <PricingCard location="gbp" className="mt-8" />
       </Section>
 
+      <ObjectionAnswers id="gbp-objections" slugs={["i-already-show-up-on-google", "mobile-with-no-storefront"]} />
+
       <Section width="narrow" className="py-12">
         <FaqBlock
           items={faqItems}
@@ -334,6 +343,8 @@ export default function GbpPage() {
           headingId="gbp-faq"
         />
       </Section>
+
+      <FromTheBlog id="gbp-guides" slugs={["how-to-ask-for-google-reviews-dog-grooming", "how-to-get-dog-grooming-clients-starting-out"]} />
 
       <Section className="py-12">
         <RelatedLinks
