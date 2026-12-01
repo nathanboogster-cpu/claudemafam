@@ -43,7 +43,10 @@ export async function generateMetadata({ params }: { params: Promise<{ area: str
   const a = areaFromParam((await params).area);
   return pageMetadata({
     // Long city names drop "Grooming" from the brand to stay within 60 characters.
-    title: `Mobile Dog Grooming ${a.city}, CA | ${a.city.length > 15 ? "Sky Pet" : "Sky Pet Grooming"}`,
+    title:
+      "metaTitle" in a
+        ? a.metaTitle
+        : `Mobile Dog Grooming ${a.city}, CA | ${a.city.length > 15 ? "Sky Pet" : "Sky Pet Grooming"}`,
     description: description(a.city),
     path: a.slug,
   });

@@ -440,13 +440,16 @@ export const serviceAreas = [
   {
     city: "San Francisco",
     slug: "/mobile-dog-grooming-san-francisco-ca/",
+    // SF searches are mostly cat and general pet grooming (Search Console, Nov 2026),
+    // so this page's title names cats as well. Other area pages keep the default title.
+    metaTitle: "Mobile Dog & Cat Grooming in San Francisco | Sky Pet",
     zips: [],
     intro:
       "We groom in San Francisco's southern and western neighborhoods, the closest to the Peninsula: the Sunset, Parkside, Lakeshore, West Portal, St. Francis Wood, Ingleside, Glen Park and the Excelsior.",
     local: "Those neighborhoods are a short drive up I-280 or Skyline Boulevard from our San Bruno base.",
     nearby: ["daly-city", "brisbane", "pacifica"],
     drive: "about 9.5 miles to the Excelsior via US-101 N, roughly 20 minutes, and about 12 miles to the Sunset via I-280 N, roughly 25 minutes",
-    faqs: [{"question": "How far does the van travel to reach San Francisco?", "answer": "From San Bruno, where the van is based, it's about 9.5 miles to the Excelsior via US-101 N, roughly 20 minutes, and about 12 miles to the Sunset via I-280 N, roughly 25 minutes, according to Google Maps. Times vary with traffic."}, {"question": "Do you cover the whole city?", "answer": "We groom in San Francisco's southern and western neighborhoods, the ones closest to the Peninsula. If you're elsewhere in the city, call (415) 754-0813 and we'll tell you whether we can reach you."}],
+    faqs: [{"question": "How far does the van travel to reach San Francisco?", "answer": "From San Bruno, where the van is based, it's about 9.5 miles to the Excelsior via US-101 N, roughly 20 minutes, and about 12 miles to the Sunset via I-280 N, roughly 25 minutes, according to Google Maps. Times vary with traffic."}, {"question": "Do you groom cats in San Francisco?", "answer": "Yes. We offer cat grooming and bath-only cat baths in the Sunset, Parkside, Lakeshore, West Portal, St. Francis Wood, Ingleside, Glen Park and the Excelsior. The van parks at your home, so your cat skips the carrier ride and the salon, and is back inside as soon as the groom is done."}, {"question": "Do you cover the whole city?", "answer": "We groom in San Francisco's southern and western neighborhoods, the ones closest to the Peninsula. If you're elsewhere in the city, call (415) 754-0813 and we'll tell you whether we can reach you."}],
   },
 ] as const;
 
