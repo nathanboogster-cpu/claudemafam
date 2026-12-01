@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Eyebrow } from "@/components/Eyebrow";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { ReserveButton } from "@/components/CTAButton";
+import { CallButton, ReserveButton } from "@/components/CTAButton";
 import { StarIcon } from "@/components/icons";
 import { JsonLd, breadcrumbSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/metadata";
@@ -54,6 +54,7 @@ export default function ReviewsPage() {
             Read More on Yelp
           </a>
           <ReserveButton location="reviews_page" variant="primary" />
+          <CallButton location="reviews_page" variant="secondary" />
         </div>
       </section>
     </>

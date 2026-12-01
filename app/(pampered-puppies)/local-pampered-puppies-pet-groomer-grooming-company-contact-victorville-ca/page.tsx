@@ -4,6 +4,7 @@ import { CallButton, BookButton } from "@/components/CTAButton";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd, breadcrumbSchema } from "@/lib/schema";
 import { PhotoPlaceholder } from "@/components/PhotoPlaceholder";
+import { TrackedPhoneLink } from "@/components/TrackedPhoneLink";
 
 const pageUrl = `${SITE_URL}${PATHS.contact}`;
 
@@ -40,9 +41,9 @@ export default function ContactPage() {
               <ul className="mt-4 space-y-3 text-sm text-ink-soft">
                 <li>
                   <span className="block font-semibold text-ink">Phone</span>
-                  <a href={business.phoneHref} className="hover:text-terracotta-dark">
+                  <TrackedPhoneLink location="local_pampered_puppies_pet_groomer_grooming_company_contact_victorville_ca_phone_link" className="hover:text-terracotta-dark">
                     {business.phoneDisplay}
-                  </a>
+                  </TrackedPhoneLink>
                 </li>
                 <li>
                   <span className="block font-semibold text-ink">Email</span>

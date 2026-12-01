@@ -7,6 +7,7 @@ import { CheckIcon } from "@/components/icons";
 import { JsonLd, breadcrumbSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/metadata";
 import { business, hoursNote, temperamentTest, vaccinationRequirements, PATHS, SITE_URL } from "@/lib/site-data";
+import { TrackedPhoneLink } from "@/components/TrackedPhoneLink";
 
 export const metadata: Metadata = pageMetadata({
   title: "Reservations",
@@ -58,9 +59,9 @@ export default function ReservationsPage() {
 
         <div className="mt-10 rounded-3xl border border-bw-border bg-bw-cream-deep p-8 sm:p-10">
           <p className="text-sm font-semibold uppercase tracking-wide text-bw-red-dark">Call to Reserve</p>
-          <a href={business.phoneHref} className="mt-2 block font-bw-display text-4xl font-bold text-bw-ink hover:text-bw-red-dark">
+          <TrackedPhoneLink location="reservations_phone_link" className="mt-2 block font-bw-display text-4xl font-bold text-bw-ink hover:text-bw-red-dark">
             {business.phoneDisplay}
-          </a>
+          </TrackedPhoneLink>
           <p className="mt-1 text-sm text-bw-ink-soft">Also known as {business.phoneDisplayWags}</p>
           <CallButton location="reservations_page" variant="primary" className="mt-6" />
 

@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { HeartIcon, DogIcon, CatIcon } from "@/components/icons";
 import { business, hours, PATHS, serviceNav, areaNav } from "@/lib/site-data";
+import { TrackedPhoneLink } from "./TrackedPhoneLink";
 
 const companyLinks = [
   { label: "Home", href: PATHS.home },
@@ -84,9 +85,9 @@ export function Footer() {
           <h2 className="text-sm font-semibold uppercase tracking-wide text-sp-ink">Contact</h2>
           <ul className="mt-3 space-y-2 text-sm">
             <li>
-              <a href={business.phoneHref} className="hover:text-sp-purple-dark">
+              <TrackedPhoneLink location="footer_phone_link" className="hover:text-sp-purple-dark">
                 {business.phoneDisplay}
-              </a>
+              </TrackedPhoneLink>
             </li>
             <li>{business.addressFull}</li>
             <li>

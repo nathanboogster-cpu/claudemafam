@@ -8,6 +8,7 @@ import {
   serviceNav,
   areaNavLinks,
 } from "@/lib/site-data";
+import { TrackedPhoneLink } from "./TrackedPhoneLink";
 
 const companyLinks = [
   { label: "Home", href: PATHS.home },
@@ -92,9 +93,9 @@ export function Footer() {
           <h2 className="text-sm font-semibold uppercase tracking-wide text-ink">Contact</h2>
           <ul className="mt-3 space-y-2 text-sm">
             <li>
-              <a href={business.phoneHref} className="hover:text-terracotta-dark">
+              <TrackedPhoneLink location="footer_phone_link" className="hover:text-terracotta-dark">
                 {business.phoneDisplay}
-              </a>
+              </TrackedPhoneLink>
             </li>
             <li>
               <a href={`mailto:${business.email}`} className="hover:text-terracotta-dark break-all">

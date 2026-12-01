@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { SITE_URL } from "./site-data";
+import { fitTitle } from "./fit-title";
 
 const OG_IMAGE = "/images/og-image.jpg";
 
@@ -20,10 +21,11 @@ export function pageMetadata({
   titleTemplate?: false;
 }): Metadata {
   const url = `${SITE_URL}${path}`;
-  const fullTitle = titleTemplate === false ? title : `${title} | Bow Wags`;
+  // The title as it will be shown, fitted to about 60 characters.
+  const fullTitle = fitTitle(titleTemplate === false ? title.replace(/ \| Bow Wags$/, "") : title, ["Bow Wags"]);
 
   return {
-    title,
+    title: { absolute: fullTitle },
     description,
     alternates: { canonical: path },
     openGraph: {

@@ -6,6 +6,7 @@ import { StatBand } from "@/components/StatBand";
 import { JsonLd, breadcrumbSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/metadata";
 import { business, hours, PATHS, SITE_URL } from "@/lib/site-data";
+import { TrackedPhoneLink } from "@/components/TrackedPhoneLink";
 
 export const metadata: Metadata = pageMetadata({
   title: "Contact Us",
@@ -36,9 +37,9 @@ export default function ContactPage() {
 
         <div className="mt-10 rounded-3xl border border-sp-border bg-sp-cream-deep p-8 sm:p-10">
           <p className="text-sm font-semibold uppercase tracking-wide text-sp-purple-dark">Call to Schedule</p>
-          <a href={business.phoneHref} className="mt-2 block font-sp-display text-4xl font-bold text-sp-ink hover:text-sp-purple-dark">
+          <TrackedPhoneLink location="contact_phone_link" className="mt-2 block font-sp-display text-4xl font-bold text-sp-ink hover:text-sp-purple-dark">
             {business.phoneDisplay}
-          </a>
+          </TrackedPhoneLink>
           <CallButton location="contact_page" variant="primary" className="mt-6" />
 
           <div className="mt-8 grid gap-6 border-t border-sp-border pt-8 text-left sm:grid-cols-2">

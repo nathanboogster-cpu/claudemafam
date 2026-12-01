@@ -3,7 +3,15 @@ import { CallButton, BookButton } from "./CTAButton";
 import { Eyebrow } from "./Eyebrow";
 import { CheckIcon, StarIcon } from "./icons";
 
-export function VipMembership({ className = "" }: { className?: string }) {
+export function VipMembership({
+  className = "",
+  headingLevel = "h2",
+}: {
+  className?: string;
+  /** "h1" on the membership page itself, where this is the page's heading. */
+  headingLevel?: "h1" | "h2";
+}) {
+  const Heading = headingLevel;
   return (
     <section className={className}>
       <div className="mx-auto max-w-4xl overflow-hidden rounded-2xl border border-gold bg-gradient-to-br from-cream-deep to-terracotta-light/20 p-8 text-center shadow-sm sm:p-10">
@@ -13,9 +21,9 @@ export function VipMembership({ className = "" }: { className?: string }) {
           <StarIcon className="h-6 w-6" />
         </div>
         <Eyebrow className="mt-3">Membership</Eyebrow>
-        <h2 className="mt-1 font-display text-2xl font-bold text-ink sm:text-3xl">
+        <Heading className="mt-1 font-display text-2xl font-bold text-ink sm:text-3xl">
           {vipMembership.name}
-        </h2>
+        </Heading>
         <p className="mx-auto mt-3 max-w-xl text-ink-soft">
           Join for <strong className="text-ink">{vipMembership.price}</strong>{" "}
           and automatically unlock <strong className="text-ink">{vipMembership.discountPercent} off every service</strong>, every visit.

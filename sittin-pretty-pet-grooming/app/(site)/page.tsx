@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Eyebrow } from "@/components/Eyebrow";
 import { CallButton, SecondaryLinkButton } from "@/components/CTAButton";
 import { TrustBar } from "@/components/TrustBar";
@@ -236,6 +237,11 @@ export default function HomePage() {
           >
             Read Reviews on Google
           </a>
+          <p className="mt-5 text-sm text-white/80">
+            <Link href={PATHS.reviews} className="font-semibold text-white underline underline-offset-4 hover:text-sp-purple">
+              See what local pet owners say about us
+            </Link>
+          </p>
         </div>
       </section>
 
@@ -255,6 +261,17 @@ export default function HomePage() {
             <CallButton location="final_cta" variant="primary" />
             <SecondaryLinkButton location="final_cta" variant="secondary" label="View Services" href={PATHS.services} />
           </div>
+          <p className="mt-3 text-sm text-sp-ink-soft">
+            New here? Read{" "}
+            <Link href={PATHS.about} className="font-semibold text-sp-ink underline underline-offset-4 hover:text-sp-purple-dark">
+              about our Funkstown grooming salon
+            </Link>{" "}
+            or the{" "}
+            <Link href={PATHS.faq} className="font-semibold text-sp-ink underline underline-offset-4 hover:text-sp-purple-dark">
+              grooming questions we get asked most
+            </Link>
+            .
+          </p>
         </div>
       </section>
     </>

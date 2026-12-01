@@ -5,6 +5,7 @@ import { MobileNav } from "./MobileNav";
 import { MobileHeaderCall } from "./MobileHeaderCall";
 import { CallButton, ReserveButton } from "./CTAButton";
 import { NavDropdown } from "./NavDropdown";
+import { TrackedPhoneLink } from "./TrackedPhoneLink";
 
 export function Header() {
   return (
@@ -40,12 +41,11 @@ export function Header() {
         </nav>
 
         <div className="hidden lg:flex items-center gap-3 shrink-0">
-          <a
-            href={business.phoneHref}
+          <TrackedPhoneLink location="header_phone_link"
             className="hidden xl:inline text-sm font-semibold text-bw-ink-soft hover:text-bw-red-dark whitespace-nowrap"
           >
             {business.phoneDisplay}
-          </a>
+          </TrackedPhoneLink>
           <CallButton location="header" variant="ghost" className="px-4 py-2 text-sm" />
           <ReserveButton location="header" variant="primary" className="px-4 py-2 text-sm" />
         </div>

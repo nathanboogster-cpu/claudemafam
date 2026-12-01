@@ -16,6 +16,7 @@ import {
   SITE_URL,
   type GroomingServiceSlug,
 } from "@/lib/site-data";
+import { TrackedPhoneLink } from "@/components/TrackedPhoneLink";
 
 export function generateStaticParams() {
   return groomingServiceDetails.map((g) => ({ slug: g.slug }));
@@ -82,9 +83,9 @@ export default async function GroomingServicePage({
         <p className="mt-4 text-lg text-bw-ink-soft">{service.detail}</p>
         <div className="mt-6 rounded-2xl border border-bw-border bg-bw-cream-deep/60 p-4">
           <p className="text-sm font-semibold uppercase tracking-wide text-bw-ink-soft">Call for Grooming Rates &amp; Appointments</p>
-          <a href={business.phoneHref} className="mt-1 block font-bw-display text-3xl font-bold text-bw-ink hover:text-bw-red-dark">
+          <TrackedPhoneLink location="slug_phone_link" className="mt-1 block font-bw-display text-3xl font-bold text-bw-ink hover:text-bw-red-dark">
             {business.phoneDisplay}
-          </a>
+          </TrackedPhoneLink>
         </div>
         <div className="mt-6">
           <CallButton location={`grooming_${service.slug}`} variant="primary" label="Call to Book Grooming" />

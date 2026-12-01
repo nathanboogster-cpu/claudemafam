@@ -194,6 +194,10 @@ export default function HomePage() {
             <Link href={PATHS.faq} className="inline-flex min-h-[44px] items-center font-bold text-brand hover:underline">
               More questions →
             </Link>
+            <span aria-hidden="true" className="mx-3 text-ink-soft">·</span>
+            <Link href={PATHS.reviews} className="inline-flex min-h-[44px] items-center font-bold text-brand hover:underline">
+              Read reviews from pet owners →
+            </Link>
           </div>
         </div>
       </section>
