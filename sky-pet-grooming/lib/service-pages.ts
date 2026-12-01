@@ -97,8 +97,8 @@ export const servicePages: Record<ServiceKey, ServicePage> = {
     ],
   },
   "cat-grooming": {
-    h1: "Mobile Cat Grooming",
-    metaTitle: "Mobile Cat Grooming at Home, SF Peninsula | Sky Pet",
+    h1: "Mobile Cat Grooming in San Francisco & the Peninsula",
+    metaTitle: "Mobile Cat Grooming, San Francisco & Peninsula | Sky Pet",
     metaDescription:
       "Cat grooming and cat baths at your door, with no carrier and no car ride. Mobile cat grooming in San Francisco and on the Peninsula.",
     intro: [
@@ -116,6 +116,10 @@ export const servicePages: Record<ServiceKey, ServicePage> = {
         ],
       },
       {
+        h2: "Where We Groom Cats",
+        p: "Our van comes to homes in San Francisco's southern and western neighborhoods (the Sunset, Parkside, Lakeshore, West Portal, St. Francis Wood, Ingleside, Glen Park and the Excelsior) and across the Peninsula, from Daly City and South San Francisco down to San Mateo and Foster City. We're based in San Bruno. If you're not sure we reach your street, call (415) 754-0813 or ask when you book online.",
+      },
+      {
         h2: "Signs Your Cat Needs a Groom",
         list: [
           "Mats on the belly, armpits, behind the ears or around the back legs.",
@@ -129,6 +133,10 @@ export const servicePages: Record<ServiceKey, ServicePage> = {
       {
         question: "Do you groom cats as well as dogs?",
         answer: "Yes. We offer cat grooming and cat baths, at your door.",
+      },
+      {
+        question: "Do you groom cats in San Francisco?",
+        answer: "Yes, in the southern and western neighborhoods closest to the Peninsula, such as the Sunset, Parkside, West Portal and the Excelsior. The groom happens in our van, parked at your home.",
       },
       {
         question: "Should I cut out my cat's mats myself?",
