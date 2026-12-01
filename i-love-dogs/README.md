@@ -62,10 +62,12 @@ browser.
   identified by the agency: Theresa Pelletier (three photos) and groomer
   Jolie with Theresa (one). `og-image.jpg` is the 1200×630 share image.
 - Branding: `public/images/logo.png` is the client's logo. The palette in
-  `app/globals.css` is sampled from it (teal, paw yellow, lettering gray), and
-  headings use Montserrat (OFL, self-hosted in `app/fonts`) to echo its
-  lettering. Body text uses Inter, the same font as the Pampered Puppies
-  site, loaded the same way (`next/font/google`, self-hosted at build). `logo-mark.png`, `app/icon.png`, `app/apple-icon.png` and
+  `app/globals.css` is sampled from it (teal, paw yellow, lettering gray).
+  Fonts match the Pampered Puppies site, loaded the same way
+  (`next/font/google`, self-hosted at build): headings and FAQ questions in
+  Playfair Display, body text in Inter. Montserrat (OFL, self-hosted in
+  `app/fonts`) stays on the header's "I LOVE DOGS" lockup, eyebrow labels,
+  prices and stats to echo the logo's lettering. `logo-mark.png`, `app/icon.png`, `app/apple-icon.png` and
   `app/favicon.ico` are the dog-and-cat line art from the logo on its teal
   tile, with lines thickened slightly so they stay visible at small sizes.
 - `components/TownPageContent.tsx`: the template behind the eight town pages
@@ -77,17 +79,19 @@ browser.
   estimate from straight-line distance, not measured routes) with median
   household incomes at or above the Pennsylvania median. Income is a targeting
   criterion only and is never shown on the site.
-- `app/(site)/dog-grooming/[service]/`: six service pages (bath and blow dry,
-  haircuts and tidy-up trims, nail trims, ear cleaning, de-shedding and deep
-  conditioning, teeth brushing), from `servicePages` in `lib/site-data.ts`.
+- `app/(site)/dog-grooming/[service]/`: eight service pages (bath and blow
+  dry, haircuts and tidy-up trims, nail trims, ear cleaning, de-shedding and
+  deep conditioning, teeth brushing, puppy grooming, doodle grooming), from
+  `servicePages` in `lib/site-data.ts`.
   Each service is part of one or more packages and is never described as
   sold on its own, because no source says so; the page's starting price is
   the cheapest package that includes it. The current site, old site, Yelp,
   Google listing and directories list no other services.
-- `lib/blog-data.ts`, `app/(site)/blog/`: 13 posts. One per service area
+- `lib/blog-data.ts`, `app/(site)/blog/`: 14 posts. One per service area
   (Bryn Mawr and the eight towns), each on a different grooming topic, and
   one per service (Bath & Pamper, The Works, Full Spa Day, Pickup &
-  Delivery), which link to the deeper town posts. Posts use only verified
+  Delivery), which link to the deeper town posts, plus a second Radnor post
+  on a puppy's first groom. Posts use only verified
   business facts plus general grooming advice, and send health questions to
   a vet. Town pages and the Dog Grooming and Pickup pages link to their posts.
 - `next.config.ts`: `trailingSlash: true`, and the 301s from the old

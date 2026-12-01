@@ -7,7 +7,7 @@
 // performance, and saves 390x844 full-page screenshots to qa/. The
 // adversarial read is done by a person. Exits non-zero on any failure.
 import { chromium } from "playwright";
-import { mkdir } from "node:fs/promises";
+import { mkdir, readFile } from "node:fs/promises";
 
 const BASE = (process.env.QA_BASE ?? "http://localhost:3100").replace(/\/$/, "");
 const SITE = "https://www.ilovedogsgrooming.si";
@@ -23,6 +23,13 @@ const SERVICES = [...new Set([...groomingHub.matchAll(/href="(\/dog-grooming\/[a
 // Blog posts are discovered from the blog index, so new posts are covered automatically.
 const blogIndex = await (await fetch(`${BASE}/blog/`)).text();
 const POSTS = [...new Set([...blogIndex.matchAll(/href="(\/blog\/[a-z0-9-]+\/)"/g)].map((m) => m[1]))];
+// Expected counts come from the data files, so a missing page fails QA but
+// adding a service or post doesn't need a QA edit.
+const siteData = await readFile(new URL("../lib/site-data.ts", import.meta.url), "utf8");
+const blogData = await readFile(new URL("../lib/blog-data.ts", import.meta.url), "utf8");
+const servicesBlock = siteData.slice(siteData.indexOf("export const servicePages"));
+const EXPECTED_SERVICES = new Set([...servicesBlock.slice(0, servicesBlock.indexOf("\n];")).matchAll(/^    slug: "([a-z0-9-]+)"/gm)].map((m) => m[1]));
+const EXPECTED_POSTS = new Set([...blogData.matchAll(/^    slug: "([a-z0-9-]+)"/gm)].map((m) => m[1]));
 const PAGES = ["/", "/dog-grooming/", "/pickup-and-delivery/", "/service-area/", "/about/", "/faq/", "/contact/", "/gallery/", "/blog/", ...SERVICES, ...TOWNS, ...POSTS];
 const ALL = [...PAGES, "/404.html"];
 // Vercel Analytics serves its script at /_vercel/insights/* on Vercel only;
@@ -338,10 +345,12 @@ for (const p of ALL) {
   }
 }
 
-check("4-links", SERVICES.length === 6, `expected 6 service pages, found ${SERVICES.length}`);
+for (const slug of EXPECTED_SERVICES) check("4-links", SERVICES.includes(`/dog-grooming/${slug}/`), `service page /dog-grooming/${slug}/ not linked from the hub`);
+check("4-links", SERVICES.length === EXPECTED_SERVICES.size, `expected ${EXPECTED_SERVICES.size} service pages, found ${SERVICES.length}`);
 // Each service page shows a starting price from the published packages.
 for (const p of SERVICES) check("2-prices", /From \$(75|115|150)\b/.test(visibleText[p]), `${p} missing a package starting price`);
-check("4-links", POSTS.length === 13, `expected 13 blog posts (9 towns, 4 services), found ${POSTS.length}`);
+for (const slug of EXPECTED_POSTS) check("4-links", POSTS.includes(`/blog/${slug}/`), `blog post /blog/${slug}/ not linked from the blog index`);
+check("4-links", POSTS.length === EXPECTED_POSTS.size, `expected ${EXPECTED_POSTS.size} blog posts, found ${POSTS.length}`);
 
 // The award appears where it is meant to.
 for (const p of ["/", "/about/"]) check("1-accuracy", visibleText[p].includes("Best of Philly"), `${p} missing "Best of Philly"`);
