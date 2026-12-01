@@ -40,6 +40,8 @@ cheaper to avoid now than to fix with redirects later.
 | `/blog/how-to-get-dog-grooming-clients-starting-out` | how to get dog grooming clients | Informational, new business | First clients in order, without buying leads | GBP, reviews, website design, how-to-rank guide |
 | `/blog/fill-last-minute-grooming-openings` | how to fill last minute grooming openings | Informational, operational | Cancellation list, the text, reminders, deposits | More-appointments post, GBP, leads, website design |
 | `/blog/dog-grooming-referral-program` | dog grooming referral program | Informational, ideas | Referral rewards done simply; the referral/review line | Reviews, more-appointments post, GBP, leads |
+| `/blog/how-to-ask-for-google-reviews-dog-grooming` | how to ask for google reviews dog grooming | Informational, how-to | The moment, the words and the link, with Google's review rules cited. The do-it-yourself side of the review page | Reviews, GBP, referral post, how-to-rank guide |
+| `/blog/signs-your-grooming-website-is-not-getting-calls` | grooming website not getting calls | Informational, diagnostic | A ten-minute self-check against the site a groomer already has | Website design, leads, website examples, keywords |
 | `/about` | — (trust) | Navigational | Why the specialisation exists; the constraints we work under | Case studies, marketing, book |
 | `/testimonials` | — (trust) | Evaluation | Client messages quoted word for word with the original screenshots, and the one measured result | Case studies, book |
 | `/faq` | — (objections) | Pre-decision | Seven video answers to what groomers say before a call, then every written answer, grouped | Book |
@@ -163,3 +165,30 @@ Do **not** add a page a week. Do one evidence-based improvement at a time.
 Whenever a page is added, removed or re-pointed, **update the tables in
 this file in the same commit.** A stale intent map is how cannibalization
 gets back in.
+
+## Search Console review, December 2026
+
+Data: 1 Sept to 30 Nov 2026 (the site has been on this domain since late
+September). 10 clicks, 1,532 impressions, average position 33. No searches
+for the brand name. What the data changed:
+
+- **Buyer searches rank on the right page but deep.** "dog grooming
+  marketing" and "pet grooming marketing" land on `/dog-groomer-marketing`
+  at position 55 to 65; "dog grooming seo" and "seo for pet groomers" land
+  on `/dog-groomer-seo` at 78 to 89. No new pages were built for these. The
+  pages got a heading that says the search in plain words, a measured
+  figure, a client message, plain-text answers and source links.
+- **"pet grooming business website" ranks the examples guide, not the
+  service page.** `/dog-groomer-website-design` had no keyword in its H1.
+  It now opens "Websites for dog groomers".
+- **Pages just off page one get one link from the homepage.** The keywords
+  guide (451 impressions, position 19), the marketing ideas post, the
+  website examples guide, the how-to-rank guide, the cost post and the
+  more-appointments post each have one descriptive in-body link from `/`.
+- **Every blog post now has a link back from its service page**
+  (`FromTheBlog`), and `/resources` links up to all six service pages.
+- **Not built, on purpose:** "text marketing for dog groomers" and "grooming
+  software reviews" get impressions, but neither is something we sell.
+
+Measured results now lead with the grooming clients. The 24 → 77 calls
+figure is SurePool's, a pool company, and is labelled that way everywhere.

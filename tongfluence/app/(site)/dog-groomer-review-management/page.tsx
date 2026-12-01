@@ -9,6 +9,10 @@ import { PageHero } from "@/components/PageHero";
 import { pageDogPhoto } from "@/lib/dog-photos";
 import { PricingCard } from "@/components/PricingCard";
 import { FaqBlock } from "@/components/FaqBlock";
+import { SourceNote } from "@/components/SourceNote";
+import { PageProof } from "@/components/PageProof";
+import { FromTheBlog } from "@/components/FromTheBlog";
+import { ObjectionAnswers } from "@/components/ObjectionAnswers";
 import { CtaBand } from "@/components/CtaBand";
 import { RelatedLinks } from "@/components/RelatedLinks";
 import { Checklist } from "@/components/Checklist";
@@ -25,7 +29,8 @@ import { Checklist } from "@/components/Checklist";
 //                     review gating, or suggest incentives. Those are the
 //                     three things Google prohibits and competitors sell.
 export const metadata: Metadata = pageMetadata({
-  title: "Dog Groomer Review Management",
+  title: "Get More Google Reviews for Your Grooming Business",
+  titleTemplate: false,
   description:
     "A simple way for dog groomers to get new Google reviews after every visit: how to ask, when to ask, how to reply, and the shortcuts that get you in trouble.",
   path: PATHS.reviews,
@@ -93,8 +98,8 @@ export default function ReviewManagementPage() {
 
       <PageHero
         eyebrow="Reviews & reputation"
-        title="You see dozens of happy customers a week."
-        accent="Almost none of them are asked."
+        title="More Google reviews for your grooming business,"
+        accent="without scripting a single one."
         intro={
           <>
             Grooming has an edge almost no other local business has. You hand the customer a happy,
@@ -120,6 +125,8 @@ export default function ReviewManagementPage() {
         </AnswerBlock>
       </Section>
 
+      <PageProof page="reviews" />
+
       {/* ---------------------------------------------------------------- */}
       <Section width="narrow" className="py-12" labelledBy="why">
         <SectionHeading
@@ -144,6 +151,7 @@ export default function ReviewManagementPage() {
             So reviews are not a project you finish. They are a habit you either have or do not have.
           </p>
         </div>
+        <SourceNote source="localRanking" className="mt-5" />
       </Section>
 
       {/* ---------------------------------------------------------------- */}
@@ -186,6 +194,7 @@ export default function ReviewManagementPage() {
           review link where it needs to be. And we check the profile each month to see whether it is still
           happening. The asking has to be you. It works because it is you.
         </p>
+        <SourceNote source="getReviews" className="mt-5" />
       </Section>
 
       {/* ---------------------------------------------------------------- */}
@@ -226,6 +235,7 @@ export default function ReviewManagementPage() {
             . Then we quote them on your site, with a link to where they came from.
           </p>
         </div>
+        <SourceNote source="reviewPolicy" className="mt-5" />
       </Section>
 
       <Section width="narrow" className="py-12" labelledBy="reviews-offer">
@@ -238,9 +248,13 @@ export default function ReviewManagementPage() {
         <PricingCard location="reviews" className="mt-8" />
       </Section>
 
+      <ObjectionAnswers id="reviews-objections" slugs={["i-get-all-my-clients-from-referrals", "what-if-i-get-too-busy"]} />
+
       <Section width="narrow" className="py-12">
         <FaqBlock items={faqItems} eyebrow="FAQ" title="Common questions" headingId="reviews-faq" />
       </Section>
+
+      <FromTheBlog id="reviews-guides" slugs={["how-to-ask-for-google-reviews-dog-grooming", "dog-grooming-referral-program"]} />
 
       <Section className="py-12">
         <RelatedLinks

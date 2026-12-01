@@ -35,6 +35,20 @@ const faqSlugs: Record<string, string> = {
   gx15ov061y: "paid-for-marketing-before",
 };
 
+// The <title> for each watch page, kept under 60 characters. The H1 and the
+// VideoObject name stay the full question, exactly as the video is titled.
+const shortTitles: Record<string, string> = {
+  "how-tongfluence-works": "How We Get 2-3X More Dog Grooming Appointments (Video)",
+  "not-sure-if-i-need-this": "Not Sure You Need Marketing? A Groomer's Video Answer",
+  "mobile-with-no-storefront": "Mobile Groomer With No Storefront? Video Answer",
+  "i-already-show-up-on-google": "“I Already Show Up on Google.” Video Answer",
+  "what-if-i-get-too-busy": "“What If I Get Too Busy?” Video Answer",
+  "my-calendar-is-already-full": "“My Calendar's Already Full.” Video Answer",
+  "i-get-all-my-clients-from-referrals": "“I Get All My Clients From Referrals.” Video Answer",
+  "paid-for-marketing-before": "“I've Paid for Marketing Before.” Video Answer",
+};
+export const videoTitle = (v: WatchVideo) => shortTitles[v.slug] ?? `${v.name} (video)`;
+
 export const faqVideoDescription = (question: string) =>
   `Tongfluence’s answer to a grooming business owner who says: “${question}”`;
 

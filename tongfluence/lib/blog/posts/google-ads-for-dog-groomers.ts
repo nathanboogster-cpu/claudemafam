@@ -11,7 +11,7 @@ import type { BlogPost } from "../types";
 export const post: BlogPost = {
   slug: "google-ads-for-dog-groomers",
   title: "Google Ads for Dog Groomers: Local Services Ads vs Search Ads",
-  metaTitle: "Google Ads for Dog Groomers: Local Services Ads vs Search Ads",
+  metaTitle: "Google Ads for Dog Groomers: Local Services vs Search Ads",
   metaDescription:
     "The two kinds of Google ads a dog groomer can run, how each is paid for, which one fits a grooming business, and what to have in place before you spend a dollar.",
   excerpt:

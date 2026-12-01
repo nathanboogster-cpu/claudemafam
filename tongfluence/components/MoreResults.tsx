@@ -23,12 +23,21 @@ function BigValue({ value }: { value: string }) {
   );
 }
 
-export function MoreResults({ location }: { location: string }) {
+export function MoreResults({
+  location,
+  heading,
+  className = "mt-8",
+}: {
+  location: string;
+  /** Overrides the label above the tiles. */
+  heading?: string;
+  className?: string;
+}) {
   const r = moreResults;
   if (!r.items.length) return null;
   return (
-    <figure className="m-0 mt-8" data-location={location}>
-      <p className="tf-caps text-xs text-tf-brown">{r.heading}</p>
+    <figure className={`m-0 ${className}`} data-location={location}>
+      <p className="tf-caps text-xs text-tf-brown">{heading ?? r.heading}</p>
       <div className="mt-3 grid gap-3 sm:grid-cols-2">
         {r.items.map((t, i) => (
           <Reveal key={t.slug} delay={i * 90} className="tf-glow rounded-xl border border-tf-border bg-tf-card p-6">

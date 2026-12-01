@@ -9,10 +9,13 @@ import { PageHero } from "@/components/PageHero";
 import { pageDogPhoto } from "@/lib/dog-photos";
 import { PricingCard } from "@/components/PricingCard";
 import { FaqBlock } from "@/components/FaqBlock";
+import { PageProof } from "@/components/PageProof";
+import { FromTheBlog } from "@/components/FromTheBlog";
+import { ObjectionAnswers } from "@/components/ObjectionAnswers";
 import { CtaBand } from "@/components/CtaBand";
 import { RelatedLinks } from "@/components/RelatedLinks";
 import { ComparisonTable } from "@/components/ComparisonTable";
-import { GbpCallsProof } from "@/components/GbpCallsProof";
+import { MeasuredResults } from "@/components/MeasuredResults";
 
 // SEARCH INTENT
 //   Primary query:    dog grooming lead generation
@@ -86,8 +89,8 @@ export default function LeadGenerationPage() {
 
       <PageHero
         eyebrow="Lead generation"
-        title="Traffic is not the goal."
-        accent="A full book is."
+        title="Dog grooming lead generation:"
+        accent="a full book, not just traffic."
         intro={
           <>
             You can triple a grooming website&rsquo;s visitors and book no extra appointments. This page is
@@ -112,6 +115,8 @@ export default function LeadGenerationPage() {
           </p>
         </AnswerBlock>
       </Section>
+
+      <PageProof page="leadGeneration" />
 
       {/* ---------------------------------------------------------------- */}
       <Section width="narrow" className="py-12" labelledBy="path">
@@ -273,10 +278,10 @@ export default function LeadGenerationPage() {
           id="leads-measured"
           title="What more calls"
           accent="looks like when it is real"
-          intro="Calls are the first number in that table that is really about the business. Here it is for one client, before and after."
+          intro="Calls and booking clicks are the first numbers in that table that are really about the business. Here they are, client by client."
         />
         <div className="mt-8">
-          <GbpCallsProof location="leads_measured" />
+          <MeasuredResults location="leads_measured" />
         </div>
       </Section>
 
@@ -290,9 +295,13 @@ export default function LeadGenerationPage() {
         <PricingCard location="lead_generation" className="mt-8" />
       </Section>
 
+      <ObjectionAnswers id="leadgeneration-objections" slugs={["my-calendar-is-already-full", "what-if-i-get-too-busy"]} />
+
       <Section width="narrow" className="py-12">
         <FaqBlock items={faqItems} eyebrow="FAQ" title="Common questions" headingId="leads-faq" />
       </Section>
+
+      <FromTheBlog id="leads-guides" slugs={["how-to-get-more-dog-grooming-appointments", "fill-last-minute-grooming-openings", "signs-your-grooming-website-is-not-getting-calls"]} />
 
       <Section className="py-12">
         <RelatedLinks

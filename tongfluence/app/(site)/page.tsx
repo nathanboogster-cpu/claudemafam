@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { pageMetadata } from "@/lib/metadata";
-import { PATHS, offer, faqs, audienceTypes, business, explainerVideo, headlineResult } from "@/lib/site-data";
+import { PATHS, offer, faqs, audienceTypes, business, explainerVideo, headlineResult, resourcePath } from "@/lib/site-data";
+import { blogPath } from "@/lib/blog-posts";
 import { caseStudyBuilds, buildStats } from "@/lib/client-builds";
 import { JsonLd, faqSchema, serviceSchema, videoSchema } from "@/lib/schema";
 import { Section, SectionHeading, Eyebrow } from "@/components/Section";
 import { BookCallButton, SecondaryCTA } from "@/components/CTAButton";
 import { ProofStrip } from "@/components/ProofStrip";
-import { GbpCallsProof } from "@/components/GbpCallsProof";
-import { MoreResults } from "@/components/MoreResults";
+import { MeasuredResults } from "@/components/MeasuredResults";
 import { ResultsRail } from "@/components/ResultsRail";
 import { HeroResultChip } from "@/components/HeroResultChip";
 import { PawTrail } from "@/components/PawTrail";
@@ -24,7 +24,7 @@ import { PricingCard } from "@/components/PricingCard";
 import { CaseStudyCard } from "@/components/CaseStudyCard";
 import { FaqBlock } from "@/components/FaqBlock";
 import { CtaBand } from "@/components/CtaBand";
-import { SearchIcon, MapPinIcon, StarIcon, ChartIcon, CheckIcon, CrossIcon, ScissorsIcon, GlobeIcon, PawIcon } from "@/components/icons";
+import { ArrowRightIcon, SearchIcon, MapPinIcon, StarIcon, ChartIcon, CheckIcon, CrossIcon, ScissorsIcon, GlobeIcon, PawIcon } from "@/components/icons";
 
 // SEARCH INTENT
 //   Primary query:    dog groomer marketing
@@ -69,6 +69,47 @@ const howItWorks = [
 // The H1 rises in one word at a time. The words are plain text in the HTML,
 // in order, so the heading reads the same to a crawler or a screen reader.
 const h1Lead = ["The", "dog", "grooming", "marketing", "agency"];
+
+// One in-body link from the homepage to each guide that Search Console shows
+// between positions 4 and 25 (Sept–Nov 2026), in order of impressions.
+const homeGuides = [
+  {
+    href: resourcePath("dog-grooming-seo-keywords"),
+    kind: "Guide",
+    label: "Dog grooming keywords: what pet owners search for",
+    note: "Six groups of searches, and the page each one needs.",
+  },
+  {
+    href: blogPath("dog-grooming-marketing-ideas"),
+    kind: "Blog",
+    label: "17 dog grooming marketing and advertising ideas",
+    note: "Ranked by booked appointments, not likes.",
+  },
+  {
+    href: resourcePath("dog-grooming-website-examples"),
+    kind: "First-party data",
+    label: "Dog grooming website examples",
+    note: "Seven real grooming sites, and what is inside them.",
+  },
+  {
+    href: resourcePath("how-to-rank-dog-grooming-business-on-google"),
+    kind: "Guide",
+    label: "How to rank a dog grooming business on Google",
+    note: "Nine steps, in the order we would do them.",
+  },
+  {
+    href: blogPath("dog-groomer-marketing-cost"),
+    kind: "Blog",
+    label: "What dog groomer marketing costs",
+    note: "Five pricing models, and cost per booked appointment.",
+  },
+  {
+    href: blogPath("how-to-get-more-dog-grooming-appointments"),
+    kind: "Blog",
+    label: "How to get more dog grooming appointments",
+    note: "Nine things that work, in order.",
+  },
+];
 
 const specialisation = [
   {
@@ -200,11 +241,16 @@ export default function HomePage() {
       {headlineResult ? (
         <Section width="narrow" className="pt-14 pb-16" labelledBy="measured">
           <Reveal>
-            <SectionHeading eyebrow="Measured" id="measured" title="3× more calls from Google," accent="in one month." />
+            <SectionHeading
+              eyebrow="Measured"
+              id="measured"
+              title="What the work did,"
+              accent="client by client."
+              intro="Calls, profile actions and booking clicks. Each one has its period and where the number came from."
+            />
           </Reveal>
           <div className="mt-8">
-            <GbpCallsProof location="home_walkthrough" />
-            <MoreResults location="home_more_results" />
+            <MeasuredResults location="home_measured" />
           </div>
         </Section>
       ) : null}
@@ -463,6 +509,40 @@ export default function HomePage() {
           />
         </Reveal>
         <PricingCard location="home" className="mt-8" />
+      </Section>
+
+      {/* ---------------------------------------------------------------- */}
+      {/* 7b. FREE GUIDES — one descriptive link from the homepage to each     */}
+      {/* guide that Search Console shows just off page one.                */}
+      {/* ---------------------------------------------------------------- */}
+      <Section className="py-14" labelledBy="guides">
+        <Reveal>
+          <SectionHeading
+            eyebrow="Free guides"
+            id="guides"
+            title="Rather do it yourself?"
+            accent="Start here."
+            intro="Written from the grooming sites we have built. Nothing is held back to make you call."
+          />
+        </Reveal>
+        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {homeGuides.map((g, i) => (
+            <Reveal as="li" key={g.href} delay={i * 70}>
+              <Link
+                href={g.href}
+                className="tf-glow tf-lift group flex h-full flex-col rounded-xl border border-tf-border bg-tf-card p-5 hover:border-tf-brown"
+              >
+                <span className="tf-caps text-xs text-tf-brown">{g.kind}</span>
+                <span className="mt-2 font-tf-display text-lg font-bold leading-snug text-tf-ink">{g.label}</span>
+                <span className="mt-1.5 flex-1 text-sm leading-relaxed text-tf-ink-soft">{g.note}</span>
+                <span className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-tf-brown-dark">
+                  Read it
+                  <ArrowRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                </span>
+              </Link>
+            </Reveal>
+          ))}
+        </ul>
       </Section>
 
       {/* ---------------------------------------------------------------- */}

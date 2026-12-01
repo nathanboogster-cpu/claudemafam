@@ -10,6 +10,10 @@ import { PageHero } from "@/components/PageHero";
 import { pageDogPhoto } from "@/lib/dog-photos";
 import { PricingCard } from "@/components/PricingCard";
 import { FaqBlock } from "@/components/FaqBlock";
+import { SourceNote } from "@/components/SourceNote";
+import { PageProof } from "@/components/PageProof";
+import { FromTheBlog } from "@/components/FromTheBlog";
+import { ObjectionAnswers } from "@/components/ObjectionAnswers";
 import { CtaBand } from "@/components/CtaBand";
 import { RelatedLinks } from "@/components/RelatedLinks";
 import { Checklist } from "@/components/Checklist";
@@ -128,6 +132,8 @@ export default function DogGroomerSeoPage() {
         </AnswerBlock>
       </Section>
 
+      <PageProof page="seo" />
+
       {/* ---------------------------------------------------------------- */}
       <Section width="narrow" className="py-12" labelledBy="two-systems">
         <SectionHeading eyebrow="The two systems" id="two-systems" title="The map and the search results" accent="are not the same game" />
@@ -178,6 +184,7 @@ export default function DogGroomerSeoPage() {
             a different site than a salon serving one.
           </p>
         </div>
+        <SourceNote source="localRanking" className="mt-5" />
       </Section>
 
       {/* ---------------------------------------------------------------- */}
@@ -355,9 +362,13 @@ export default function DogGroomerSeoPage() {
         <PricingCard location="seo" className="mt-8" />
       </Section>
 
+      <ObjectionAnswers id="seo-objections" slugs={["i-already-show-up-on-google", "my-calendar-is-already-full"]} />
+
       <Section width="narrow" className="py-12">
         <FaqBlock items={faqItems} eyebrow="FAQ" title="Common questions" headingId="seo-faq" />
       </Section>
+
+      <FromTheBlog id="seo-guides" slugs={["how-to-get-dog-grooming-clients-starting-out", "mobile-dog-grooming-marketing"]} />
 
       <Section className="py-12">
         <RelatedLinks

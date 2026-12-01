@@ -340,10 +340,14 @@ export type HeadlineResult = {
 export const gbpCallsProof = {
   metric: "Calls made from your Business Profile",
   source: "Google Business Profile → Performance → Calls",
-  // Carlos has agreed to be named. He is a Tongfluence client from before the
-  // builds catalogued in lib/client-builds.ts, which is why he is not in that
-  // table — the table counts websites built in this repo, and his was not.
+  // Carlos has agreed to be named. He runs SurePool, a pool company, not a
+  // grooming business, which is why he is not in lib/client-builds.ts. The
+  // result stays on the site because both Google reports are attached, but it
+  // is labelled as a pool company wherever it appears, and the grooming
+  // clients' results are shown ahead of it.
   clientName: "Carlos",
+  clientBusiness: "SurePool",
+  clientTrade: "a pool company",
   // Appointments actually booked, as reported from his booking software. This
   // is the number the video title is about, so it matters more than calls —
   // and it is held to the same standard. `period` is required before it
@@ -353,8 +357,11 @@ export const gbpCallsProof = {
     count: 23,
     approximate: true,
     source: "MoeGo (the client's booking and scheduling software)",
-    // The same window as the calls figure.
-    period: "in March 2026",
+    // Left empty on purpose, so the tile does not render. MoeGo is booking
+    // software for pet groomers, and this result is a pool company's, so the
+    // figure cannot be shown under it until the owner confirms where it came
+    // from. Restore "in March 2026" to show it again.
+    period: "" as string,
   },
   before: { label: "February 2026", calls: 24, days: 28, image: "/images/proof/gbp-calls-february-2026.jpg" },
   after: { label: "March 2026", calls: 77, days: 31, image: "/images/proof/gbp-calls-march-2026.jpg" },
@@ -409,17 +416,18 @@ export const moreResults = {
 // ---------------------------------------------------------------------------
 // CLIENT RESULTS, AT A GLANCE — the before → after figures shown where there
 // is only room for one line: the chip on the hero video and the cards on the
-// closing band. Nothing new is claimed here. Carlos is read from
-// gbpCallsProof above; the other two repeat the first results line of their
-// build in lib/client-builds.ts, and must be changed together with it.
+// closing band. Nothing new is claimed here. The two grooming clients come
+// first and repeat the first results line of their build in
+// lib/client-builds.ts (change them together). SurePool is read from
+// gbpCallsProof above and is always labelled as a pool company.
 // ---------------------------------------------------------------------------
 export const clientResults = [
   {
-    client: "Carlos",
-    metric: "Calls from Google",
-    from: String(gbpCallsProof.before.calls),
-    to: String(gbpCallsProof.after.calls),
-    note: "one client, in one month",
+    client: "Bark and Bork",
+    metric: "Calls / month from Google",
+    from: "0",
+    to: "~11",
+    note: "Bark and Bork, Jun → Oct 2026",
   },
   {
     client: "Pet Spa Luxe",
@@ -429,11 +437,11 @@ export const clientResults = [
     note: "Pet Spa Luxe, Jun → Oct 2026",
   },
   {
-    client: "Bark and Bork",
-    metric: "Calls / month from Google",
-    from: "0",
-    to: "~11",
-    note: "Bark and Bork, Jun → Oct 2026",
+    client: "SurePool",
+    metric: "Calls from Google",
+    from: String(gbpCallsProof.before.calls),
+    to: String(gbpCallsProof.after.calls),
+    note: "SurePool, a pool company, in one month",
   },
 ];
 
@@ -448,13 +456,13 @@ export const resultsRail = {
   heading: "Results first",
   items: [
     {
-      value: Number(gbpCallsProof.multiple.toFixed(1)),
-      decimals: 1,
-      prefix: "",
-      suffix: "×",
-      unit: "",
-      label: "the calls from Google, in one month",
-      client: "Carlos · Feb → Mar 2026",
+      value: 11,
+      decimals: 0,
+      prefix: "~",
+      suffix: "",
+      unit: "/ mo",
+      label: "calls from Google, up from 0",
+      client: "Bark and Bork · Jun → Oct 2026",
     },
     {
       value: 17,
@@ -466,15 +474,6 @@ export const resultsRail = {
       client: "Pet Spa Luxe · Jun → Oct 2026",
     },
     {
-      value: 11,
-      decimals: 0,
-      prefix: "~",
-      suffix: "",
-      unit: "/ mo",
-      label: "calls from Google, up from 0",
-      client: "Bark and Bork · Jun → Oct 2026",
-    },
-    {
       value: 391,
       decimals: 0,
       prefix: "",
@@ -483,18 +482,177 @@ export const resultsRail = {
       label: "call & booking clicks since click tracking began",
       client: "Pet Spa Luxe · on-site tracking",
     },
+    {
+      value: Number(gbpCallsProof.multiple.toFixed(1)),
+      decimals: 1,
+      prefix: "",
+      suffix: "×",
+      unit: "",
+      label: "the calls from Google, in one month",
+      client: "SurePool, a pool company · Feb → Mar 2026",
+    },
   ],
-  note: "Each figure is one client, read from Google Business Profile reports or on-site click tracking. Clicks are taps on Call/Book buttons, not confirmed bookings.",
+  note: "Each figure is one client, read from Google Business Profile reports or on-site click tracking. The first three are grooming businesses. SurePool is a pool company. Clicks are taps on Call/Book buttons, not confirmed bookings.",
 };
+
+// ---------------------------------------------------------------------------
+// SOURCES — Google's own pages, cited wherever the site states how Google
+// works. Each URL was checked against Google's help centre on 2026-12-01.
+// ---------------------------------------------------------------------------
+export const SOURCES = {
+  localRanking: {
+    label: "Google: Tips to improve your local ranking",
+    href: "https://support.google.com/business/answer/7091",
+  },
+  reviewPolicy: {
+    label: "Google: Prohibited and restricted content (reviews)",
+    href: "https://support.google.com/contributionpolicy/answer/7400114",
+  },
+  getReviews: {
+    label: "Google: Tips to get more reviews",
+    href: "https://support.google.com/business/answer/3474122",
+  },
+  representing: {
+    label: "Google: Guidelines for representing your business",
+    href: "https://support.google.com/business/answer/3038177",
+  },
+} as const;
+
+// ---------------------------------------------------------------------------
+// PROOF ON EACH MONEY PAGE — one measured figure with its period and source,
+// and one client message with a first name and a town. Every figure repeats
+// a results line in lib/client-builds.ts word for word (change them
+// together); `quote` is an index into `testimonials` above. The review page
+// has no figure: review counts have not been measured yet, so none is shown.
+// ---------------------------------------------------------------------------
+export type PageProofKey = "marketing" | "seo" | "websiteDesign" | "gbp" | "reviews" | "leadGeneration";
+
+export const pageProof: Record<
+  PageProofKey,
+  { figure: { value: string; label: string; build: string; period: string; source: string } | null; quote: number }
+> = {
+  marketing: {
+    figure: {
+      value: "0 → ~11",
+      label: "calls a month from Google",
+      build: "bark-and-bork-mobile-pet-spa",
+      period: "Jun → Oct 2026",
+      source: "Google Business Profile Performance",
+    },
+    quote: 1,
+  },
+  seo: {
+    figure: {
+      value: "30 calls",
+      label: "and 113 profile actions from Google",
+      build: "bark-and-bork-mobile-pet-spa",
+      period: "Jun–Nov 2026",
+      source: "Google Business Profile Performance",
+    },
+    quote: 2,
+  },
+  websiteDesign: {
+    figure: {
+      value: "391",
+      label: "call & booking clicks from the website since click tracking began",
+      build: "pet-spa-luxe",
+      period: "to Nov 27, 2026",
+      source: "On-site click tracking. Taps on Call/Book buttons, not confirmed bookings",
+    },
+    quote: 0,
+  },
+  gbp: {
+    figure: {
+      value: "~2 → ~17",
+      label: "Google profile actions a month",
+      build: "pet-spa-luxe",
+      period: "Jun → Oct 2026",
+      source: "Google Business Profile Performance",
+    },
+    quote: 1,
+  },
+  reviews: { figure: null, quote: 0 },
+  leadGeneration: {
+    figure: {
+      value: "90",
+      label: "call & booking clicks from the website in 30 days (16 call · 74 book)",
+      build: "pet-spa-luxe",
+      period: "30 days to Nov 27, 2026",
+      source: "On-site click tracking. Taps on Call/Book buttons, not confirmed bookings",
+    },
+    quote: 2,
+  },
+};
+
+// ---------------------------------------------------------------------------
+// WHAT GROOMERS SAY FIRST — the objections from the pre-call videos, answered
+// in plain text so the answer is on the page and not only in a video. `slug`
+// is the watch page for the matching video (lib/videos.ts). The answers are
+// written from the offer as published on this site (price, no contract, what
+// is built, what is measured) and, where one exists, from the written answer
+// already published in `objections` below. They are not transcripts of the
+// videos.
+// ---------------------------------------------------------------------------
+export const preCallAnswers: { slug: string; question: string; answer: string[] }[] = [
+  {
+    slug: "i-get-all-my-clients-from-referrals",
+    question: "I already get all my clients from referrals.",
+    answer: [
+      "Good. Referred clients are the best ones you have. Keep them.",
+      "But think about what you do when a friend gives you a name. You look it up. A referral does the same. They search your name, see your Google profile, your photos and your reviews, and then decide whether to call.",
+      "Referrals also stop without warning. A vet retires. A neighbour moves. Search is the part you can shape.",
+    ],
+  },
+  {
+    slug: "what-if-i-get-too-busy",
+    question: "What if I get too busy and my quality slips?",
+    answer: [
+      "Then you get to choose, which is a better problem than an empty Tuesday.",
+      "A full book lets you raise prices, say no to the dogs you dread, or hire. You can also stop. There is no contract. If you are as busy as you want to be, you cancel, and you can come back later.",
+    ],
+  },
+  {
+    slug: "my-calendar-is-already-full",
+    question: "My calendar’s already full. Why do I need more leads?",
+    answer: [
+      "You may not. If you are full, at the prices you want, with the clients you want, we will say so on the call.",
+      "But being busy and being booked with the right work are not the same. Most groomers have weeks with gaps, and a waiting list for the wrong services. Being easy to find raises your floor. It also means you do not depend on one source of referrals.",
+    ],
+  },
+  {
+    slug: "i-already-show-up-on-google",
+    question: "I already show up when people search for me on Google.",
+    answer: [
+      "Searching your own name is not the test. People who know your name have already found you.",
+      "The test is a stranger typing “dog groomer near me”, or “dog grooming” plus your town. Google shows a map with three businesses first. If you are not one of the three for the searches that matter, most of those people never see you.",
+    ],
+  },
+  {
+    slug: "paid-for-marketing-before",
+    question: "I’ve paid for marketing before and got nothing out of it.",
+    answer: [
+      "Usually one of three things happened. It was social media posts with no search work. Or it was a website with no service or town pages. Or it was an agency that had never worked with a groomer and treated you like a restaurant.",
+      "So this is set up the other way round. It is $297 a month, with no contract and no setup fee. You can see the work: the pages, the profile changes, the search data. If it is not working, you cancel.",
+    ],
+  },
+  {
+    slug: "mobile-with-no-storefront",
+    question: "I’m mobile with no storefront. Does this even apply to me?",
+    answer: [
+      "Yes. It is set up differently, that is all.",
+      "A mobile groomer lists service areas on the profile, not a street address. Then the website does the work the map cannot: one page for each town you drive to, with something true on each one.",
+    ],
+  },
+];
 
 export const headlineResult: HeadlineResult | null = {
   claim: "3× more calls from Google, in one month",
   metric: "Calls made from the Google Business Profile. That is the tap-to-call button on the listing.",
-  sample: "Carlos, one Tongfluence client. This is one business, not an average.",
+  sample: "Carlos of SurePool, a pool company. One Tongfluence client, not a groomer and not an average.",
   period: "February 2026 (24 calls, 28 days) against March 2026 (77 calls, 31 days).",
   source: "Google's own report for the profile. The two screenshots are shown next to the numbers.",
   method:
-    "Monthly totals as Google reports them: 77 ÷ 24 = 3.2×. February is three days shorter, so we also show calls per day: 0.86 to 2.48 a day, or 2.9×. Google counts the calls, not us. Nothing is left out. In the same month, about 23 appointments were added to his calendar in MoeGo. That is a rough count from his booking software, shown on its own and marked as such.",
+    "Monthly totals as Google reports them: 77 ÷ 24 = 3.2×. February is three days shorter, so we also show calls per day: 0.86 to 2.48 a day, or 2.9×. Google counts the calls, not us. Nothing is left out.",
 };
 
 // ---------------------------------------------------------------------------

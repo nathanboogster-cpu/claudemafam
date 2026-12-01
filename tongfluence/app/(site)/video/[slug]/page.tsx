@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { pageMetadata } from "@/lib/metadata";
-import { PATHS } from "@/lib/site-data";
-import { watchVideos, getWatchVideo, videoPath, thumbnailUrl, embedUrl, isoDuration, durationLabel } from "@/lib/videos";
+import { PATHS, preCallAnswers } from "@/lib/site-data";
+import { watchVideos, getWatchVideo, videoPath, videoTitle, thumbnailUrl, embedUrl, isoDuration, durationLabel } from "@/lib/videos";
 import { fetchWistiaExtras } from "@/lib/wistia";
 import { JsonLd, breadcrumbSchema, videoSchema } from "@/lib/schema";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
@@ -27,7 +27,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const video = getWatchVideo(slug);
   if (!video) return {};
   return pageMetadata({
-    title: `${video.name} (video)`,
+    title: videoTitle(video),
+    titleTemplate: false,
     description: `${video.description} ${durationLabel(video.durationSeconds)} long, with a full transcript.`,
     path: videoPath(video.slug),
   });
@@ -41,6 +42,7 @@ export default async function VideoPage({ params }: { params: Promise<{ slug: st
   const path = videoPath(video.slug);
   const extras = await fetchWistiaExtras(video.mediaId);
   const others = watchVideos.filter((v) => v.slug !== video.slug);
+  const written = preCallAnswers.find((o) => o.slug === video.slug);
   const sourceLabel = video.source === "home" ? "Home" : "FAQ";
   const sourcePath = video.source === "home" ? PATHS.home : PATHS.faq;
   const breadcrumbs = [
@@ -87,6 +89,22 @@ export default async function VideoPage({ params }: { params: Promise<{ slug: st
       </Section>
 
       <Breadcrumbs items={breadcrumbs.map((b) => ({ name: b.name, href: b.href }))} />
+
+      {/* The answer in writing, for anyone who would rather read than watch.
+          It is the written answer published on the service pages, not a
+          transcript of the video. */}
+      {written ? (
+        <Section width="narrow" className="pt-10" labelledBy="in-writing">
+          <h2 id="in-writing" className="font-tf-display text-2xl font-bold text-tf-ink">
+            The short answer, in writing
+          </h2>
+          <div className="tf-prose mt-4">
+            {written.answer.map((p) => (
+              <p key={p.slice(0, 40)}>{p}</p>
+            ))}
+          </div>
+        </Section>
+      ) : null}
 
       <Section width="narrow" className="py-10" labelledBy="transcript">
         <h2 id="transcript" className="font-tf-display text-2xl font-bold text-tf-ink">

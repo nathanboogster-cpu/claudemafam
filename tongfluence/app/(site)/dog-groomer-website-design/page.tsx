@@ -10,6 +10,9 @@ import { PageHero } from "@/components/PageHero";
 import { pageDogPhoto } from "@/lib/dog-photos";
 import { PricingCard } from "@/components/PricingCard";
 import { FaqBlock } from "@/components/FaqBlock";
+import { PageProof } from "@/components/PageProof";
+import { FromTheBlog } from "@/components/FromTheBlog";
+import { ObjectionAnswers } from "@/components/ObjectionAnswers";
 import { CtaBand } from "@/components/CtaBand";
 import { RelatedLinks } from "@/components/RelatedLinks";
 import { Reveal } from "@/components/Reveal";
@@ -26,7 +29,8 @@ import { Checklist } from "@/components/Checklist";
 //                     informational "show me examples" intent; this page is
 //                     the service. They cross-link rather than overlap.
 export const metadata: Metadata = pageMetadata({
-  title: "Dog & Pet Grooming Website Design",
+  title: "Websites for Dog Groomers | Pet Grooming Website Design",
+  titleTemplate: false,
   description:
     "Pet grooming business websites built to be found and to make the phone ring: a page per service, a page per town, fast on a phone. $297 a month.",
   path: PATHS.websiteDesign,
@@ -89,8 +93,8 @@ export default function WebsiteDesignPage() {
 
       <PageHero
         eyebrow="Grooming website design"
-        title="A grooming website is not a brochure."
-        accent="It's a machine for making the phone ring."
+        title="Websites for dog groomers,"
+        accent="built to make the phone ring."
         intro={
           <>
             Most grooming websites are judged on looks. The ones that bring appointments are judged on two
@@ -117,6 +121,8 @@ export default function WebsiteDesignPage() {
           </p>
         </AnswerBlock>
       </Section>
+
+      <PageProof page="websiteDesign" />
 
       {/* ---------------------------------------------------------------- */}
       <Section width="narrow" className="py-12" labelledBy="what-goes-wrong">
@@ -290,6 +296,8 @@ export default function WebsiteDesignPage() {
         <PricingCard location="website_design" className="mt-8" />
       </Section>
 
+      <ObjectionAnswers id="websitedesign-objections" slugs={["mobile-with-no-storefront", "paid-for-marketing-before"]} />
+
       <Section width="narrow" className="py-12">
         <FaqBlock
           items={faqItems}
@@ -298,6 +306,8 @@ export default function WebsiteDesignPage() {
           headingId="website-faq"
         />
       </Section>
+
+      <FromTheBlog id="website-guides" slugs={["signs-your-grooming-website-is-not-getting-calls", "mobile-dog-grooming-marketing"]} />
 
       <Section className="py-12">
         <RelatedLinks

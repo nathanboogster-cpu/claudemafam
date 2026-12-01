@@ -11,6 +11,11 @@ import { pageDogPhoto } from "@/lib/dog-photos";
 import { ProofStrip } from "@/components/ProofStrip";
 import { PricingCard } from "@/components/PricingCard";
 import { FaqBlock } from "@/components/FaqBlock";
+import { SourceNote } from "@/components/SourceNote";
+import { PageProof } from "@/components/PageProof";
+import { TrackedLink } from "@/components/TrackedLink";
+import { FromTheBlog } from "@/components/FromTheBlog";
+import { ObjectionAnswers } from "@/components/ObjectionAnswers";
 import { CtaBand } from "@/components/CtaBand";
 import { RelatedLinks } from "@/components/RelatedLinks";
 import { ComparisonTable } from "@/components/ComparisonTable";
@@ -87,7 +92,7 @@ export default function DogGroomerMarketingPage() {
 
       <PageHero
         eyebrow="Dog groomer marketing"
-        title="Dog groomer marketing, explained by people"
+        title="Dog grooming marketing, explained by people"
         accent="who do nothing else."
         intro={
           <>
@@ -116,6 +121,8 @@ export default function DogGroomerMarketingPage() {
           </p>
         </AnswerBlock>
       </Section>
+
+      <PageProof page="marketing" />
 
       {/* ---------------------------------------------------------------- */}
       <Section width="narrow" className="py-12" labelledBy="how-groomers-get-customers">
@@ -168,6 +175,7 @@ export default function DogGroomerMarketingPage() {
             .
           </p>
         </div>
+        <SourceNote source="localRanking" className="mt-5" />
       </Section>
 
       {/* ---------------------------------------------------------------- */}
@@ -273,9 +281,9 @@ export default function DogGroomerMarketingPage() {
             The {offer.priceLine} service is the first row. It is the one that keeps working after you stop
             paying attention to it. We also run Google Local Services Ads and Facebook and Instagram ads for
             groomers who want appointments sooner.{" "}
-            <Link href={PATHS.book} className="font-medium text-tf-brown-dark underline underline-offset-4">
+            <TrackedLink href={PATHS.book} event="book_call_click" location="marketing_inline" className="font-medium text-tf-brown-dark underline underline-offset-4">
               Book a call
-            </Link>{" "}
+            </TrackedLink>{" "}
             if you want them. Either way, the search work makes ads work better. The same website has to do
             the convincing.
           </p>
@@ -341,6 +349,8 @@ export default function DogGroomerMarketingPage() {
         <PricingCard location="marketing" className="mt-8" />
       </Section>
 
+      <ObjectionAnswers id="marketing-objections" slugs={["paid-for-marketing-before", "i-get-all-my-clients-from-referrals"]} />
+
       <Section width="narrow" className="py-12">
         <FaqBlock
           items={faqItems}
@@ -349,6 +359,8 @@ export default function DogGroomerMarketingPage() {
           headingId="marketing-faq"
         />
       </Section>
+
+      <FromTheBlog id="marketing-guides" slugs={["dog-grooming-marketing-ideas", "dog-groomer-marketing-cost", "best-dog-groomer-marketing-service", "google-ads-for-dog-groomers", "facebook-ads-for-dog-groomers"]} />
 
       <Section className="py-12">
         <RelatedLinks

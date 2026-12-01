@@ -78,6 +78,35 @@ export default function ResourcesPage() {
         </ul>
       </Section>
 
+      <Section width="narrow" className="pb-4" labelledBy="done-for-you">
+        <SectionHeading
+          eyebrow="Or have it done"
+          id="done-for-you"
+          title="Rather not do it yourself?"
+          intro="Each guide has a page for the same work done for you, as part of one monthly service."
+        />
+        <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+          {[
+            { href: PATHS.marketing, label: "Dog grooming marketing", note: "The whole picture, and what to fix first." },
+            { href: PATHS.seo, label: "SEO for dog groomers", note: "The map, the search results, and the monthly work." },
+            { href: PATHS.websiteDesign, label: "Websites for dog groomers", note: "A page per service and per town." },
+            { href: PATHS.gbp, label: "Google Business Profile for dog groomers", note: "Categories, services, areas, photos." },
+            { href: PATHS.reviews, label: "More Google reviews for a grooming business", note: "How we ask, and what we never do." },
+            { href: PATHS.leadGeneration, label: "Dog grooming lead generation", note: "From a search to a booked appointment." },
+          ].map((l) => (
+            <li key={l.href}>
+              <Link
+                href={l.href}
+                className="tf-glow tf-lift block h-full rounded-xl border border-tf-border bg-tf-card p-5 hover:border-tf-brown"
+              >
+                <span className="font-semibold text-tf-ink underline decoration-tf-border underline-offset-4">{l.label}</span>
+                <span className="mt-1 block text-sm text-tf-ink-soft">{l.note}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
       <Section className="py-12" labelledBy="from-the-blog">
         <SectionHeading eyebrow="From the blog" id="from-the-blog" title="Short answers," accent="one question each." />
         <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

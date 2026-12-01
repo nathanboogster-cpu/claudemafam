@@ -10,7 +10,7 @@ import type { BlogPost } from "../types";
 export const post: BlogPost = {
   slug: "best-dog-groomer-marketing-service",
   title: "The Best Dog Groomer Marketing Service: A Checklist for Choosing One",
-  metaTitle: "Best Dog Groomer Marketing Service: How to Choose (Checklist)",
+  metaTitle: "Best Dog Groomer Marketing Service: How to Choose One",
   metaDescription:
     "How to pick the best dog groomer marketing service. An eight-point checklist, the red flags, the questions to ask on the call, and how to compare quotes.",
   excerpt:

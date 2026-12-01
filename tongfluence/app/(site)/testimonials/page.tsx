@@ -7,7 +7,7 @@ import { Section, SectionHeading } from "@/components/Section";
 import { PageHero } from "@/components/PageHero";
 import { Reveal } from "@/components/Reveal";
 import { Testimonials } from "@/components/Testimonials";
-import { GbpCallsProof } from "@/components/GbpCallsProof";
+import { MeasuredResults } from "@/components/MeasuredResults";
 import { CtaBand } from "@/components/CtaBand";
 
 // SEARCH INTENT
@@ -20,7 +20,7 @@ import { CtaBand } from "@/components/CtaBand";
 export const metadata: Metadata = pageMetadata({
   title: "Client Testimonials",
   description:
-    "What groomers have said about working with Tongfluence, quoted word for word with their real messages, plus one client's calls before and after.",
+    "What groomers have said about working with Tongfluence, quoted word for word with their real messages, plus clients' measured results before and after.",
   path: PATHS.testimonials,
 });
 
@@ -62,10 +62,10 @@ export default function TestimonialsPage() {
       {headlineResult ? (
         <Section width="narrow" className="py-12" labelledBy="measured">
           <Reveal>
-            <SectionHeading eyebrow="Measured" id="measured" title="3× more calls from Google," accent="in one month." />
+            <SectionHeading eyebrow="Measured" id="measured" title="What the work did," accent="client by client." />
           </Reveal>
           <div className="mt-8">
-            <GbpCallsProof location="testimonials_measured" />
+            <MeasuredResults location="testimonials_measured" />
           </div>
         </Section>
       ) : null}
