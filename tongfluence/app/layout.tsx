@@ -51,7 +51,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* Scroll reveals are driven by JavaScript. Without it the observer
             never fires, so this makes sure nothing stays hidden. */}
         <noscript>
-          <style>{`.tf-reveal{opacity:1;transform:none}`}</style>
+          <style>{`.tf-reveal{opacity:1;transform:none}.tf-meter>span{transform:scaleX(var(--v,1))}.tf-step-node,.tf-step::before{transform:none!important}`}</style>
         </noscript>
         {children}
         <Analytics />

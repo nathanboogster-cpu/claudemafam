@@ -4,10 +4,12 @@ import { MobileNav } from "./MobileNav";
 import { NavDropdown } from "./NavDropdown";
 import { BookCallButton } from "./CTAButton";
 import { Logo } from "./Logo";
+import { ScrollProgress } from "./ScrollProgress";
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-50 h-16 border-b border-tf-border bg-tf-paper/95 backdrop-blur supports-[backdrop-filter]:bg-tf-paper/80">
+    <header className="sticky top-0 z-50 h-16 border-b border-tf-border bg-tf-paper/95 backdrop-blur transition-shadow duration-300 supports-[backdrop-filter]:bg-tf-paper/80">
+      <ScrollProgress />
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4">
         <Link
           href={PATHS.home}

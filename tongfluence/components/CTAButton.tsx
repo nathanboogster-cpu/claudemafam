@@ -5,11 +5,13 @@ import { EVENTS, trackEvent } from "@/lib/track";
 import { PATHS } from "@/lib/site-data";
 import { ArrowRightIcon } from "./icons";
 
-type Variant = "primary" | "secondary" | "quiet" | "onDark";
+type Variant = "primary" | "secondary" | "quiet" | "onDark" | "light";
 
 const variantClasses: Record<Variant, string> = {
   primary:
-    "bg-tf-brown-dark text-white hover:bg-tf-brown-darker focus-visible:outline-tf-brown-dark shadow-sm",
+    "tf-cta-primary tf-shine bg-tf-brown-dark text-white hover:bg-tf-brown-darker focus-visible:outline-tf-brown-dark shadow-sm",
+  // The primary action on a dark surface: white, with the same sweep of light.
+  light: "tf-shine bg-white text-tf-ink hover:bg-tf-paper-deep focus-visible:outline-white",
   secondary:
     "bg-white text-tf-ink border border-tf-border-strong hover:bg-tf-paper-deep focus-visible:outline-tf-ink",
   onDark:

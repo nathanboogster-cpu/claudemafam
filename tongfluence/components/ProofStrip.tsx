@@ -1,16 +1,18 @@
 import Link from "next/link";
 import { clientBuilds, buildStats } from "@/lib/client-builds";
 import { PATHS, caseStudyPath, headlineResult } from "@/lib/site-data";
+import { CountUp } from "./CountUp";
 
 // Early proof. Real grooming businesses, real markets, real page counts —
 // no logos we don't have permission to use, no invented client totals, and
 // no performance numbers without their evidence beside them.
 export function ProofStrip() {
   return (
-    <div className="rounded-2xl border border-tf-border bg-tf-card p-6 sm:p-8">
+    <div className="tf-glow rounded-2xl border border-tf-border bg-tf-card p-6 sm:p-8">
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
         <h2 className="font-tf-display text-lg font-bold text-tf-ink">
-          {buildStats.siteCount} grooming businesses, {buildStats.totalPages} pages built
+          <CountUp value={buildStats.siteCount} className="tf-accent" /> grooming businesses,{" "}
+          <CountUp value={buildStats.totalPages} className="tf-accent" duration={1300} /> pages built
         </h2>
         <Link
           href={PATHS.caseStudies}

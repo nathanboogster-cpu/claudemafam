@@ -44,13 +44,13 @@ export function PricingCard({ location, className = "" }: { location: string; cl
   return (
     <div
       ref={ref}
-      className={`overflow-hidden rounded-2xl border border-tf-border-strong bg-tf-card ${className}`}
+      className={`tf-halo tf-halo-glow overflow-hidden rounded-2xl border border-tf-border-strong bg-tf-card ${className}`}
     >
       <div className="grid gap-0 md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
-        <div className="border-b border-tf-border bg-tf-ink p-7 text-white sm:p-8 md:border-b-0 md:border-r">
+        <div className="tf-cta-band border-b border-tf-border bg-tf-ink p-7 text-white sm:p-8 md:border-b-0 md:border-r">
           <p className="tf-caps text-xs text-tf-bronze-light">Everything, one price</p>
           <p className="mt-4 flex items-baseline gap-1.5">
-            <span className="font-tf-display text-5xl font-bold tracking-tight">{offer.priceDisplay}</span>
+            <span className="tf-gold-text font-tf-display text-6xl font-extrabold tracking-tight">{offer.priceDisplay}</span>
             <span className="text-lg text-white/70">/{offer.billingPeriod}</span>
           </p>
           <ul className="mt-5 flex flex-wrap gap-2">
@@ -70,7 +70,7 @@ export function PricingCard({ location, className = "" }: { location: string; cl
           <Link
             href="/book"
             onClick={() => trackEvent(EVENTS.bookCallClick, { location: `${location}_pricing` })}
-            className="mt-7 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-base font-semibold text-tf-ink transition-colors hover:bg-tf-paper-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            className="tf-cta tf-shine mt-7 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-base font-semibold text-tf-ink hover:bg-tf-paper-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
             Book a call
             <ArrowRightIcon className="h-4 w-4" />

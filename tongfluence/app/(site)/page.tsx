@@ -10,12 +10,14 @@ import { BookCallButton, SecondaryCTA } from "@/components/CTAButton";
 import { ProofStrip } from "@/components/ProofStrip";
 import { GbpCallsProof } from "@/components/GbpCallsProof";
 import { MoreResults } from "@/components/MoreResults";
+import { ResultsRail } from "@/components/ResultsRail";
+import { HeroResultChip } from "@/components/HeroResultChip";
+import { PawTrail } from "@/components/PawTrail";
 import { Testimonials } from "@/components/Testimonials";
 import { TrustPills } from "@/components/TrustPills";
 import { DogStrip } from "@/components/DogStrip";
 import { heroDogPhoto, heroDetailPhoto } from "@/lib/dog-photos";
 import { videoPath } from "@/lib/videos";
-import { gbpCallsProof } from "@/lib/site-data";
 import { Reveal } from "@/components/Reveal";
 import { ExplainerVideo } from "@/components/ExplainerVideo";
 import { PricingCard } from "@/components/PricingCard";
@@ -64,6 +66,10 @@ const howItWorks = [
   { step: "Every month", title: "One change at a time", body: "We read your search data, find the biggest gap, and fix it." },
 ];
 
+// The H1 rises in one word at a time. The words are plain text in the HTML,
+// in order, so the heading reads the same to a crawler or a screen reader.
+const h1Lead = ["The", "dog", "grooming", "marketing", "agency"];
+
 const specialisation = [
   {
     generic: "Asks you what a full groom is",
@@ -107,47 +113,58 @@ export default function HomePage() {
       {/* ---------------------------------------------------------------- */}
       {/* 1. HERO — audience, outcome, channel, price, action.             */}
       {/* ---------------------------------------------------------------- */}
-      <Section className="pt-8 pb-10 sm:pt-12">
+      <div className="tf-hero">
+        <div aria-hidden="true" className="tf-backdrop">
+          <div className="tf-aurora" />
+          <div className="tf-dots" />
+          <PawTrail className="bottom-2 right-0 hidden h-20 w-[46%] text-tf-brown lg:block" />
+        </div>
+      <Section className="pt-8 pb-12 sm:pt-12 sm:pb-14">
         {/* Three cells. On a phone they stack in DOM order: headline, then the
             video, then the call to action and the trust pills, so the first
             screen is the claim and the first swipe is the proof. On desktop the
-            video sits to the right of both text cells. */}
+            video sits to the right of both text cells. The hero animates in
+            with CSS alone, so it does not wait for JavaScript. */}
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:grid-rows-[auto_auto] lg:gap-x-16 lg:gap-y-6">
           <div className="lg:col-start-1 lg:row-start-1">
-            <Reveal>
-              <Eyebrow>For grooming businesses only</Eyebrow>
-            </Reveal>
-            <Reveal delay={60}>
-              <h1 className="mt-4 font-tf-display text-[2.15rem] font-bold leading-[1.05] tracking-[-0.02em] text-tf-ink sm:text-6xl lg:text-[3.6rem]">
-                The dog grooming marketing agency <span className="tf-accent">that gets you found.</span>
-              </h1>
-            </Reveal>
-            <Reveal delay={120}>
-              <p className="mt-5 max-w-2xl text-base leading-relaxed text-tf-ink-soft sm:text-lg">
-                Someone in your town searches <em>dog groomer near me</em>. Three businesses show up on the
-                map. One gets the call. We make that business you.
-              </p>
-            </Reveal>
+            <Eyebrow className="tf-rise">For grooming businesses only</Eyebrow>
+            <h1 className="mt-4 font-tf-display text-[2.15rem] font-bold leading-[1.05] tracking-[-0.02em] text-tf-ink sm:text-6xl lg:text-[3.6rem]">
+              {h1Lead.map((w, i) => (
+                <span key={w}>
+                  <span className="tf-word" style={{ "--i": i + 1 } as React.CSSProperties}>
+                    {w}
+                  </span>{" "}
+                </span>
+              ))}
+              <span className="tf-word tf-accent tf-swoosh" style={{ "--i": h1Lead.length + 1 } as React.CSSProperties}>
+                that gets you found.
+                <svg className="tf-swoosh-line" viewBox="0 0 300 12" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M3 9 C 70 1, 190 1, 297 6" pathLength={1} />
+                </svg>
+              </span>
+            </h1>
+            <p
+              className="tf-rise mt-6 max-w-2xl text-base leading-relaxed text-tf-ink-soft sm:text-lg"
+              style={{ "--i": 6 } as React.CSSProperties}
+            >
+              Someone in your town searches <em>dog groomer near me</em>. Three businesses show up on the
+              map. One gets the call. We make that business you.
+            </p>
           </div>
 
           {/* The walkthrough video is the hero visual: the first thing a visitor
               sees after the headline answers "what do you actually do?". The
-              result chip links down to the measured figures. */}
-          <Reveal className="tf-reveal-photo lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:self-center" delay={120}>
+              chip on its corner turns through one measured result per client
+              and links down to the reports. */}
+          <div
+            className="tf-rise lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:self-center"
+            style={{ "--i": 4 } as React.CSSProperties}
+          >
             <figure className="relative m-0">
-              <ExplainerVideo location="home_hero" />
-              {headlineResult ? (
-                <a
-                  href="#measured"
-                  className="tf-lift absolute -right-1 -top-4 rounded-xl border border-white/10 bg-tf-ink px-3.5 py-2.5 text-white shadow-lg sm:-right-4 sm:-top-5 sm:px-4 sm:py-3"
-                >
-                  <span className="tf-caps block text-xs text-tf-bronze-light">Calls from Google</span>
-                  <span className="mt-1 block font-tf-display text-xl font-bold leading-none sm:text-2xl">
-                    {gbpCallsProof.before.calls} <span className="tf-accent">→</span> {gbpCallsProof.after.calls}
-                  </span>
-                  <span className="mt-1 block text-xs text-white/70">one client, in one month</span>
-                </a>
-              ) : null}
+              <div className="tf-halo tf-halo-glow rounded-2xl">
+                <ExplainerVideo location="home_hero" />
+              </div>
+              {headlineResult ? <HeroResultChip /> : null}
               <figcaption className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-tf-ink-soft">
                 <span className="tf-caps text-xs text-tf-brown">Watch · {explainerVideo.durationLabel}</span>
                 <span>Exactly what we do, start to finish.</span>
@@ -159,25 +176,29 @@ export default function HomePage() {
                 </Link>
               </figcaption>
             </figure>
-          </Reveal>
+          </div>
 
           <div className="lg:col-start-1 lg:row-start-2">
-            <Reveal delay={180}>
-              <div className="flex flex-col gap-3 sm:flex-row">
-                <BookCallButton location="hero" />
-                <SecondaryCTA href={PATHS.testimonials} label="See client results" location="hero" />
-              </div>
-            </Reveal>
+            <div className="tf-rise flex flex-col gap-3 sm:flex-row" style={{ "--i": 8 } as React.CSSProperties}>
+              <BookCallButton location="hero" className="tf-pulse" />
+              <SecondaryCTA href={PATHS.testimonials} label="See client results" location="hero" />
+            </div>
             <TrustPills className="mt-6" />
           </div>
         </div>
       </Section>
+      </div>
+
+      {/* ---------------------------------------------------------------- */}
+      {/* 2a. RESULTS FIRST — four measured figures, straight under the hero. */}
+      {/* ---------------------------------------------------------------- */}
+      {headlineResult ? <ResultsRail /> : null}
 
       {/* ---------------------------------------------------------------- */}
       {/* 2b. THE MEASURED RESULT                                           */}
       {/* ---------------------------------------------------------------- */}
       {headlineResult ? (
-        <Section width="narrow" className="pt-2 pb-16" labelledBy="measured">
+        <Section width="narrow" className="pt-14 pb-16" labelledBy="measured">
           <Reveal>
             <SectionHeading eyebrow="Measured" id="measured" title="3× more calls from Google," accent="in one month." />
           </Reveal>
@@ -215,7 +236,7 @@ export default function HomePage() {
       {/* ---------------------------------------------------------------- */}
       <Section className="pb-16" as="div">
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-start">
-          <Reveal className="rounded-2xl border border-tf-border bg-tf-card p-6 sm:p-7" delay={60}>
+          <Reveal className="tf-glow rounded-2xl border border-tf-border bg-tf-card p-6 sm:p-7" delay={60}>
             <h2 id="hero-included" className="font-tf-display text-xl font-bold text-tf-ink">
               What {offer.priceLine} covers
             </h2>
@@ -227,7 +248,7 @@ export default function HomePage() {
                 const Icon = systemIcons[i];
                 return (
                   <li key={item.number} className="flex gap-3">
-                    <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-tf-brown-dark">
+                    <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-tf-brown-dark to-tf-copper text-white shadow-sm">
                       <Icon className="h-4 w-4" />
                     </span>
                     <div>
@@ -305,7 +326,7 @@ export default function HomePage() {
       {/* ---------------------------------------------------------------- */}
       {/* 4. WHY GROOMERS SPECIFICALLY                                      */}
       {/* ---------------------------------------------------------------- */}
-      <Section className="py-16" labelledBy="specialised" band>
+      <Section className="py-16 sm:py-20" labelledBy="specialised" band="dark">
         <div className="grid gap-10 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]">
           <div>
             <Reveal>
@@ -330,7 +351,7 @@ export default function HomePage() {
                     as="li"
                     key={a.title}
                     delay={i * 70}
-                    className="inline-flex items-center gap-2 rounded-full border border-tf-border bg-white px-4 py-2 text-sm font-semibold text-tf-ink"
+                    className="tf-pill inline-flex items-center gap-2 rounded-full border border-tf-border bg-white px-4 py-2 text-sm font-semibold text-tf-ink"
                   >
                     <Icon className="h-4 w-4 text-tf-brown-dark" />
                     {a.title}
@@ -340,7 +361,7 @@ export default function HomePage() {
             </ul>
           </div>
 
-          <Reveal className="rounded-2xl border border-tf-border bg-tf-card p-6 sm:p-7" delay={100}>
+          <Reveal className="tf-glow rounded-2xl border border-tf-border bg-tf-card p-6 backdrop-blur-sm sm:p-7" delay={100}>
             <h3 className="font-tf-display text-lg font-bold text-tf-ink">The difference, concretely</h3>
             <ul className="mt-5 space-y-5">
               {specialisation.map((row) => (
@@ -369,22 +390,29 @@ export default function HomePage() {
       {/* ---------------------------------------------------------------- */}
       {/* 5. HOW IT WORKS                                                   */}
       {/* ---------------------------------------------------------------- */}
-      <Section width="narrow" className="py-14" labelledBy="how">
+      <Section className="py-16" labelledBy="how">
         <Reveal>
           <SectionHeading eyebrow="How it works" id="how" title="What the first month" accent="actually looks like." />
         </Reveal>
-        <ol className="mt-8 grid gap-4 sm:grid-cols-2">
+        {/* Four numbered steps. On desktop a line draws from each node to the
+            next as the row comes into view. */}
+        <ol className="mt-10 grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
           {howItWorks.map((s, i) => (
-            <Reveal as="li" key={s.step} delay={i * 80} className="rounded-xl border border-tf-border bg-tf-card p-5">
-              <p className="tf-caps text-xs text-tf-brown">{s.step}</p>
-              <h3 className="mt-2 font-semibold text-tf-ink">{s.title}</h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-tf-ink-soft">{s.body}</p>
+            <Reveal as="li" key={s.step} delay={i * 140} className="tf-step relative">
+              <span className="tf-step-node font-tf-display" aria-hidden="true">
+                {i + 1}
+              </span>
+              <div className="tf-glow mt-5 h-[calc(100%-3.75rem)] rounded-xl border border-tf-border bg-tf-card p-5">
+                <p className="tf-caps text-xs text-tf-brown">{s.step}</p>
+                <h3 className="mt-2 font-semibold text-tf-ink">{s.title}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-tf-ink-soft">{s.body}</p>
+              </div>
             </Reveal>
           ))}
         </ol>
         <Reveal
           delay={200}
-          className="mt-8 flex flex-col items-start gap-4 rounded-2xl border border-tf-border bg-tf-card p-6 sm:flex-row sm:items-center sm:justify-between"
+          className="tf-glow mt-10 flex flex-col items-start gap-4 rounded-2xl border border-tf-border bg-tf-card p-6 sm:flex-row sm:items-center sm:justify-between"
         >
           <div>
             <p className="font-tf-display text-lg font-bold text-tf-ink">Want to know what week one would fix for you?</p>

@@ -31,10 +31,27 @@ export function MoreResults({ location }: { location: string }) {
       <p className="tf-caps text-xs text-tf-brown">{r.heading}</p>
       <div className="mt-3 grid gap-3 sm:grid-cols-2">
         {r.items.map((t, i) => (
-          <Reveal key={t.slug} delay={i * 90} className="rounded-xl border border-tf-border bg-tf-card p-6">
+          <Reveal key={t.slug} delay={i * 90} className="tf-glow rounded-xl border border-tf-border bg-tf-card p-6">
             <p className="tf-caps text-xs text-tf-brown">{t.client}</p>
             <BigValue value={t.value} />
             <p className="mt-3 text-sm text-tf-ink-soft">{t.label}</p>
+            {/* The same two figures as the label, drawn to scale. */}
+            <dl className="mt-4 space-y-2" aria-hidden="true">
+              {[t.before, t.after].map((m, j) => (
+                <div key={m.label} className="grid grid-cols-[5.5rem_minmax(0,1fr)_2.25rem] items-center gap-3 text-xs">
+                  <dt className={j === 1 ? "font-semibold text-tf-ink" : "text-tf-ink-soft"}>{m.label}</dt>
+                  <dd className="m-0">
+                    <span
+                      className="tf-meter"
+                      style={{ "--v": t.after.n > 0 ? m.n / t.after.n : 0 } as React.CSSProperties}
+                    >
+                      <span />
+                    </span>
+                  </dd>
+                  <dd className={`m-0 text-right ${j === 1 ? "font-bold text-tf-ink" : "text-tf-ink-soft"}`}>{m.value}</dd>
+                </div>
+              ))}
+            </dl>
             <ProofScreenshots items={t.screenshots} className="mt-4" />
             <Link
               href={caseStudyPath(t.slug)}

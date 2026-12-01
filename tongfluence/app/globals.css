@@ -37,6 +37,13 @@
   /* On-dark counterpart, 6.6:1 against ink. */
   --color-tf-bronze-light: #c69863;
 
+  /* The highlight family, used in gradients and on dark surfaces. Copper is
+     3.75:1 on white, so like the accent it is heading-size only. Gold and
+     cream are for dark surfaces (7.9:1 and 13:1 against ink). */
+  --color-tf-copper: #b8743a;
+  --color-tf-gold: #d9a35f;
+  --color-tf-cream: #f3d9b1;
+
   --color-tf-warn: #8c4a2f;
   --color-tf-warn-wash: #f7ebe4;
 
@@ -58,6 +65,9 @@
   --color-tf-brown-wash: var(--color-tf-brown-wash);
   --color-tf-bronze: var(--color-tf-bronze);
   --color-tf-bronze-light: var(--color-tf-bronze-light);
+  --color-tf-copper: var(--color-tf-copper);
+  --color-tf-gold: var(--color-tf-gold);
+  --color-tf-cream: var(--color-tf-cream);
   --color-tf-warn: var(--color-tf-warn);
   --color-tf-warn-wash: var(--color-tf-warn-wash);
   --color-tf-border: var(--color-tf-border);
@@ -84,9 +94,63 @@ body {
   letter-spacing: -0.015em;
 }
 
-/* The tan words at the end of a heading. */
+/* The tan words at the end of a heading: a brown-to-copper gradient with a
+   slow sheen passing through it. Every stop is at least 3.3:1 on the card
+   beige, the same bar the flat tan met. The flat colour stays as the
+   fallback where background-clip: text is unsupported. */
 .tf-accent {
   color: var(--color-tf-accent);
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .tf-accent {
+    background-image: linear-gradient(
+      100deg,
+      var(--color-tf-brown) 0%,
+      var(--color-tf-copper) 30%,
+      var(--color-tf-accent) 55%,
+      var(--color-tf-brown) 80%,
+      var(--color-tf-copper) 100%
+    );
+    background-size: 240% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    animation: tf-sheen 9s ease-in-out infinite alternate;
+  }
+
+  /* Gold lettering for figures and accents on dark surfaces. */
+  .tf-gold-text,
+  .tf-dark .tf-accent,
+  .bg-tf-ink .tf-accent {
+    background-image: linear-gradient(
+      100deg,
+      var(--color-tf-cream) 0%,
+      var(--color-tf-gold) 40%,
+      var(--color-tf-bronze-light) 70%,
+      var(--color-tf-cream) 100%
+    );
+    background-size: 240% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: tf-sheen 9s ease-in-out infinite alternate;
+  }
+}
+
+.tf-gold-text {
+  color: var(--color-tf-gold);
+}
+
+@keyframes tf-sheen {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 100% 50%;
+  }
 }
 
 .font-tf-mono {
@@ -264,6 +328,577 @@ body {
     radial-gradient(50% 60% at 0% 100%, rgba(138, 90, 51, 0.35), transparent 70%);
 }
 
+/* ---------------------------------------------------------------------------
+   THE VISUAL LAYER
+   Colour and motion built from the logo: its charcoal and brown, the copper
+   and gold between them, the paw, the rising bars and the swoosh. All of it
+   is decoration on top of a finished page. Nothing here moves layout, and
+   the reduced-motion block below stops every animation at its end state.
+   --------------------------------------------------------------------------- */
+
+/* These surfaces need a positioning context for their pseudo-elements. The
+   rule sits in the components layer so that a positioning utility on the
+   same element (absolute, fixed, sticky) still wins. */
+@layer components {
+  .tf-halo,
+  .tf-glow,
+  .tf-shine,
+  .tf-swoosh {
+    position: relative;
+  }
+}
+
+/* Entrance for above-the-fold content. CSS only, so it does not wait for
+   JavaScript the way the scroll reveals do. --i staggers items in a group. */
+.tf-rise {
+  animation: tf-rise 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 60ms);
+}
+
+.tf-word {
+  display: inline-block;
+  animation: tf-rise 650ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 55ms);
+}
+
+@keyframes tf-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* The swoosh from the logo, drawn in under the hero's closing words. */
+
+.tf-swoosh-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.16em;
+  width: 100%;
+  height: 0.24em;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.tf-swoosh-line path {
+  fill: none;
+  stroke: var(--color-tf-copper);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: tf-draw 900ms cubic-bezier(0.3, 0.7, 0.2, 1) 750ms forwards;
+}
+
+@keyframes tf-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Hero backdrop: warm light drifting behind the copy, and a dot grid that
+   fades out toward the edges. */
+.tf-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+/* Holds the decorative layers behind a hero. On inner pages, where the hero
+   sits under a breadcrumb on a white page, it fades out at the top and
+   bottom so there is no visible edge. */
+.tf-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.tf-hero-soft > .tf-backdrop {
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 120px, #000 calc(100% - 120px), transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 120px, #000 calc(100% - 120px), transparent);
+}
+
+.tf-aurora {
+  position: absolute;
+  inset: -25% -15% -10% -15%;
+  pointer-events: none;
+  background-image:
+    radial-gradient(38% 46% at 80% 22%, rgba(217, 163, 95, 0.34), transparent 70%),
+    radial-gradient(34% 44% at 8% 6%, rgba(184, 116, 58, 0.16), transparent 70%),
+    radial-gradient(40% 40% at 48% 96%, rgba(236, 228, 217, 0.95), transparent 70%);
+  animation: tf-drift 16s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes tf-drift {
+  from {
+    transform: translate3d(-2%, -1%, 0) scale(1);
+  }
+  to {
+    transform: translate3d(3%, 2%, 0) scale(1.08);
+  }
+}
+
+.tf-dots {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(107, 69, 38, 0.2) 1px, transparent 1.3px);
+  background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(55% 65% at 82% 24%, #000, transparent 78%);
+  mask-image: radial-gradient(55% 65% at 82% 24%, #000, transparent 78%);
+}
+
+/* A trail of paw prints that walks across a surface, one step at a time. */
+.tf-paw {
+  position: absolute;
+  opacity: 0;
+  animation: tf-paw-step 9s ease-in-out infinite;
+  animation-delay: calc(var(--i, 0) * 650ms);
+  pointer-events: none;
+}
+
+@keyframes tf-paw-step {
+  0% {
+    opacity: 0;
+    transform: rotate(var(--r, 0deg)) scale(0.6);
+  }
+  6%,
+  46% {
+    opacity: var(--o, 0.16);
+    transform: rotate(var(--r, 0deg)) scale(1);
+  }
+  62%,
+  100% {
+    opacity: 0;
+    transform: rotate(var(--r, 0deg)) scale(1);
+  }
+}
+
+/* A rotating ring of gold light around a surface that deserves attention:
+   the March tile, the video frame, the price. */
+@property --tf-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+
+.tf-halo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: 2px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: conic-gradient(
+    from var(--tf-angle),
+    transparent 0deg 190deg,
+    var(--color-tf-bronze-light) 240deg,
+    var(--color-tf-cream) 275deg,
+    var(--color-tf-gold) 305deg,
+    transparent 350deg
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  animation: tf-spin 6s linear infinite;
+}
+
+.tf-halo-glow {
+  box-shadow: 0 24px 60px -28px rgba(198, 152, 99, 0.75);
+}
+
+@keyframes tf-spin {
+  to {
+    --tf-angle: 360deg;
+  }
+}
+
+/* Cards: a pool of warm light follows the pointer, and the border picks it
+   up. --mx and --my are set by components/PointerGlow.tsx. */
+.tf-glow {
+  isolation: isolate;
+}
+
+.tf-glow::before,
+.tf-glow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 320ms ease;
+}
+
+.tf-glow::before {
+  z-index: -1;
+  background: radial-gradient(
+    380px circle at var(--mx, 50%) var(--my, 0%),
+    rgba(217, 163, 95, 0.22),
+    transparent 62%
+  );
+}
+
+.tf-glow::after {
+  padding: 1px;
+  background: radial-gradient(
+    260px circle at var(--mx, 50%) var(--my, 0%),
+    rgba(184, 116, 58, 0.9),
+    transparent 70%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+
+@media (hover: hover) {
+  .tf-glow:hover::before,
+  .tf-glow:hover::after {
+    opacity: 1;
+  }
+}
+
+/* Buttons. The primary one is a brown-to-copper gradient with a band of
+   light that sweeps across on hover; every button's arrow leans forward. */
+.tf-cta-primary {
+  background-image: linear-gradient(120deg, #7a4f2b 0%, var(--color-tf-brown-dark) 45%, #8f5a2c 100%);
+}
+
+.tf-cta-primary:hover {
+  background-image: linear-gradient(120deg, #6b4526 0%, var(--color-tf-brown-darker) 45%, #7a4f2b 100%);
+}
+
+.tf-shine {
+  overflow: hidden;
+}
+
+.tf-shine::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -60%;
+  width: 45%;
+  pointer-events: none;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: skewX(-18deg);
+}
+
+.tf-shine:hover::after {
+  animation: tf-sweep 750ms ease-out;
+}
+
+@keyframes tf-sweep {
+  to {
+    left: 130%;
+  }
+}
+
+.tf-cta svg {
+  transition: transform 200ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.tf-cta:hover svg {
+  transform: translateX(3px);
+}
+
+/* A slow ring that leaves the main call to action, so the eye finds it. */
+.tf-pulse {
+  animation: tf-pulse 2.8s ease-out infinite;
+}
+
+@keyframes tf-pulse {
+  0% {
+    box-shadow:
+      0 1px 2px rgba(31, 27, 24, 0.18),
+      0 0 0 0 rgba(184, 116, 58, 0.5);
+  }
+  70%,
+  100% {
+    box-shadow:
+      0 1px 2px rgba(31, 27, 24, 0.18),
+      0 0 0 14px rgba(184, 116, 58, 0);
+  }
+}
+
+/* Before-and-after meters: a bar that fills to its share of the larger
+   figure when its card reveals. --v is that share, 0 to 1. */
+.tf-meter {
+  display: block;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(28, 23, 20, 0.09);
+}
+
+.tf-meter > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--color-tf-brown), var(--color-tf-gold));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1300ms cubic-bezier(0.2, 0.7, 0.2, 1) 350ms;
+}
+
+.tf-reveal.is-shown .tf-meter > span {
+  transform: scaleX(var(--v, 1));
+}
+
+.tf-meter-dark {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.tf-meter-dark > span {
+  background: linear-gradient(90deg, var(--color-tf-bronze-light), var(--color-tf-cream));
+}
+
+/* The logo's three rising bars, growing in place. */
+.tf-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 1.25rem;
+}
+
+.tf-bars > span {
+  width: 5px;
+  border-radius: 2px 2px 0 0;
+  background: linear-gradient(180deg, var(--color-tf-cream), var(--color-tf-bronze-light));
+  transform-origin: bottom;
+  animation: tf-grow 2.6s cubic-bezier(0.2, 0.7, 0.2, 1) infinite;
+}
+
+.tf-bars > span:nth-child(1) {
+  height: 40%;
+}
+
+.tf-bars > span:nth-child(2) {
+  height: 68%;
+  animation-delay: 140ms;
+}
+
+.tf-bars > span:nth-child(3) {
+  height: 100%;
+  animation-delay: 280ms;
+}
+
+@keyframes tf-grow {
+  0% {
+    transform: scaleY(0.15);
+  }
+  35%,
+  100% {
+    transform: scaleY(1);
+  }
+}
+
+/* The cycling result chip on the hero video: each result fades up in turn. */
+.tf-chip-item {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity 450ms ease,
+    transform 450ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.tf-chip-item.is-active {
+  opacity: 1;
+  transform: none;
+}
+
+/* The results rail and other dark surfaces: charcoal with gold light in the
+   corners and a hairline of gold along the top edge. */
+.tf-rail {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-color: #1c1714;
+  color: #fff;
+}
+
+.tf-rail::before {
+  content: "";
+  position: absolute;
+  inset: -80px -60px;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle 440px at 90% 22%, rgba(217, 163, 95, 0.3), transparent 70%),
+    radial-gradient(circle 400px at 4% 88%, rgba(143, 90, 44, 0.42), transparent 70%);
+  animation: tf-drift 14s ease-in-out infinite alternate;
+}
+
+.tf-rail::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--color-tf-gold), var(--color-tf-cream), var(--color-tf-gold), transparent);
+  background-size: 200% 100%;
+  animation: tf-sheen 6s linear infinite alternate;
+}
+
+/* A dark band. Inside it the theme colours flip, so components built for
+   the light page read correctly without knowing where they are. */
+.tf-dark {
+  --color-tf-ink: #ffffff;
+  --color-tf-ink-soft: rgba(255, 255, 255, 0.76);
+  --color-tf-card: rgba(255, 255, 255, 0.06);
+  --color-tf-white: rgba(255, 255, 255, 0.08);
+  --color-tf-border: rgba(255, 255, 255, 0.14);
+  --color-tf-border-strong: rgba(255, 255, 255, 0.26);
+  --color-tf-brown: var(--color-tf-bronze-light);
+  --color-tf-brown-dark: var(--color-tf-gold);
+  --color-tf-accent: var(--color-tf-gold);
+}
+
+.tf-dark .bg-white {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+/* The four steps: numbered nodes joined by a line that draws itself. */
+.tf-step-node {
+  display: inline-flex;
+  height: 2.5rem;
+  width: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--color-tf-brown-dark), var(--color-tf-copper));
+  color: #fff;
+  font-weight: 700;
+  box-shadow:
+    0 0 0 5px var(--color-tf-brown-wash),
+    0 10px 22px -10px rgba(107, 69, 38, 0.7);
+  transform: scale(0.5);
+  transition: transform 520ms cubic-bezier(0.3, 1.5, 0.5, 1);
+  transition-delay: inherit;
+}
+
+.tf-reveal.is-shown .tf-step-node {
+  transform: scale(1);
+}
+
+@media (min-width: 1024px) {
+  .tf-step:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    top: 1.25rem;
+    left: 3.25rem;
+    right: -0.75rem;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--color-tf-copper), var(--color-tf-border-strong));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: inherit;
+  }
+
+  .tf-step.is-shown:not(:last-child)::before {
+    transform: scaleX(1);
+  }
+}
+
+/* Result cards that hover in place on the closing band. */
+.tf-float {
+  animation: tf-float 6s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i, 0) * -1.7s);
+}
+
+@keyframes tf-float {
+  from {
+    transform: translateY(-5px);
+  }
+  to {
+    transform: translateY(5px);
+  }
+}
+
+/* Scroll progress along the bottom edge of the header. */
+.tf-progress {
+  position: absolute;
+  inset: auto 0 -1px 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--color-tf-brown-dark), var(--color-tf-copper), var(--color-tf-gold));
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
+
+header.is-scrolled {
+  background-color: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 10px 30px -22px rgba(31, 27, 24, 0.55);
+}
+
+/* Small pills lift a touch under the pointer. */
+.tf-pill {
+  transition:
+    transform 200ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    border-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.tf-pill:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-tf-accent);
+  box-shadow: 0 8px 18px -12px rgba(107, 69, 38, 0.6);
+}
+
+/* The dog strip fades out at both edges instead of being cut off. */
+.tf-marquee {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+}
+
+/* An opened FAQ answer eases in. */
+details[open] > summary + * {
+  animation: tf-rise 320ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+details > summary {
+  transition: color 160ms ease;
+}
+
+details:hover > summary {
+  color: var(--color-tf-brown-dark);
+}
+
+/* The closing band's glow moves, slowly. */
+.tf-cta-band {
+  background-size: 140% 140%, 140% 140%;
+  animation: tf-glow-pan 14s ease-in-out infinite alternate;
+}
+
+@keyframes tf-glow-pan {
+  from {
+    background-position: 100% 0%, 0% 100%;
+  }
+  to {
+    background-position: 60% 30%, 30% 70%;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .tf-marquee {
     overflow-x: auto;
@@ -283,6 +918,29 @@ body {
   .tf-lift:hover,
   .tf-cta:hover {
     transform: none;
+  }
+
+  .tf-meter > span {
+    transform: scaleX(var(--v, 1));
+    transition: none;
+  }
+
+  .tf-step-node,
+  .tf-step:not(:last-child)::before {
+    transform: none;
+    transition: none;
+  }
+
+  .tf-swoosh-line path {
+    stroke-dashoffset: 0;
+  }
+
+  .tf-paw {
+    display: none;
+  }
+
+  .tf-chip-item {
+    transition: none;
   }
 
   html {

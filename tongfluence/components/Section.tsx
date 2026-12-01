@@ -16,9 +16,11 @@ export function Section({
   id?: string;
   as?: "section" | "div" | "article" | "aside";
   labelledBy?: string;
-  /** Full-bleed beige band behind the section, to break up a long white page.
-   *  Cards inside a band render white (see .tf-band in globals.css). */
-  band?: boolean;
+  /** Full-bleed band behind the section, to break up a long white page.
+   *  `true` is the beige band; cards inside it render white (see .tf-band in
+   *  globals.css). "dark" is the charcoal band with gold light in the
+   *  corners; inside it the theme colours flip (see .tf-dark). */
+  band?: boolean | "dark";
 }) {
   const widths = {
     wide: "max-w-6xl",
@@ -37,6 +39,13 @@ export function Section({
   );
 
   if (!band) return inner;
+  if (band === "dark") {
+    return (
+      <div id={id} className={`tf-rail tf-dark ${className}`}>
+        {inner}
+      </div>
+    );
+  }
   return (
     <div id={id} className={`tf-band bg-tf-card ${className}`}>
       {inner}
