@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Image from "next/image";
 import { Eyebrow } from "@/components/Eyebrow";
 import { CallButton, ReserveButton } from "@/components/CTAButton";
@@ -11,6 +12,10 @@ import { BoardingPricingTable } from "@/components/BoardingPricingTable";
 import { CheckIcon, StarIcon, SyringeIcon, ClipboardIcon, HouseIcon, ScissorsIcon } from "@/components/icons";
 import {
   business,
+  serviceAreas,
+  areaPath,
+  groomingServiceDetails,
+  groomingServicePath,
   services,
   differentiators,
   reviews,
@@ -317,6 +322,11 @@ export default function HomePage() {
           >
             Read More Reviews on Yelp
           </a>
+          <p className="mt-5 text-sm text-white/80">
+            <Link href={PATHS.reviews} className="font-semibold text-white underline underline-offset-4 hover:text-bw-red">
+              More reviews from Bow Wags dog owners
+            </Link>
+          </p>
         </div>
       </section>
 
@@ -382,6 +392,60 @@ export default function HomePage() {
             </a>
           </div>
         </div>
+      </section>
+
+      {/* Grooming services and the towns we serve: one link each from the
+          home page, so every service page and town page is one click away. */}
+      <section className="mx-auto max-w-6xl px-4 pb-4 pt-16">
+        <div className="grid gap-10 md:grid-cols-2">
+          <div>
+            <Eyebrow>Grooming Menu</Eyebrow>
+            <h2 className="mt-1 font-bw-display text-2xl font-bold text-bw-ink sm:text-3xl">Every Grooming Service</h2>
+            <ul className="mt-5 flex flex-wrap gap-2">
+              {groomingServiceDetails.map((g) => (
+                <li key={g.slug}>
+                  <Link
+                    href={groomingServicePath(g.slug)}
+                    className="inline-flex min-h-[44px] items-center rounded-full border border-bw-border bg-white px-4 py-2 text-sm font-semibold text-bw-ink transition-colors hover:border-bw-red-dark hover:text-bw-red-dark"
+                  >
+                    {g.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <Eyebrow>Where Our Dogs Come From</Eyebrow>
+            <h2 className="mt-1 font-bw-display text-2xl font-bold text-bw-ink sm:text-3xl">Towns We Serve</h2>
+            <ul className="mt-5 flex flex-wrap gap-2">
+              {serviceAreas.map((a) => (
+                <li key={a.slug}>
+                  <Link
+                    href={areaPath(a.slug)}
+                    className="inline-flex min-h-[44px] items-center rounded-full border border-bw-border bg-white px-4 py-2 text-sm font-semibold text-bw-ink transition-colors hover:border-bw-red-dark hover:text-bw-red-dark"
+                  >
+                    {a.city}, {a.state}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+        <p className="mt-8 text-sm text-bw-ink-soft">
+          New to Bow Wags? Read{" "}
+          <Link href={PATHS.about} className="font-semibold text-bw-red-dark underline underline-offset-4">
+            about our Marietta facility
+          </Link>
+          , see{" "}
+          <Link href={PATHS.gallery} className="font-semibold text-bw-red-dark underline underline-offset-4">
+            photos of dogs at play
+          </Link>
+          , or check{" "}
+          <Link href={PATHS.rates} className="font-semibold text-bw-red-dark underline underline-offset-4">
+            daycare and boarding rates
+          </Link>
+          .
+        </p>
       </section>
 
       {/* FAQ */}

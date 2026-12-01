@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { SITE_URL } from "./site-data";
+import { fitTitle } from "./fit-title";
 
 // Builds complete, page-unique metadata (title/description/canonical plus
 // matching OpenGraph + Twitter Card tags) so every page gets its own
@@ -26,12 +27,16 @@ export function pageMetadata({
   publishedTime?: string;
 }): Metadata {
   const url = `${SITE_URL}${path}`;
-  const fullTitle = titleTemplate === false ? title : `${title} | Sittin' Pretty Pet Grooming`;
+  // The title as it will be shown, fitted to about 60 characters. A page that
+  // passes its own complete title (titleTemplate: false) has the long brand
+  // taken off first, so the short one can be used if the long one does not fit.
+  const BRANDS = ["Sittin' Pretty Pet Grooming", "Sittin' Pretty"];
+  const fullTitle = fitTitle(titleTemplate === false ? title.replace(/ \| Sittin' Pretty Pet Grooming$/, "") : title, BRANDS);
   const images = image ? [`${SITE_URL}${image}`] : undefined;
   const siteName = "Sittin' Pretty Pet Grooming";
 
   return {
-    title,
+    title: { absolute: fullTitle },
     description,
     alternates: { canonical: path },
     openGraph: publishedTime

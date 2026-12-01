@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Eyebrow } from "@/components/Eyebrow";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { ReserveButton } from "@/components/CTAButton";
+import { CallButton, ReserveButton } from "@/components/CTAButton";
 import { PhotoPlaceholder } from "@/components/PhotoPlaceholder";
 import { JsonLd, breadcrumbSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/metadata";
@@ -64,7 +64,10 @@ export default function GalleryPage() {
       </section>
 
       <section className="mx-auto max-w-3xl px-4 pb-16 text-center">
-        <ReserveButton location="gallery_page" variant="primary" />
+        <div className="flex flex-wrap justify-center gap-3">
+          <ReserveButton location="gallery_page" variant="primary" />
+          <CallButton location="gallery_page" variant="secondary" />
+        </div>
       </section>
     </>
   );

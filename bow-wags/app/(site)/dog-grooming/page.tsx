@@ -19,6 +19,7 @@ import {
   PATHS,
   SITE_URL,
 } from "@/lib/site-data";
+import { TrackedPhoneLink } from "@/components/TrackedPhoneLink";
 
 export const metadata: Metadata = pageMetadata({
   title: "Dog Grooming in Marietta, GA",
@@ -81,9 +82,9 @@ export default function DogGroomingPage() {
             </p>
             <div className="mt-6 rounded-2xl border border-bw-border bg-bw-cream-deep/60 p-4">
               <p className="text-sm font-semibold uppercase tracking-wide text-bw-ink-soft">Call for Grooming Rates &amp; Appointments</p>
-              <a href={business.phoneHref} className="mt-1 block font-bw-display text-3xl font-bold text-bw-ink hover:text-bw-red-dark">
+              <TrackedPhoneLink location="dog_grooming_phone_link" className="mt-1 block font-bw-display text-3xl font-bold text-bw-ink hover:text-bw-red-dark">
                 {business.phoneDisplay}
-              </a>
+              </TrackedPhoneLink>
             </div>
             <div className="mt-6">
               <CallButton location="grooming_hero" variant="primary" label="Call to Book Grooming" />

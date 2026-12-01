@@ -6,6 +6,7 @@ import { blogPosts, getBlogPost } from "@/lib/blog-data";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd, breadcrumbSchema, articleSchema } from "@/lib/schema";
 import { CallButton, BookButton } from "@/components/CTAButton";
+import { fitTitle } from "@/lib/fit-title";
 
 const dateFormat = new Intl.DateTimeFormat("en-US", {
   year: "numeric",
@@ -27,7 +28,7 @@ export async function generateMetadata({
   if (!post) return {};
 
   return {
-    title: `${post.title} | Pampered Puppies Blog`,
+    title: fitTitle(post.title, ["Pampered Puppies Blog", "Pampered Puppies"]),
     description: post.description,
     alternates: { canonical: `${PATHS.blog}/${post.slug}` },
   };

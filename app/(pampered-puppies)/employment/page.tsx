@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { business, PATHS, SITE_URL } from "@/lib/site-data";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd, breadcrumbSchema } from "@/lib/schema";
+import { TrackedPhoneLink } from "@/components/TrackedPhoneLink";
 
 const pageUrl = `${SITE_URL}${PATHS.employment}`;
 
@@ -33,9 +34,9 @@ export default function EmploymentPage() {
         </p>
         <div className="mt-4 space-y-1">
           <p>
-            <a href={business.phoneHref} className="font-semibold text-terracotta-dark hover:underline">
+            <TrackedPhoneLink location="employment_phone_link" className="font-semibold text-terracotta-dark hover:underline">
               {business.phoneDisplay}
-            </a>
+            </TrackedPhoneLink>
           </p>
           <p>
             <a href={`mailto:${business.email}`} className="font-semibold text-terracotta-dark hover:underline break-all">

@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { business, hours, trustPillars, PATHS, mainNav, areaNav } from "@/lib/site-data";
 import { ShieldCheckIcon, TreesIcon, HouseIcon, ScissorsIcon } from "./icons";
+import { TrackedPhoneLink } from "./TrackedPhoneLink";
 
 const badgeIcons = [ShieldCheckIcon, TreesIcon, HouseIcon, ScissorsIcon];
 
@@ -106,9 +107,9 @@ export function Footer() {
           <h2 className="text-sm font-semibold uppercase tracking-wide text-bw-ink">Contact</h2>
           <ul className="mt-3 space-y-2 text-sm">
             <li>
-              <a href={business.phoneHref} className="hover:text-bw-red-dark">
+              <TrackedPhoneLink location="footer_phone_link" className="hover:text-bw-red-dark">
                 {business.phoneDisplay}
-              </a>
+              </TrackedPhoneLink>
             </li>
             <li>
               <a href={`mailto:${business.email}`} className="hover:text-bw-red-dark">

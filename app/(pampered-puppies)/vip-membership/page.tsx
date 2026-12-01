@@ -51,7 +51,7 @@ export default function VipMembershipPage() {
       />
 
       <section className="mx-auto max-w-6xl px-4 py-12">
-        <VipMembership />
+        <VipMembership headingLevel="h1" />
       </section>
 
       <section className="bg-white border-y border-border">
