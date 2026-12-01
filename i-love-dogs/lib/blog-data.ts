@@ -652,6 +652,59 @@ export const blogPosts: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: "puppys-first-groom-radnor",
+    title: "When Should Your Puppy Have Their First Groom? A Guide for Radnor Families",
+    seoTitle: "Puppy's First Dog Groom | Radnor, PA",
+    description:
+      "When to book a puppy's first grooming visit and how to make it a good one. For Radnor, PA families, from I Love Dogs Pet Grooming in Bryn Mawr.",
+    date: "2026-12-01",
+    category: "Puppy Care",
+    kind: "town",
+    tag: "Radnor",
+    excerpt: "A puppy's first visit sets the tone for every groom after it. Here's how we keep it gentle.",
+    relatedPath: townPath("Radnor"),
+    relatedLabel: "Dog grooming for Radnor, PA",
+    content: [
+      {
+        type: "paragraph",
+        text: "Radnor is about 4 miles east of our salon on County Line Road in Bryn Mawr, roughly a 13-minute drive. Puppies are welcome here, and a first groom is a little different from a regular one: the goal isn't a big transformation, it's a calm, positive introduction to being handled, bathed and brushed.",
+      },
+      { type: "heading", text: "When to start" },
+      {
+        type: "paragraph",
+        text: "There's no single age that's right for every puppy. Many owners wait until their puppy is settled into their vaccination schedule before a first grooming visit, since a trip out and being handled by someone new is easier once a puppy feels secure. Ask your vet what timing makes sense for your puppy specifically.",
+      },
+      { type: "heading", text: "Why we start gentle" },
+      {
+        type: "paragraph",
+        text: "A puppy's first visit with us is usually a Bath & Pamper (from $75): a gentle bath, blow dry, brushing and a nail trim. There's no haircut pressure on visit one. The point is helping your puppy get comfortable with the sound of a dryer, the feel of being brushed, and having their paws handled, all in a warm bath from our tankless system.",
+      },
+      { type: "heading", text: "What to expect" },
+      {
+        type: "list",
+        items: [
+          "Call 610-525-7387 to book, and mention it's a first visit so we can plan accordingly.",
+          "Drop your puppy off at 723 County Line Rd, or ask about pickup and delivery from your Radnor address.",
+          "The groom itself: a warm bath, chemical-free products, and gentle handling throughout.",
+          "Collect your puppy, clean and a little more used to the salon than before.",
+        ],
+      },
+      { type: "heading", text: "Helping between visits" },
+      {
+        type: "list",
+        items: [
+          "Handle your puppy's paws, ears and mouth often at home, in short, calm sessions, so being touched there feels normal.",
+          "Keep early visits short and positive rather than trying to do everything at once.",
+          "If your puppy seems unusually fearful or in pain during handling, check with your vet.",
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "When your puppy is ready for a first real haircut, The Works (from $115) adds that in, plus ear cleaning. Call 610-525-7387 to talk through timing for your Radnor puppy, or ask about pickup and delivery.",
+      },
+    ],
+  },
 ];
 
 export function getBlogPost(slug: string) {
