@@ -15,7 +15,7 @@ export function Testimonials() {
         const build = clientBuilds.find((b) => b.slug === t.buildSlug);
         if (!build) throw new Error(`Testimonial from ${t.name}: no client build "${t.buildSlug}"`);
         return (
-          <Reveal as="li" key={t.image.src} delay={i * 90} className="flex flex-col rounded-xl border border-tf-border bg-tf-card p-6">
+          <Reveal as="li" key={t.image.src} delay={i * 90} className="tf-glow flex flex-col rounded-xl border border-tf-border bg-tf-card p-6">
             <blockquote>
               <p className="font-tf-display text-xl font-bold leading-snug text-tf-ink">
                 <span aria-hidden="true" className="text-tf-accent">&ldquo;</span>

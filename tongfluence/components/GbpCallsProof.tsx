@@ -14,14 +14,33 @@ export function GbpCallsProof({ location }: { location: string }) {
   const who = p.clientName || "One client";
   const appts = p.appointments.period ? p.appointments : null;
 
-  const tiles = [
-    { label: p.before.label, value: p.before.calls, prefix: "", note: "calls from his Google profile" },
+  // Each calls tile carries a bar filled to its share of the larger month, so
+  // the size of the jump is visible before the numbers are read.
+  const most = Math.max(p.before.calls, p.after.calls);
+  const tiles: {
+    label: string;
+    value: number;
+    prefix: string;
+    note: string;
+    highlight?: boolean;
+    meter?: number;
+    badge?: string;
+  }[] = [
+    {
+      label: p.before.label,
+      value: p.before.calls,
+      prefix: "",
+      note: "calls from his Google profile",
+      meter: p.before.calls / most,
+    },
     {
       label: p.after.label,
       value: p.after.calls,
       prefix: "",
       note: `calls, ${p.multiple.toFixed(1)}× February`,
       highlight: true,
+      meter: p.after.calls / most,
+      badge: `${p.multiple.toFixed(1)}×`,
     },
     ...(appts
       ? [{ label: p.after.label, value: appts.count, prefix: appts.approximate ? "~" : "", note: "appointments booked in MoeGo" }]
@@ -36,17 +55,39 @@ export function GbpCallsProof({ location }: { location: string }) {
             key={t.note}
             delay={i * 90}
             className={`rounded-xl border p-6 ${
-              t.highlight ? "border-tf-ink bg-tf-ink text-white" : "border-tf-border bg-tf-card text-tf-ink"
+              t.highlight
+                ? "tf-halo tf-halo-glow border-[#1c1714] bg-[#1c1714] text-white"
+                : "tf-glow border-tf-border bg-tf-card text-tf-ink"
             }`}
           >
-            <p className={`tf-caps text-xs ${t.highlight ? "text-tf-bronze-light" : "text-tf-brown"}`}>
+            <p
+              className={`tf-caps flex items-center justify-between gap-2 text-xs ${
+                t.highlight ? "text-tf-bronze-light" : "text-tf-brown"
+              }`}
+            >
               {t.label}
+              {t.badge ? (
+                <span className="rounded-full bg-tf-gold px-2 py-0.5 text-[0.7rem] tracking-normal text-[#1c1714]">
+                  {t.badge}
+                </span>
+              ) : null}
             </p>
             <p className="mt-3 font-tf-display text-6xl font-bold leading-none">
               {t.prefix ? <span className="mr-0.5 align-[0.12em] text-4xl">{t.prefix}</span> : null}
-              <CountUp value={t.value} />
+              <span className={t.highlight ? "tf-gold-text" : undefined}>
+                <CountUp value={t.value} />
+              </span>
             </p>
             <p className={`mt-3 text-sm ${t.highlight ? "text-white/80" : "text-tf-ink-soft"}`}>{t.note}</p>
+            {t.meter != null ? (
+              <span
+                aria-hidden="true"
+                className={`tf-meter mt-4 ${t.highlight ? "tf-meter-dark" : ""}`}
+                style={{ "--v": t.meter } as React.CSSProperties}
+              >
+                <span />
+              </span>
+            ) : null}
           </Reveal>
         ))}
       </div>

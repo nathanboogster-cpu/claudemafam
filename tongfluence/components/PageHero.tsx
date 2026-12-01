@@ -35,17 +35,27 @@ export function PageHero({
   pills?: boolean;
 }) {
   return (
+    <div className="tf-hero tf-hero-soft">
+      <div aria-hidden="true" className="tf-backdrop">
+        <div className="tf-aurora" />
+        <div className="tf-dots" />
+      </div>
     <Section className="pt-6 pb-10 sm:pt-8">
       <div className={image ? "grid gap-10 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-center lg:gap-14" : ""}>
       <div className="max-w-3xl">
-        <Eyebrow>{eyebrow}</Eyebrow>
-        <h1 className="mt-4 font-tf-display text-[2rem] font-bold leading-[1.1] tracking-[-0.02em] text-tf-ink sm:text-5xl lg:text-[3.4rem]">
+        <Eyebrow className="tf-rise">{eyebrow}</Eyebrow>
+        <h1
+          className="tf-rise mt-4 font-tf-display text-[2rem] font-bold leading-[1.1] tracking-[-0.02em] text-tf-ink sm:text-5xl lg:text-[3.4rem]"
+          style={{ "--i": 1 } as React.CSSProperties}
+        >
           {title}
           {accent ? <span className="tf-accent"> {accent}</span> : null}
         </h1>
-        <div className="mt-5 text-lg leading-relaxed text-tf-ink-soft">{intro}</div>
+        <div className="tf-rise mt-5 text-lg leading-relaxed text-tf-ink-soft" style={{ "--i": 2 } as React.CSSProperties}>
+          {intro}
+        </div>
         {meta ? <div className="mt-5 text-sm text-tf-ink-soft">{meta}</div> : null}
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+        <div className="tf-rise mt-8 flex flex-col gap-3 sm:flex-row" style={{ "--i": 3 } as React.CSSProperties}>
           <BookCallButton location={location} label={primaryLabel} />
           {secondary ? (
             <SecondaryCTA href={secondary.href} label={secondary.label} location={location} />
@@ -71,5 +81,6 @@ export function PageHero({
       ) : null}
       </div>
     </Section>
+    </div>
   );
 }

@@ -6,7 +6,7 @@ import { Reveal } from "./Reveal";
 // Trust pills: short, checkable facts, each one true of the business today.
 // Every value is read from the same data the rest of the site publishes, so a
 // pill can never claim something the site does not back up elsewhere.
-type Pill = { icon: React.ComponentType<{ className?: string }>; text: string };
+type Pill = { icon: React.ComponentType<{ className?: string }>; text: string; highlight?: boolean };
 
 export function trustPills(variant: "full" | "compact" = "full"): Pill[] {
   const pills: Pill[] = [
@@ -18,6 +18,8 @@ export function trustPills(variant: "full" | "compact" = "full"): Pill[] {
     pills.push({
       icon: ChartIcon,
       text: `${gbpCallsProof.before.calls} → ${gbpCallsProof.after.calls} calls in a month, one client`,
+      // The measured result is the pill that matters most, so it is the one in colour.
+      highlight: true,
     });
   }
   if (variant === "full") {
@@ -46,8 +48,9 @@ export function TrustPills({
             {p.text}
           </>
         );
-        const cls =
-          "inline-flex items-center gap-1.5 rounded-full border border-tf-border bg-white px-3 py-1.5 text-xs font-semibold text-tf-ink";
+        const cls = `tf-pill inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold text-tf-ink ${
+          p.highlight ? "border-tf-accent/50 bg-tf-brown-wash" : "border-tf-border bg-white"
+        }`;
         return animate ? (
           <Reveal as="li" key={p.text} delay={i * 70} className={cls}>
             {inner}

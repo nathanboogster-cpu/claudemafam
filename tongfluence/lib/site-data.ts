@@ -387,6 +387,9 @@ export const moreResults = {
       client: "Pet Spa Luxe",
       value: "~17 / mo",
       label: "Google profile actions in Oct 2026, up from ~2 in June",
+      // The same two figures as the label, as numbers, for the meter under it.
+      before: { label: "June", value: "~2", n: 2 },
+      after: { label: "Oct 2026", value: "~17", n: 17 },
       screenshots: [] as ProofScreenshot[],
     },
     {
@@ -394,11 +397,94 @@ export const moreResults = {
       client: "Bark and Bork",
       value: "~11 / mo",
       label: "calls from Google in Oct 2026, up from 0 in June–July",
+      before: { label: "June–July", value: "0", n: 0 },
+      after: { label: "Oct 2026", value: "~11", n: 11 },
       screenshots: [] as ProofScreenshot[],
     },
   ],
   method:
     "Source: Google Business Profile Performance (Jun–Nov 2026; November partial) and on-site click tracking. Figures marked ~ are read from Google's monthly chart. Clicks are taps on Call/Book buttons, not confirmed bookings.",
+};
+
+// ---------------------------------------------------------------------------
+// CLIENT RESULTS, AT A GLANCE — the before → after figures shown where there
+// is only room for one line: the chip on the hero video and the cards on the
+// closing band. Nothing new is claimed here. Carlos is read from
+// gbpCallsProof above; the other two repeat the first results line of their
+// build in lib/client-builds.ts, and must be changed together with it.
+// ---------------------------------------------------------------------------
+export const clientResults = [
+  {
+    client: "Carlos",
+    metric: "Calls from Google",
+    from: String(gbpCallsProof.before.calls),
+    to: String(gbpCallsProof.after.calls),
+    note: "one client, in one month",
+  },
+  {
+    client: "Pet Spa Luxe",
+    metric: "Google profile actions / month",
+    from: "~2",
+    to: "~17",
+    note: "Pet Spa Luxe, Jun → Oct 2026",
+  },
+  {
+    client: "Bark and Bork",
+    metric: "Calls / month from Google",
+    from: "0",
+    to: "~11",
+    note: "Bark and Bork, Jun → Oct 2026",
+  },
+];
+
+// ---------------------------------------------------------------------------
+// THE RESULTS RAIL — the dark band under the homepage hero. Four figures,
+// each one already published with its evidence in the Measured section or on
+// a case-study card. `value` is the number that counts up; `prefix` and
+// `suffix` are set around it. The clicks figure repeats the Pet Spa Luxe
+// results line in lib/client-builds.ts and must be changed together with it.
+// ---------------------------------------------------------------------------
+export const resultsRail = {
+  heading: "Results first",
+  items: [
+    {
+      value: Number(gbpCallsProof.multiple.toFixed(1)),
+      decimals: 1,
+      prefix: "",
+      suffix: "×",
+      unit: "",
+      label: "the calls from Google, in one month",
+      client: "Carlos · Feb → Mar 2026",
+    },
+    {
+      value: 17,
+      decimals: 0,
+      prefix: "~",
+      suffix: "",
+      unit: "/ mo",
+      label: "Google profile actions, up from ~2",
+      client: "Pet Spa Luxe · Jun → Oct 2026",
+    },
+    {
+      value: 11,
+      decimals: 0,
+      prefix: "~",
+      suffix: "",
+      unit: "/ mo",
+      label: "calls from Google, up from 0",
+      client: "Bark and Bork · Jun → Oct 2026",
+    },
+    {
+      value: 391,
+      decimals: 0,
+      prefix: "",
+      suffix: "",
+      unit: "",
+      label: "call & booking clicks since click tracking began",
+      client: "Pet Spa Luxe · on-site tracking",
+    },
+  ],
+  note: "Each figure is one client, read from Google Business Profile reports or on-site click tracking. Clicks are taps on Call/Book buttons, not confirmed bookings.",
 };
 
 export const headlineResult: HeadlineResult | null = {

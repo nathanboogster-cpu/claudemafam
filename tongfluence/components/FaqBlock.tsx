@@ -23,7 +23,7 @@ export function FaqBlock({
       <SectionHeading eyebrow={eyebrow} title={title} accent={accent} intro={intro} id={headingId} />
       <div className="mt-8 space-y-3">
         {items.map((item) => (
-          <details key={item.question} className="group rounded-xl border border-tf-border bg-tf-card">
+          <details key={item.question} className="group rounded-xl border border-tf-border bg-tf-card transition-colors hover:border-tf-border-strong">
             <summary className="flex min-h-[56px] cursor-pointer list-none items-start justify-between gap-4 p-5 font-semibold text-tf-ink">
               <span>{item.question}</span>
               <span

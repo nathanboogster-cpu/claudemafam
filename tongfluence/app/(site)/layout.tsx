@@ -1,6 +1,7 @@
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { StickyMobileCTA } from "@/components/StickyMobileCTA";
+import { PointerGlow } from "@/components/PointerGlow";
 
 // Every public page shares this chrome. Keeping it in a route group rather
 // than the root layout means the generated OG image routes don't inherit it.
@@ -19,6 +20,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       </main>
       <Footer />
       <StickyMobileCTA />
+      <PointerGlow />
     </>
   );
 }
