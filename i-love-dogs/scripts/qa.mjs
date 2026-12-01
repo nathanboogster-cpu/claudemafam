@@ -10,7 +10,7 @@ import { chromium } from "playwright";
 import { mkdir } from "node:fs/promises";
 
 const BASE = (process.env.QA_BASE ?? "http://localhost:3100").replace(/\/$/, "");
-const SITE = "https://www.ilovedogsgrooming.com";
+const SITE = "https://www.ilovedogsgrooming.si";
 const TEL = "tel:+16105257387";
 const MAPS = "https://www.google.com/maps/search/?api=1&query=723%20County%20Line%20Rd%2C%20Bryn%20Mawr%2C%20PA%2019010";
 const TOWNS = ["rosemont", "haverford", "ardmore", "villanova", "wynnewood", "havertown", "gladwyne", "radnor"].map(
