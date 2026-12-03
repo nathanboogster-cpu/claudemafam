@@ -434,6 +434,43 @@ export const blogPosts: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: "at-home-ear-care-between-grooming-appointments",
+    title: "At-Home Ear Care Between Grooming Appointments",
+    description:
+      "Why ears are easy to overlook between grooms, what floppy vs. upright ear shapes mean for upkeep, and what to check at home.",
+    date: "2026-12-03",
+    category: "Pet Care",
+    excerpt:
+      "Ears are easy to overlook between grooming visits, but a quick weekly check can catch a problem long before it becomes a bigger one.",
+    relatedPath: PATHS.dog,
+    relatedLabel: "See our Dog Grooming services",
+    content: [
+      {
+        type: "paragraph",
+        text: "Coat and nails tend to get most of the attention between grooming visits, but ears are just as worth keeping an eye on. How much upkeep they need really depends on the shape of a dog's ears, and a quick weekly check at home can catch a problem long before it becomes a bigger one.",
+      },
+      { type: "heading", text: "Why ear shape matters between visits" },
+      {
+        type: "paragraph",
+        text: "Floppy-eared breeds — think Cocker Spaniels, Basset Hounds, or retrievers — trap warmth and moisture against the ear canal, which creates an easy environment for yeast or bacteria to grow. Upright-eared breeds generally get better airflow, but that doesn't mean they're maintenance-free; buildup and debris can still go unnoticed for weeks without a regular check either way.",
+      },
+      { type: "heading", text: "What you can do at home" },
+      {
+        type: "list",
+        items: [
+          "Check ears weekly for odor, redness, or discharge — catching it early makes a real difference",
+          "Use a vet-approved ear cleaner only, and never insert a cotton swab deep into the ear canal",
+          "Dry ears thoroughly after swimming or baths, especially for floppy-eared breeds",
+          "Leave ear hair plucking to a groomer or vet rather than attempting it yourself if you're unsure",
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "If you notice a strong odor, dark discharge, redness, or your dog shaking their head and scratching at their ears frequently, that's usually a sign of an infection beyond what grooming alone can resolve — have a veterinarian take a look. Ear cleaning and ear hair removal are both part of our regular dog grooming service list, so it's an easy thing to have checked at your next appointment.",
+      },
+    ],
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
