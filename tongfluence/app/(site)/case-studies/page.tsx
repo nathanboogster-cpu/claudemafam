@@ -14,6 +14,7 @@ import { RelatedLinks } from "@/components/RelatedLinks";
 import { MeasuredResults } from "@/components/MeasuredResults";
 import { Testimonials } from "@/components/Testimonials";
 import { Reveal } from "@/components/Reveal";
+import { TestimonialVideo } from "@/components/TestimonialVideo";
 
 // SEARCH INTENT
 //   Primary query:    dog grooming marketing case studies / dog groomer SEO
@@ -81,7 +82,10 @@ export default function CaseStudiesPage() {
             intro="Quoted word for word from emails and texts, with the original message under each one."
           />
         </Reveal>
-        <div className="mt-8">
+        <div className="mx-auto mt-8 max-w-3xl">
+          <TestimonialVideo location="case_studies_testimonials" />
+        </div>
+        <div className="mt-10">
           <Testimonials />
         </div>
           <p className="mt-6 text-sm">
