@@ -705,6 +705,49 @@ export const blogPosts: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: "keeping-a-doodle-coat-mat-free",
+    title: "Keeping a Doodle or Poodle Coat Mat-Free Between Grooms",
+    seoTitle: "Doodle & Poodle Mat Prevention | I Love Dogs",
+    description:
+      "Where doodle and poodle coats tend to mat, what happens if a mat sets in, and how to keep up between grooms. From I Love Dogs in Bryn Mawr, PA.",
+    date: "2026-12-04",
+    category: "Coat Care",
+    kind: "service",
+    tag: "Doodle & Poodle Grooming",
+    excerpt: "Curly and wavy coats keep growing, and they mat close to the skin if brushing falls behind.",
+    relatedPath: `${PATHS.dogGrooming}doodle-grooming/`,
+    relatedLabel: "Doodle & Poodle Grooming",
+    content: [
+      {
+        type: "paragraph",
+        text: "Doodles and poodles have curly or wavy coats that keep growing, which is part of why owners love them and part of why they take more upkeep than a short-coated dog. We groom doodles and poodles through The Works (from $115) or Full Spa Day (from $150), both with a full haircut or tidy-up trim.",
+      },
+      { type: "heading", text: "Where mats tend to form" },
+      {
+        type: "paragraph",
+        text: "Curly and wavy coats mat close to the skin, and it usually happens in the same few spots: behind the ears, under the legs, and around the collar. These are places that get less brushing at home and more friction, so they're worth checking often, not just when the rest of the coat looks due.",
+      },
+      { type: "heading", text: "If a mat is already there" },
+      {
+        type: "list",
+        items: [
+          "A coat that's already matted may need to be clipped shorter than you'd like to remove the mats comfortably.",
+          "Regular appointments are the best way to keep the length you want, since they catch mats before they set in close to the skin.",
+          "Tell us the length and style you'd like when you call, so we know what we're working toward.",
+        ],
+      },
+      { type: "heading", text: "Ears need attention too" },
+      {
+        type: "paragraph",
+        text: "Floppy, hairy ears are common in doodles and poodles, which is why ear cleaning is part of The Works. Between visits, check your dog's ears for buildup or odor, and ask your vet about anything that looks red, swollen, or seems to bother your dog.",
+      },
+      {
+        type: "paragraph",
+        text: "Call 610-525-7387 to book your doodle or poodle's next groom, or ask about pickup and delivery from your address.",
+      },
+    ],
+  },
 ];
 
 export function getBlogPost(slug: string) {
