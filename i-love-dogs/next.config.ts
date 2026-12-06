@@ -28,8 +28,8 @@ const nextConfig: NextConfig = {
     return [
       { source: "/home", destination: "/", statusCode: 301 },
       { source: "/home/", destination: "/", statusCode: 301 },
-      { source: "/blog/warm-bath-nervous-dogs-haverford", destination: "/blog/why-a-warm-bath-matters-haverford/", statusCode: 301 },
-      { source: "/blog/warm-bath-nervous-dogs-haverford/", destination: "/blog/why-a-warm-bath-matters-haverford/", statusCode: 301 },
+      { source: "/blog/warm-bath-nervous-dogs-haverford", destination: "/blog/warm-dog-bath-haverford/", statusCode: 301 },
+      { source: "/blog/warm-bath-nervous-dogs-haverford/", destination: "/blog/warm-dog-bath-haverford/", statusCode: 301 },
     ];
   },
 };

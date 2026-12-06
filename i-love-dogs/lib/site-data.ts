@@ -232,10 +232,10 @@ export const townPages = [
       "Haverford sits between Bryn Mawr and Ardmore on the Main Line, and it is one of the towns our salon on County Line Road serves.",
     angle:
       "Haverford dog owners can bring their dog to the salon. Rather not make the trip? Call with your address and we will confirm whether pickup and delivery covers it.",
-    gettingHere: ["From Haverford, Google Maps routes you via E Railroad Ave and E Haverford Rd: about 1.4 miles, roughly 6 minutes to 723 County Line Rd.", "Every bath uses water from our tankless heater, so it stays warm for the whole wash and your dog isn't left shivering in cool water."],
+    gettingHere: ["From Haverford, Google Maps routes you via E Railroad Ave and E Haverford Rd: about 1.4 miles, roughly 6 minutes to 723 County Line Rd.", "Every bath uses water from our tankless heater, so it stays warm for the whole wash.", "Haverford dogs can book any of our grooming services: a dog bath and blow dry, a haircut or tidy-up trim, a nail trim, ear cleaning, de-shedding or deep conditioning, and teeth brushing."],
     faqs: [
       { question: "How far is the salon from Haverford?", answer: "About 1.4 miles (about 6 minutes) via E Railroad Ave and E Haverford Rd, according to Google Maps. Times vary with traffic." },
-      { question: "Does the bath water stay warm?", answer: "Yes. Our tankless heater keeps the bath warm from the first rinse to the last, so the water doesn't run cool halfway through, even for a big dog." },
+      { question: "Which dog grooming services can I book from Haverford?", answer: "All of them, through three packages. Bath & Pamper (from $75) is a bath, blow dry, brushing and nail trim. The Works (from $115) adds a full haircut or tidy-up trim, ear cleaning and a cologne spritz. Full Spa Day (from $150) adds a skin and coat treatment such as de-shedding or deep conditioning, paw balm and teeth brushing." },
     ],
   },
   {
@@ -353,7 +353,7 @@ export const servicePages = [
       "If your dog's skin is red, flaky or itchy, check with your vet.",
     ],
     packages: ["Bath & Pamper", "The Works", "Full Spa Day"],
-    guideSlug: "why-a-warm-bath-matters-haverford",
+    guideSlug: "warm-dog-bath-haverford",
     photo: "groomed-two-fluffy-dogs",
   },
   {
@@ -523,7 +523,7 @@ export const servicePages = [
     ],
     goodToKnow: [
       "Curly and wavy coats mat close to the skin, often behind the ears, under the legs and around the collar, so brushing between visits matters.",
-      "Regular appointments, with brushing at home in between, keep the coat from matting and help you keep the length you want.",
+      "We groom goldendoodles, labradoodles, bernedoodles and other doodle mixes, as well as standard, miniature and toy poodles.",
       "Floppy, hairy ears are common in doodles and poodles, which is why ear cleaning is part of The Works.",
     ],
     packages: ["The Works", "Full Spa Day"],

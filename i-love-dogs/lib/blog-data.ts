@@ -132,11 +132,11 @@ export const blogPosts: BlogPost[] = [
     ],
   },
   {
-    slug: "why-a-warm-bath-matters-haverford",
-    title: "Why a Warm Bath Matters: Notes for Haverford Dog Owners",
-    seoTitle: "Why a Warm Dog Bath Matters | Haverford, PA",
+    slug: "warm-dog-bath-haverford",
+    title: "Dog Baths Near Haverford, PA: Why a Warm Bath Matters",
+    seoTitle: "Dog Bath Near Haverford, PA | Warm Water Matters",
     description:
-      "Why water temperature matters at bath time, and how I Love Dogs keeps every bath warm with a tankless system. For Haverford dog owners.",
+      "Why water temperature matters in a dog bath, what our bath and blow dry includes, and tips for bathing at home. For Haverford, PA dog owners.",
     date: "2026-11-02",
     category: "Bath Time",
     kind: "town",
@@ -158,6 +158,20 @@ export const blogPosts: BlogPost[] = [
       {
         type: "paragraph",
         text: "We heat our water with a tankless system, so the bath stays warm from the first rinse to the last. There's no tank to run out halfway through a big dog. We also wash with chemical-free products.",
+      },
+      { type: "heading", text: "What a dog bath at our salon includes" },
+      {
+        type: "list",
+        items: [
+          "A bath in warm water with chemical-free products.",
+          "A full blow dry, so the coat isn't left damp.",
+          "Brushing to lift out loose hair and small tangles.",
+          "A nail trim.",
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "That's our Bath & Pamper package, from $75. The Works (from $115) adds a full haircut or tidy-up trim, ear cleaning and a cologne spritz, and Full Spa Day (from $150) adds a skin and coat treatment, paw balm and teeth brushing.",
       },
       { type: "heading", text: "Bathing your dog at home" },
       {
@@ -721,7 +735,7 @@ export const blogPosts: BlogPost[] = [
     content: [
       {
         type: "paragraph",
-        text: "Doodles and poodles have curly or wavy coats that keep growing, which is part of why owners love them and part of why they take more upkeep than a short-coated dog. We groom doodles and poodles through The Works (from $115) or Full Spa Day (from $150), both with a full haircut or tidy-up trim.",
+        text: "Goldendoodles, labradoodles, bernedoodles and poodles have curly or wavy coats that keep growing, which is part of why owners love them and part of why they take more upkeep than a short-coated dog. We groom doodles and poodles through The Works (from $115) or Full Spa Day (from $150), both with a full haircut or tidy-up trim.",
       },
       { type: "heading", text: "Where mats tend to form" },
       {
@@ -732,8 +746,8 @@ export const blogPosts: BlogPost[] = [
       {
         type: "list",
         items: [
-          "Brush those spots between visits, not just the parts of the coat you can see.",
-          "Regular appointments are the best way to keep the length you want, since they keep the coat from matting in the first place.",
+          "Brush behind the ears, under the legs and around the collar between visits, not just the parts of the coat you can see.",
+          "Book regular doodle and poodle grooms. Ask us how often suits your dog's coat and the length you like.",
           "Tell us the length and style you'd like when you call, so we know what we're working toward.",
         ],
       },

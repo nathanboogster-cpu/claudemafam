@@ -40,11 +40,11 @@ export default function HomePage() {
               Dog Grooming in Bryn Mawr, PA
             </h1>
             <p className="mt-4 text-lg text-ink-soft">
-              Ever seen your dog shiver through a bath?
+              Looking for a dog groomer on the Main Line?
               <br />
-              A cold bath will do that.
+              Every groom starts with a warm bath that never runs cold, from our tankless heater.
               <br />
-              Ours never runs cold, because we heat the water with a tankless system.
+              Then a haircut, nail trim, ear cleaning or full spa day, whatever your dog needs.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <CallButton location="hero" />
