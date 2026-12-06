@@ -40,7 +40,7 @@ export default function HomePage() {
               Dog Grooming in Bryn Mawr, PA
             </h1>
             <p className="mt-4 text-lg text-ink-soft">
-              Ever had a dog fight the bath the whole way through?
+              Ever seen your dog shiver through a bath?
               <br />
               A cold bath will do that.
               <br />

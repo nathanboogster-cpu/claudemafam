@@ -132,47 +132,47 @@ export const blogPosts: BlogPost[] = [
     ],
   },
   {
-    slug: "warm-bath-nervous-dogs-haverford",
-    title: "Why a Warm Bath Helps Nervous Dogs: Notes for Haverford Dog Owners",
-    seoTitle: "Warm Baths for Nervous Dogs | Haverford, PA",
+    slug: "why-a-warm-bath-matters-haverford",
+    title: "Why a Warm Bath Matters: Notes for Haverford Dog Owners",
+    seoTitle: "Why a Warm Dog Bath Matters | Haverford, PA",
     description:
-      "Why water temperature matters to anxious dogs at bath time, and how I Love Dogs keeps every bath warm with a tankless system. For Haverford owners.",
+      "Why water temperature matters at bath time, and how I Love Dogs keeps every bath warm with a tankless system. For Haverford dog owners.",
     date: "2026-11-02",
     category: "Bath Time",
     kind: "town",
     tag: "Haverford",
-    excerpt: "Plenty of dogs who fight the bath aren't scared of water. They're cold.",
+    excerpt: "A wet coat holds water against the skin, so a bath that runs cool leaves a dog cold fast.",
     relatedPath: townPath("Haverford"),
     relatedLabel: "Dog grooming for Haverford, PA",
     content: [
       {
         type: "paragraph",
-        text: "Haverford sits between Bryn Mawr and Ardmore, near our salon on County Line Road. If your dog dreads bath time, you're not alone. Plenty of dogs who fight the bath aren't scared of water at all. They're cold.",
+        text: "Haverford sits between Bryn Mawr and Ardmore, near our salon on County Line Road. Every groom we do starts with a bath, and one thing we pay close attention to is something owners rarely think about: the water temperature.",
       },
       { type: "heading", text: "Why temperature matters" },
       {
         type: "paragraph",
-        text: "A bath that starts warm and turns lukewarm halfway through is unpleasant for anyone, and dogs notice. A wet coat holds water against the skin, so a dog can feel chilled quickly. Many dogs relax more when the water stays at a steady, comfortable temperature from start to finish.",
+        text: "A bath that starts warm and turns lukewarm halfway through is unpleasant for anyone, and dogs notice. A wet coat holds water against the skin, so a dog can feel chilled quickly, especially a big dog or one with a thick coat that takes longer to wash. Water that stays at a steady, comfortable temperature from start to finish keeps bath time pleasant.",
       },
       { type: "heading", text: "How we keep the bath warm" },
       {
         type: "paragraph",
         text: "We heat our water with a tankless system, so the bath stays warm from the first rinse to the last. There's no tank to run out halfway through a big dog. We also wash with chemical-free products.",
       },
-      { type: "heading", text: "Helping a nervous dog at home" },
+      { type: "heading", text: "Bathing your dog at home" },
       {
         type: "list",
         items: [
           "Use water that feels comfortably warm on the inside of your wrist.",
-          "Keep sessions short and calm, and praise your dog throughout.",
-          "Lay a towel or mat in the tub so they don't slip.",
+          "Lay a towel in the tub so your dog doesn't slip.",
+          "Rinse thoroughly so no shampoo is left in the coat.",
           "Dry them well afterwards so they don't stay damp and cold.",
-          "If your dog seems unusually anxious or in pain, check with your vet.",
+          "If your dog's skin looks red, flaky or itchy, check with your vet.",
         ],
       },
       {
         type: "paragraph",
-        text: "Tell us about your dog when you call 610-525-7387, especially if they get nervous. Theresa has over 50 years of experience caring for dogs, and she and her daughter Jolie work side by side at the salon.",
+        text: "Call 610-525-7387 to book a groom. Theresa has over 50 years of experience caring for dogs, and she and her daughter Jolie work side by side at the salon.",
       },
     ],
   },
@@ -358,7 +358,7 @@ export const blogPosts: BlogPost[] = [
       {
         type: "list",
         items: [
-          "Let us know about anything that matters for your dog, such as nerves or a sensitive spot.",
+          "Let us know about anything that matters for your dog, such as a sensitive spot.",
           "Tell us which package you'd like: Bath & Pamper, The Works or Full Spa Day.",
         ],
       },
@@ -481,7 +481,7 @@ export const blogPosts: BlogPost[] = [
       { type: "heading", text: "A gentle bath" },
       {
         type: "paragraph",
-        text: "We wash with chemical-free products, and our water is heated by a tankless system, so the bath stays warm from the first rinse to the last. That steady warmth matters to a lot of dogs. Our post for Haverford owners explains why a warm bath helps nervous dogs.",
+        text: "We wash with chemical-free products, and our water is heated by a tankless system, so the bath stays warm from the first rinse to the last. That steady warmth matters to a lot of dogs. Our post for Haverford owners explains why a warm bath matters.",
       },
       { type: "heading", text: "A blow dry" },
       {
@@ -642,7 +642,7 @@ export const blogPosts: BlogPost[] = [
         items: [
           "Whether we cover your address. We confirm this for every booking.",
           "Which package your dog needs: Bath & Pamper, The Works or Full Spa Day.",
-          "Anything about your dog we should know, such as nerves or a sensitive spot.",
+          "Anything about your dog we should know, such as a sensitive spot.",
         ],
       },
       { type: "heading", text: "Where we serve" },
@@ -696,7 +696,7 @@ export const blogPosts: BlogPost[] = [
         items: [
           "Handle your puppy's paws, ears and mouth often at home, in short, calm sessions, so being touched there feels normal.",
           "Keep early visits short and positive rather than trying to do everything at once.",
-          "If your puppy seems unusually fearful or in pain during handling, check with your vet.",
+          "If your puppy seems sore or in pain when handled, check with your vet.",
         ],
       },
       {
@@ -710,7 +710,7 @@ export const blogPosts: BlogPost[] = [
     title: "Keeping a Doodle or Poodle Coat Mat-Free Between Grooms",
     seoTitle: "Doodle & Poodle Mat Prevention | I Love Dogs",
     description:
-      "Where doodle and poodle coats tend to mat, what happens if a mat sets in, and how to keep up between grooms. From I Love Dogs in Bryn Mawr, PA.",
+      "Where doodle and poodle coats tend to mat and how to stay ahead of it between grooms. From I Love Dogs in Bryn Mawr, PA.",
     date: "2026-12-04",
     category: "Coat Care",
     kind: "service",
@@ -728,12 +728,12 @@ export const blogPosts: BlogPost[] = [
         type: "paragraph",
         text: "Curly and wavy coats mat close to the skin, and it usually happens in the same few spots: behind the ears, under the legs, and around the collar. These are places that get less brushing at home and more friction, so they're worth checking often, not just when the rest of the coat looks due.",
       },
-      { type: "heading", text: "If a mat is already there" },
+      { type: "heading", text: "Staying ahead of mats" },
       {
         type: "list",
         items: [
-          "A coat that's already matted may need to be clipped shorter than you'd like to remove the mats comfortably.",
-          "Regular appointments are the best way to keep the length you want, since they catch mats before they set in close to the skin.",
+          "Brush those spots between visits, not just the parts of the coat you can see.",
+          "Regular appointments are the best way to keep the length you want, since they keep the coat from matting in the first place.",
           "Tell us the length and style you'd like when you call, so we know what we're working toward.",
         ],
       },

@@ -106,6 +106,11 @@ Pampered Puppies skeleton has. The one award shown, "Voted Best of Philly",
 was added at the agency's request, worded as on the client's current site;
 it has no year or publication, so the site names neither.
 
+The salon steers clear of matted dogs and anxious dogs (Jolie, December
+2026), so no page may suggest it specializes in or handles either: no
+"nervous dog" copy and no "if your dog is already matted" advice. Advice on
+preventing mats at home is fine. `npm run qa` fails on that wording.
+
 ## Needs owner input before launch
 
 1. Confirmed opening hours.
