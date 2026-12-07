@@ -128,12 +128,19 @@ and documented where they bite:
    | `logo-horizontal.png` | Header. Mark and wordmark side by side. |
    | `logo-lockup.png` | Footer. The stacked lockup as supplied. |
    | `logo-mark.png` | The emblem alone, for square contexts. |
-   | `logo-favicon.png` | Tab icon. A tighter crop onto the TF. |
+   | `logo-favicon.png` | The 16px frame of the tab icon. A tighter crop onto the TF. |
 
    The horizontal variant exists because the supplied lockup is stacked, and
    scaled to fit a 64px header bar its wordmark lands about five pixels
    tall. The favicon is a tighter crop for the same reason: the arc, swoosh
    and bars are the first things to disappear at 16px.
+
+   The icons themselves are plain files in `app/`, made from that artwork on
+   the paper ground: `favicon.ico` (16, 32 and 48px, for anything that asks
+   for `/favicon.ico` directly), `icon.png` (192px, the size Google wants
+   for search results) and `apple-icon.png` (180px, for iPhone home
+   screens). The full emblem is used from 32px up. Replace all three
+   together if the logo changes.
 
    If a vector export (`.svg`) ever exists it is worth dropping in —
    `lib/brand-logo.ts` prefers `logo-*.svg` over the PNG automatically and
