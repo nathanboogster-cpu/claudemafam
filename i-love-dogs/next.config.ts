@@ -22,10 +22,14 @@ const nextConfig: NextConfig = {
   },
   // The client's current Squarespace site has /home indexed. Send it to the
   // home page in one hop with a true 301 (Next's `permanent` would be 308).
+  // The Haverford bath post was renamed at the owner's request (the salon
+  // doesn't take anxious dogs); its old URL 301s to the new one.
   async redirects() {
     return [
       { source: "/home", destination: "/", statusCode: 301 },
       { source: "/home/", destination: "/", statusCode: 301 },
+      { source: "/blog/warm-bath-nervous-dogs-haverford", destination: "/blog/warm-dog-bath-haverford/", statusCode: 301 },
+      { source: "/blog/warm-bath-nervous-dogs-haverford/", destination: "/blog/warm-dog-bath-haverford/", statusCode: 301 },
     ];
   },
 };

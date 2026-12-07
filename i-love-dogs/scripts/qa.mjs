@@ -62,6 +62,10 @@ const FORBIDDEN = [
   /testimonial/i,
   /(?<!facebook\.com\/)ilovedogspetgrooming\.com/i,
   /look no further|pride ourselves|fur-ever|pawsome|groomer comes to|come to your (home|door)/i,
+  // The salon steers clear of matted and anxious dogs (Jolie, Dec 2026), so
+  // the site must not suggest it handles them. Mat prevention advice is fine.
+  /\bmatted\b|de-?matting/i,
+  /nervous|anxious|anxiety|fearful|scared|fight the bath|tense up/i,
 ];
 
 // Hours-like strings. Checked against visible text only: SVG path data in the
