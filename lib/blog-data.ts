@@ -471,6 +471,43 @@ export const blogPosts: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: "why-nail-trims-matter-and-what-helps",
+    title: "Why Nail Trims Are a Bigger Deal Than They Look",
+    description:
+      "Why overgrown nails cause more problems than most pet parents realize, why dogs often dread the clippers, and what makes nail trims easier.",
+    date: "2026-12-07",
+    category: "Grooming Tips",
+    excerpt:
+      "Nail trims tend to get put off longer than other grooming tasks, but overgrown nails cause more problems than most pet parents realize.",
+    relatedPath: PATHS.dog,
+    relatedLabel: "See our Dog Grooming services",
+    content: [
+      {
+        type: "paragraph",
+        text: "Nail trims tend to get put off longer than other grooming tasks — there's no visible coat change to notice, so it's easy to lose track of how overdue they are. But overgrown nails cause more problems than most pet parents realize, and getting ahead of them makes the whole process easier on everyone.",
+      },
+      { type: "heading", text: "Why overgrown nails are a bigger deal than they seem" },
+      {
+        type: "paragraph",
+        text: "Long nails change how a dog's foot bears weight, which can affect posture and gait over time, not just the paw itself. They're also more likely to catch, snag, or tear, which is genuinely painful. In more serious cases, a nail can curl around and grow into the pad — that's a situation for a veterinarian, not something to address with grooming alone.",
+      },
+      { type: "heading", text: "Why dogs dread it — and what helps" },
+      {
+        type: "list",
+        items: [
+          "The quick (a blood vessel inside the nail) makes an overly aggressive trim risky, which is part of why dogs sense tension and get nervous about it",
+          "Smaller, more frequent trims mean less is cut each time — letting nails grow long and then needing one big cut tends to be more stressful",
+          "Filing can be a gentler alternative to clipping for a dog who's especially sensitive about their paws",
+          "The same calm, go-slow handling that helps an anxious dog through a full groom helps just as much for nail trims specifically",
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "If a nail is bleeding and won't stop, has curled into the pad, or your dog is limping afterward, that's a question for your veterinarian rather than something to manage at home. Nail trim and filing are part of our regular dog grooming service list, and keeping them on a regular schedule is the easiest way to avoid a harder trim later.",
+      },
+    ],
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
