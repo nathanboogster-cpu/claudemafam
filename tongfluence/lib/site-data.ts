@@ -340,14 +340,11 @@ export type HeadlineResult = {
 export const gbpCallsProof = {
   metric: "Calls made from your Business Profile",
   source: "Google Business Profile → Performance → Calls",
-  // Carlos has agreed to be named. He runs SurePool, a pool company, not a
-  // grooming business, which is why he is not in lib/client-builds.ts. The
-  // result stays on the site because both Google reports are attached, but it
-  // is labelled as a pool company wherever it appears, and the grooming
-  // clients' results are shown ahead of it.
+  // Carlos has agreed to be named. He is a grooming client of Tongfluence
+  // from before the builds catalogued in lib/client-builds.ts, which is why he
+  // is not in that table: the table counts websites built in this repo, and
+  // his was not.
   clientName: "Carlos",
-  clientBusiness: "SurePool",
-  clientTrade: "a pool company",
   // Appointments actually booked, as reported from his booking software. This
   // is the number the video title is about, so it matters more than calls —
   // and it is held to the same standard. `period` is required before it
@@ -357,11 +354,8 @@ export const gbpCallsProof = {
     count: 23,
     approximate: true,
     source: "MoeGo (the client's booking and scheduling software)",
-    // Left empty on purpose, so the tile does not render. MoeGo is booking
-    // software for pet groomers, and this result is a pool company's, so the
-    // figure cannot be shown under it until the owner confirms where it came
-    // from. Restore "in March 2026" to show it again.
-    period: "" as string,
+    // The same window as the calls figure.
+    period: "in March 2026",
   },
   before: { label: "February 2026", calls: 24, days: 28, image: "/images/proof/gbp-calls-february-2026.jpg" },
   after: { label: "March 2026", calls: 77, days: 31, image: "/images/proof/gbp-calls-march-2026.jpg" },
@@ -416,18 +410,18 @@ export const moreResults = {
 // ---------------------------------------------------------------------------
 // CLIENT RESULTS, AT A GLANCE — the before → after figures shown where there
 // is only room for one line: the chip on the hero video and the cards on the
-// closing band. Nothing new is claimed here. The two grooming clients come
-// first and repeat the first results line of their build in
-// lib/client-builds.ts (change them together). SurePool is read from
-// gbpCallsProof above and is always labelled as a pool company.
+// closing band. Nothing new is claimed here. Carlos is read from
+// gbpCallsProof above; the other two repeat the first results line of their
+// build in lib/client-builds.ts, and must be changed together with it. All
+// three are grooming businesses.
 // ---------------------------------------------------------------------------
 export const clientResults = [
   {
-    client: "Bark and Bork",
-    metric: "Calls / month from Google",
-    from: "0",
-    to: "~11",
-    note: "Bark and Bork, Jun → Oct 2026",
+    client: "Carlos",
+    metric: "Calls from Google",
+    from: String(gbpCallsProof.before.calls),
+    to: String(gbpCallsProof.after.calls),
+    note: "one groomer, in one month",
   },
   {
     client: "Pet Spa Luxe",
@@ -437,11 +431,11 @@ export const clientResults = [
     note: "Pet Spa Luxe, Jun → Oct 2026",
   },
   {
-    client: "SurePool",
-    metric: "Calls from Google",
-    from: String(gbpCallsProof.before.calls),
-    to: String(gbpCallsProof.after.calls),
-    note: "SurePool, a pool company, in one month",
+    client: "Bark and Bork",
+    metric: "Calls / month from Google",
+    from: "0",
+    to: "~11",
+    note: "Bark and Bork, Jun → Oct 2026",
   },
 ];
 
@@ -456,13 +450,13 @@ export const resultsRail = {
   heading: "Results first",
   items: [
     {
-      value: 11,
-      decimals: 0,
-      prefix: "~",
-      suffix: "",
-      unit: "/ mo",
-      label: "calls from Google, up from 0",
-      client: "Bark and Bork · Jun → Oct 2026",
+      value: Number(gbpCallsProof.multiple.toFixed(1)),
+      decimals: 1,
+      prefix: "",
+      suffix: "×",
+      unit: "",
+      label: "the calls from Google, in one month",
+      client: "Carlos, a groomer · Feb → Mar 2026",
     },
     {
       value: 17,
@@ -474,6 +468,15 @@ export const resultsRail = {
       client: "Pet Spa Luxe · Jun → Oct 2026",
     },
     {
+      value: 11,
+      decimals: 0,
+      prefix: "~",
+      suffix: "",
+      unit: "/ mo",
+      label: "calls from Google, up from 0",
+      client: "Bark and Bork · Jun → Oct 2026",
+    },
+    {
       value: 391,
       decimals: 0,
       prefix: "",
@@ -482,17 +485,8 @@ export const resultsRail = {
       label: "call & booking clicks since click tracking began",
       client: "Pet Spa Luxe · on-site tracking",
     },
-    {
-      value: Number(gbpCallsProof.multiple.toFixed(1)),
-      decimals: 1,
-      prefix: "",
-      suffix: "×",
-      unit: "",
-      label: "the calls from Google, in one month",
-      client: "SurePool, a pool company · Feb → Mar 2026",
-    },
   ],
-  note: "Each figure is one client, read from Google Business Profile reports or on-site click tracking. The first three are grooming businesses. SurePool is a pool company. Clicks are taps on Call/Book buttons, not confirmed bookings.",
+  note: "Each figure is one grooming client, read from Google Business Profile reports or on-site click tracking. Clicks are taps on Call/Book buttons, not confirmed bookings.",
 };
 
 // ---------------------------------------------------------------------------
@@ -648,7 +642,7 @@ export const preCallAnswers: { slug: string; question: string; answer: string[] 
 export const headlineResult: HeadlineResult | null = {
   claim: "3× more calls from Google, in one month",
   metric: "Calls made from the Google Business Profile. That is the tap-to-call button on the listing.",
-  sample: "Carlos of SurePool, a pool company. One Tongfluence client, not a groomer and not an average.",
+  sample: "Carlos, a groomer and one Tongfluence client. This is one business, not an average.",
   period: "February 2026 (24 calls, 28 days) against March 2026 (77 calls, 31 days).",
   source: "Google's own report for the profile. The two screenshots are shown next to the numbers.",
   method:

@@ -190,5 +190,6 @@ for the brand name. What the data changed:
 - **Not built, on purpose:** "text marketing for dog groomers" and "grooming
   software reviews" get impressions, but neither is something we sell.
 
-Measured results now lead with the grooming clients. The 24 → 77 calls
-figure is SurePool's, a pool company, and is labelled that way everywhere.
+Measured results lead with the 24 → 77 calls figure. It is Carlos's, a
+grooming client, shown with Google's two reports. (It was mislabelled as a
+pool company's for a week in December 2026; the owner corrected that.)
