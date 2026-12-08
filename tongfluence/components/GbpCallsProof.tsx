@@ -11,7 +11,7 @@ import { Reveal } from "./Reveal";
 // here, but not as a five-row form repeated above a caption that repeats them.
 export function GbpCallsProof({ location }: { location: string }) {
   const p = gbpCallsProof;
-  const who = p.clientName ? `${p.clientName} of ${p.clientBusiness}, ${p.clientTrade}` : "One client";
+  const who = p.clientName || "One client";
   const appts = p.appointments.period ? p.appointments : null;
 
   // Each calls tile carries a bar filled to its share of the larger month, so
@@ -111,7 +111,7 @@ export function GbpCallsProof({ location }: { location: string }) {
       </div>
 
       <figcaption className="mt-4 text-sm leading-relaxed text-tf-ink-soft">
-        {who}. One Tongfluence client, and not a groomer. Google counted the calls. The reports are above.
+        {who}, one Tongfluence grooming client. Google counted the calls. The reports are above.
         {appts ? " The appointments are a rough count from his booking software." : ""}
         <details className="group mt-2">
           <summary className="inline-block cursor-pointer list-none py-2 font-medium text-tf-brown-dark underline underline-offset-4 hover:text-tf-brown-darker">
