@@ -57,6 +57,7 @@ export default function CaseStudiesPage() {
         }
         location="case_studies_hero"
         secondary={{ href: PATHS.marketing, label: "How the work fits together" }}
+        media={<TestimonialVideo location="case_studies_hero" />}
       />
 
       <Section width="narrow" className="py-12" labelledBy="measured">
@@ -82,10 +83,7 @@ export default function CaseStudiesPage() {
             intro="Quoted word for word from emails and texts, with the original message under each one."
           />
         </Reveal>
-        <div className="mx-auto mt-8 max-w-3xl">
-          <TestimonialVideo location="case_studies_testimonials" />
-        </div>
-        <div className="mt-10">
+        <div className="mt-8">
           <Testimonials />
         </div>
           <p className="mt-6 text-sm">
