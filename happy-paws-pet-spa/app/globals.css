@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+:root {
+  /* Happy Paws palette, from the client's current site and logo
+     (happypawsspa.com): logo blue #2b597d, sunny yellow #f5b52e, white.
+     Laura asked to keep the yellow-and-white look. Blue passes WCAG AA as
+     text on white and cream, so it carries links and headings accents;
+     yellow is the primary CTA fill, always under dark ink. */
+  --color-cream: #fffdf6;
+  --color-cream-deep: #fff4d6;
+  --color-ink: #1f2a33;
+  --color-ink-soft: #4d5a64;
+  --color-teal: #2b597d;
+  --color-brand: #2b597d;
+  --color-brand-dark: #1f4461;
+  --color-brand-light: #dde9f3;
+  --color-accent: #f5b52e;
+  --color-accent-hover: #e9a516;
+  --color-on-accent: #1f2a33;
+  --color-white: #ffffff;
+  --color-border: #f0e3bf;
+}
+
+@theme inline {
+  --color-cream: var(--color-cream);
+  --color-cream-deep: var(--color-cream-deep);
+  --color-ink: var(--color-ink);
+  --color-ink-soft: var(--color-ink-soft);
+  --color-teal: var(--color-teal);
+  --color-brand: var(--color-brand);
+  --color-brand-dark: var(--color-brand-dark);
+  --color-brand-light: var(--color-brand-light);
+  --color-accent: var(--color-accent);
+  --color-accent-hover: var(--color-accent-hover);
+  --color-on-accent: var(--color-on-accent);
+  --color-white: var(--color-white);
+  --color-border: var(--color-border);
+  /* Montserrat (self-hosted, app/fonts) for labels, prices and stats.
+     Body copy is Inter. */
+  --font-sans: var(--font-inter), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-montserrat), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Headings (and FAQ questions) set in the display style use Playfair
+   Display, a warm serif close to the Georgia headings on the client's
+   current site. Eyebrow labels, prices and stats stay in Montserrat. */
+:is(h1, h2, h3, h4, dt).font-display {
+  font-family: var(--font-playfair), Georgia, "Times New Roman", serif;
+}
+
+/* Keep anchored headings (e.g. #pricing) clear of the 64px sticky header. */
+[id] {
+  scroll-margin-top: 5rem;
+}
+
+/* Reserve space so the sticky mobile CTA bar never overlaps content */
+@media (max-width: 767px) {
+  body {
+    padding-bottom: 4.75rem;
+  }
+}
