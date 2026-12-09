@@ -18,7 +18,7 @@ const pageUrl = `${SITE_URL}${PATHS.services}`;
 export const metadata = pageMetadata({
   title: "Dog & Cat Grooming Services in Lakeland, FL | Happy Paws",
   description:
-    "Every grooming service at Happy Paws Pet Spa in Lakeland, FL: full grooms, baths, cat grooming, doodles, breed cuts, dematting, nails and teeth. Call (863) 644-4223.",
+    "Every service at Happy Paws Pet Spa in Lakeland, FL: full grooms, baths, cat grooming, doodles, breed cuts, dematting, nails and teeth. Call (863) 644-4223.",
   path: PATHS.services,
 });
 

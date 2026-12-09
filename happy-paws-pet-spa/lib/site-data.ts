@@ -479,7 +479,7 @@ export const servicePages = [
     schemaName: "Puppy Grooming",
     seoTitle: "Puppy Grooming in Lakeland, FL | Happy Paws Pet Spa",
     description:
-      "Puppy grooming in Lakeland, FL: a gentle first bath, nails and trim to get your puppy used to the salon, priced by size. Happy Paws Pet Spa. Call (863) 644-4223.",
+      "Puppy grooming in Lakeland, FL: a gentle first bath, nails and trim to get your puppy used to the salon, priced by size. Call (863) 644-4223.",
     hook: "Is your puppy due for their very first groom?",
     intro:
       "We groom puppies with the same services as grown dogs, priced by size. For a first visit, a bath and brush with a nail trim keeps things short. When your puppy's coat needs shaping, a face, feet and tail trim or a full groom is next.",

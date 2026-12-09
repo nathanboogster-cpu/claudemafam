@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { business, PATHS, SITE_URL, serviceAreaList, townPages } from "@/lib/site-data";
+import { business, PATHS, SITE_URL, townPages } from "@/lib/site-data";
 import { pageMetadata } from "@/lib/metadata";
 import { CallButton, TextButton } from "@/components/CTAButton";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
@@ -10,7 +10,7 @@ import { BottomCta } from "@/components/BottomCta";
 
 export const metadata = pageMetadata({
   title: "Pet Groomer Serving Polk County & Tampa | Happy Paws Pet Spa",
-  description: `Happy Paws Pet Spa in Lakeland grooms dogs and cats for ${serviceAreaList}, FL. Drive times from each town. Call (863) 644-4223.`,
+  description: "Dog and cat grooming in Lakeland for Bartow, Mulberry, Plant City, Auburndale, Winter Haven, Haines City and Tampa, with drive times. (863) 644-4223.",
   path: PATHS.serviceArea,
 });
 
@@ -58,7 +58,7 @@ export default function ServiceAreaPage() {
               {townPages.map((t) => (
                 <tr key={t.slug}>
                   <th scope="row" className="py-2 pr-4 text-left">
-                    <Link href={t.slug} className="font-semibold text-brand hover:underline">
+                    <Link href={t.slug} className="inline-flex min-h-6 items-center font-semibold text-brand hover:underline">
                       {t.city}, FL
                     </Link>
                   </th>

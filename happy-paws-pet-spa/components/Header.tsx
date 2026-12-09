@@ -20,9 +20,9 @@ export function Header() {
             sizes="120px"
             className="h-11 w-auto shrink-0"
           />
-          <span className="hidden min-w-0 leading-tight sm:block">
+          <span className="hidden min-w-0 leading-tight sm:block lg:hidden">
             <span className="block whitespace-nowrap font-display text-[11px] font-semibold uppercase tracking-[0.18em] text-ink-soft">
-              Dog &amp; Cat Grooming · Lakeland, FL
+              Dog &amp; Cat Grooming · Lakeland
             </span>
           </span>
         </Link>
