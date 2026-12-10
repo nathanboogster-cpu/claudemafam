@@ -508,6 +508,43 @@ export const blogPosts: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: "why-matting-happens-and-why-it-matters",
+    title: "Why Matting Happens — and Why It's More Than a Cosmetic Problem",
+    description:
+      "How mats actually form against a pet's skin, why they're more than a tangled-hair issue, and what to watch for before it becomes a bigger problem.",
+    date: "2026-12-10",
+    category: "Pet Care",
+    excerpt:
+      "Mats often get dismissed as tangled hair, but once you understand how they form against the skin, it's clear why they're a bigger deal than that.",
+    relatedPath: PATHS.dog,
+    relatedLabel: "See our Dog Grooming services",
+    content: [
+      {
+        type: "paragraph",
+        text: "Mats often get written off as a cosmetic issue — just tangled hair that needs a trim. But once you understand how a mat actually forms against the skin, it's clear why it's a bigger deal than that, and why catching it early matters.",
+      },
+      { type: "heading", text: "How mats actually form" },
+      {
+        type: "paragraph",
+        text: "A mat starts with loose undercoat that isn't brushed out, which tangles together with the topcoat instead of shedding away cleanly. High-friction spots mat first — behind the ears, under the legs and arms, around the collar, and at the base of the tail. Moisture speeds the whole process up, which is why mats tend to show up fastest after a bath or a swim that wasn't followed by a thorough brush-out and dry.",
+      },
+      { type: "heading", text: "Why matting is more than cosmetic" },
+      {
+        type: "list",
+        items: [
+          "A tight mat pulls directly on the skin underneath, which is genuinely painful, not just uncomfortable",
+          "Mats trap moisture and bacteria against the skin, which can lead to hot spots or skin infections",
+          "They can hide what's underneath — irritation, wounds, or parasites — until the mat is removed",
+          "A pet in pain from matting may scratch or bite at the area, which can make the skin underneath worse",
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "If a mat is pulled tight against the skin, looks red or swollen underneath, or your pet reacts painfully when you touch the area, it's worth having a veterinarian check it — severe matting sometimes needs medical attention before or after it's removed. Dematting is part of our regular dog grooming service list, and regular brushing between appointments is the best way to keep mats from forming in the first place.",
+      },
+    ],
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
