@@ -18,6 +18,7 @@ on:
       - "tongfluence/lib/blog-posts.ts"
       - "i-love-dogs/lib/blog-data.ts"
       - "sky-pet-grooming/lib/blog-data.ts"
+      - "happy-paws-pet-spa/lib/blog-data.ts"
 
 permissions:
   issues: write

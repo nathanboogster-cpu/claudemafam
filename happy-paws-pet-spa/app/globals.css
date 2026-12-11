@@ -1,0 +1,219 @@
+@import "tailwindcss";
+
+/* Palette taken from Laura's logo and her previous site: the bone and paw are
+   denim blue (#2b597d), and the old site's buttons turned amber (#f5a623) on
+   hover. Darker and lighter steps keep the same hues and are checked for
+   WCAG AA: white on denim is about 7.4:1, ink on amber about 8:1. */
+@theme {
+  --color-denim: #2b597d;
+  --color-denim-deep: #1f4d71;
+  --color-navy: #12293c;
+  --color-amber: #f5a623;
+  --color-amber-deep: #e2930f;
+  --color-sky: #e8f0f6;
+  --color-sky-deep: #cfdeea;
+  --color-cream: #fbf8f2;
+  --color-paper: #ffffff;
+  --color-ink: #14212c;
+  --color-ink-soft: #46586a;
+  --color-line: #d6e0e9;
+
+  --font-sans: var(--font-inter), "Segoe UI", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-playfair), "Iowan Old Style", "Palatino Linotype", ui-serif, Georgia, serif;
+
+  --animate-marquee: marquee 60s linear infinite;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-pulse-ring: pulse-ring 2.6s ease-out infinite;
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0) rotate(var(--tilt, 0deg));
+    }
+    50% {
+      transform: translateY(-10px) rotate(var(--tilt, 0deg));
+    }
+  }
+  @keyframes pulse-ring {
+    0% {
+      transform: scale(0.6);
+      opacity: 0.7;
+    }
+    100% {
+      transform: scale(2.4);
+      opacity: 0;
+    }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  /* Playfair's default figures are old-style (a "0" the height of an "o"),
+     which reads badly in prices and ratings. Use lining figures everywhere. */
+  font-variant-numeric: lining-nums;
+}
+
+/* Tailwind's tabular-nums sets font-variant-numeric on its own, which would
+   drop the lining figures again, so keep both wherever it is used. */
+.tabular-nums {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* In the base layer so a utility class (font-sans on a small heading) wins. */
+@layer base {
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+}
+
+::selection {
+  background: var(--color-amber);
+  color: var(--color-ink);
+}
+
+/* The bone from the logo, as a section divider and a heading underline. */
+.bone-rule {
+  height: 14px;
+  width: 84px;
+  background: var(--color-amber);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 84 14'%3E%3Cpath d='M8 0a5 5 0 0 1 4.6 3h58.8A5 5 0 1 1 78 9.2 5 5 0 1 1 71.4 11H12.6A5 5 0 1 1 6 4.8 5 5 0 0 1 8 0z'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+
+/* Soft paw-print texture for dark bands. */
+.paw-texture {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='%23ffffff' fill-opacity='.045'%3E%3Cellipse cx='38' cy='44' rx='11' ry='9'/%3E%3Cellipse cx='22' cy='28' rx='4.5' ry='6'/%3E%3Cellipse cx='33' cy='21' rx='4.5' ry='6'/%3E%3Cellipse cx='45' cy='21' rx='4.5' ry='6'/%3E%3Cellipse cx='55' cy='29' rx='4.5' ry='6'/%3E%3Cg transform='rotate(24 118 118)'%3E%3Cellipse cx='118' cy='124' rx='11' ry='9'/%3E%3Cellipse cx='102' cy='108' rx='4.5' ry='6'/%3E%3Cellipse cx='113' cy='101' rx='4.5' ry='6'/%3E%3Cellipse cx='125' cy='101' rx='4.5' ry='6'/%3E%3Cellipse cx='135' cy='109' rx='4.5' ry='6'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* ---------------------------------------------------------------------------
+   Motion. Everything below is progressive enhancement: with no support, or
+   with "reduce motion" on, the content is simply there. Nothing is hidden
+   until script runs, so crawlers and screen readers always get the full page.
+   --------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    @keyframes reveal-up {
+      from {
+        opacity: 0;
+        transform: translateY(28px);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+    @keyframes grow-x {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+    @keyframes draw {
+      from {
+        stroke-dashoffset: var(--dash, 1000);
+      }
+      to {
+        stroke-dashoffset: var(--dash-to, 0);
+      }
+    }
+    @keyframes pop {
+      from {
+        opacity: 0;
+        transform: scale(0.6);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+    .reveal {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+    .grow-x {
+      transform-origin: left center;
+      animation: grow-x linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 32%;
+    }
+    .draw {
+      animation: draw linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 40%;
+    }
+    .pop {
+      animation: pop linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
+
+    /* The mobile Call / Text bar stays out of the way at the very top of the
+       page and slides in once the visitor starts to scroll. */
+    @keyframes bar-in {
+      from {
+        transform: translateY(110%);
+      }
+      to {
+        transform: none;
+      }
+    }
+    .sticky-cta {
+      animation: bar-in linear both;
+      animation-timeline: scroll(root);
+      animation-range: 40px 220px;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee,
+  .animate-float,
+  .animate-pulse-ring {
+    animation: none;
+  }
+}
+
+/* The photo strip pauses while someone is looking at it. */
+.marquee-track:hover,
+.marquee-track:focus-within {
+  animation-play-state: paused;
+}
+
+/* Native <details> FAQ: rotate the plus into a cross when open. */
+details > summary {
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+details[open] .faq-plus {
+  transform: rotate(45deg);
+}
+
+/* Leave room so the mobile Call / Text bar never covers the footer. */
+@media (max-width: 767px) {
+  body {
+    padding-bottom: 4.5rem;
+  }
+}
