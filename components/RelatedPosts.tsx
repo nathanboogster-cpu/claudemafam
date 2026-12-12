@@ -10,8 +10,8 @@ export function RelatedPosts({ path }: { path: string }) {
   if (posts.length === 0) return null;
   return (
     <section className="mx-auto max-w-6xl px-4 py-12">
-      <h2 className="font-display text-2xl font-bold text-ink sm:text-3xl">From the Pampered Puppies Blog</h2>
-      <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+      <h2 className="reveal font-display text-2xl font-bold text-ink sm:text-3xl">From the Pampered Puppies Blog</h2>
+      <ul className="reveal-group mt-5 grid gap-3 sm:grid-cols-2">
         {posts.map((p) => (
           <li key={p.slug}>
             <Link

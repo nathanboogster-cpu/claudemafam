@@ -85,8 +85,8 @@ export default function CatGroomingPage() {
 
       <section className="bg-white border-y border-border">
         <div className="mx-auto max-w-6xl px-4 py-12">
-          <h2 className="font-display text-2xl font-bold text-ink">Cat Grooming Services</h2>
-          <ul className="mt-6 grid gap-x-6 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
+          <h2 className="reveal font-display text-2xl font-bold text-ink">Cat Grooming Services</h2>
+          <ul className="reveal-group mt-6 grid gap-x-6 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
             {catServices.map((s) => (
               <li key={s} className="flex items-start gap-2 text-sm text-ink-soft">
                 <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-sage-dark" />
@@ -98,7 +98,7 @@ export default function CatGroomingPage() {
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-12">
-        <h2 className="font-display text-2xl font-bold text-ink">Pricing</h2>
+        <h2 className="reveal font-display text-2xl font-bold text-ink">Pricing</h2>
         <p className="mt-4 max-w-2xl text-ink-soft leading-relaxed">
           Cat grooming pricing is provided after a quick consultation, since
           needs vary a lot by coat and temperament. Call us and we&rsquo;ll
@@ -133,10 +133,10 @@ export default function CatGroomingPage() {
 
       <section className="bg-white border-y border-border">
         <div className="mx-auto max-w-6xl px-4 py-12">
-          <h2 className="font-display text-xl font-bold text-ink text-center">
+          <h2 className="reveal font-display text-xl font-bold text-ink text-center">
             More Ways We Can Help
           </h2>
-          <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="reveal-group mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             <Link href={PATHS.dog} className="rounded-xl border border-border bg-cream p-4 text-sm font-semibold text-terracotta-dark hover:bg-cream-deep">
               Dog Grooming →
             </Link>
@@ -157,7 +157,7 @@ export default function CatGroomingPage() {
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-12 text-center">
-        <h2 className="font-display text-2xl font-bold text-ink sm:text-3xl">
+        <h2 className="reveal font-display text-2xl font-bold text-ink sm:text-3xl">
           Ready to book your cat&rsquo;s groom?
         </h2>
         <div className="mt-6 flex flex-wrap justify-center gap-3">

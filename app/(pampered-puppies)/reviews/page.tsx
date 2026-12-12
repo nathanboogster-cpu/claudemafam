@@ -61,7 +61,7 @@ export default function ReviewsPage() {
 
       <section className="bg-white border-y border-border">
         <div className="mx-auto max-w-6xl px-4 py-12">
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="reveal-group grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {testimonials.map((t) => (
               <TestimonialCard key={t.attribution + t.quote.slice(0, 20)} quote={t.quote} attribution={t.attribution} />
             ))}
@@ -70,7 +70,7 @@ export default function ReviewsPage() {
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-12 text-center">
-        <h2 className="font-display text-2xl font-bold text-ink sm:text-3xl">
+        <h2 className="reveal font-display text-2xl font-bold text-ink sm:text-3xl">
           Ready to see for yourself?
         </h2>
         <div className="mt-6 flex flex-wrap justify-center gap-3">

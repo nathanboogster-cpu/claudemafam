@@ -95,8 +95,8 @@ export default function AboutPage() {
         <div className="mx-auto max-w-6xl px-4 py-12 grid gap-10 md:grid-cols-2 md:items-center">
           <div>
             <Eyebrow>Our Approach</Eyebrow>
-            <h2 className="mt-1 font-display text-2xl font-bold text-ink">Our Philosophy</h2>
-            <ul className="mt-6 grid gap-4 sm:grid-cols-2">
+            <h2 className="reveal mt-1 font-display text-2xl font-bold text-ink">Our Philosophy</h2>
+            <ul className="reveal-group mt-6 grid gap-4 sm:grid-cols-2">
               {philosophy.map((item) => (
                 <li key={item} className="flex items-start gap-3 rounded-2xl border border-border bg-cream p-4">
                   <CheckIcon className="mt-0.5 h-5 w-5 shrink-0 text-sage-dark" />
@@ -116,7 +116,7 @@ export default function AboutPage() {
       <section className="mx-auto max-w-3xl px-4 py-12">
         <div className="text-center">
           <Eyebrow>Reviews</Eyebrow>
-          <h2 className="mt-1 font-display text-2xl font-bold text-ink">
+          <h2 className="reveal mt-1 font-display text-2xl font-bold text-ink">
             What Clients Say
           </h2>
         </div>
@@ -135,7 +135,7 @@ export default function AboutPage() {
       </section>
 
       <section className="mx-auto max-w-6xl px-4 pb-16 text-center">
-        <h2 className="font-display text-2xl font-bold text-ink sm:text-3xl">Book with Ellen</h2>
+        <h2 className="reveal font-display text-2xl font-bold text-ink sm:text-3xl">Book with Ellen</h2>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <CallButton location="about_bottom" label="Call Now" />
           <BookButton location="about_bottom" />

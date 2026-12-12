@@ -11,6 +11,7 @@ import { FaqBlock } from "@/components/FaqBlock";
 import { Eyebrow } from "@/components/Eyebrow";
 import { StudioInfoCard } from "@/components/StudioInfoCard";
 import { CheckIcon, PinIcon, TruckIcon } from "@/components/icons";
+import { DistanceBars } from "@/components/DistanceBars";
 
 type Area = (typeof serviceAreaPages)[number];
 
@@ -94,19 +95,20 @@ export function AreaPageContent({ area }: { area: Area }) {
       </section>
 
       <section className="mx-auto max-w-4xl px-4 pb-12">
-        <h2 className="font-display text-2xl font-bold text-ink">Between {area.city} and Our Studio</h2>
+        <h2 className="reveal font-display text-2xl font-bold text-ink">Between {area.city} and Our Studio</h2>
         <div className="mt-4 space-y-4 text-ink-soft leading-relaxed">
           {area.gettingHere.map((p) => (
             <p key={p}>{p}</p>
           ))}
         </div>
+        <DistanceBars highlight={area.city} className="mt-8" />
       </section>
 
       <section className="bg-white border-y border-border">
         <div className="mx-auto max-w-6xl px-4 py-12">
           <Eyebrow>What&rsquo;s Included</Eyebrow>
-          <h2 className="mt-1 font-display text-2xl font-bold text-ink">What&rsquo;s Included</h2>
-          <ul className="mt-6 grid gap-x-6 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
+          <h2 className="reveal mt-1 font-display text-2xl font-bold text-ink">What&rsquo;s Included</h2>
+          <ul className="reveal-group mt-6 grid gap-x-6 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
             {includedServices.map((s) => (
               <li key={s} className="flex items-start gap-2 text-sm text-ink-soft">
                 <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-sage-dark" />
@@ -154,15 +156,15 @@ export function AreaPageContent({ area }: { area: Area }) {
 
       <section className="mx-auto max-w-6xl px-4 py-12">
         <Eyebrow className="text-center block">Service Areas</Eyebrow>
-        <h2 className="mt-1 font-display text-xl font-bold text-ink text-center">
+        <h2 className="reveal mt-1 font-display text-xl font-bold text-ink text-center">
           Other Areas We Serve
         </h2>
-        <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="reveal-group mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {otherAreas.map((a) => (
             <Link
               key={a.slug}
               href={a.slug}
-              className="flex items-center justify-center gap-1.5 rounded-xl border border-border bg-cream p-4 text-center text-sm font-semibold text-terracotta-dark hover:bg-cream-deep"
+              className="flex items-center justify-center gap-1.5 rounded-xl border border-border bg-cream p-4 text-center text-sm font-semibold text-terracotta-dark transition-[translate,background-color] duration-300 motion-safe:hover:-translate-y-0.5 hover:bg-cream-deep"
             >
               <PinIcon className="h-4 w-4 shrink-0" />
               {a.city} →
@@ -172,7 +174,7 @@ export function AreaPageContent({ area }: { area: Area }) {
       </section>
 
       <section className="mx-auto max-w-6xl px-4 pb-16 text-center">
-        <h2 className="font-display text-2xl font-bold text-ink sm:text-3xl">
+        <h2 className="reveal font-display text-2xl font-bold text-ink sm:text-3xl">
           Check availability in {area.city}
         </h2>
         <div className="mt-6 flex flex-wrap justify-center gap-3">

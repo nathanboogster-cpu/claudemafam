@@ -56,8 +56,8 @@ export default function VipMembershipPage() {
 
       <section className="bg-white border-y border-border">
         <div className="mx-auto max-w-6xl px-4 py-12">
-          <h2 className="text-center font-display text-2xl font-bold text-ink">How to Join</h2>
-          <ol className="mt-6 grid gap-4 sm:grid-cols-3">
+          <h2 className="reveal text-center font-display text-2xl font-bold text-ink">How to Join</h2>
+          <ol className="reveal-group mt-6 grid gap-4 sm:grid-cols-3">
             {howToJoin.map((step, i) => (
               <li key={step} className="rounded-2xl border border-border bg-cream-deep p-5">
                 <span className="flex h-8 w-8 items-center justify-center rounded-full bg-gold text-sm font-bold text-ink">
@@ -78,7 +78,7 @@ export default function VipMembershipPage() {
 
       <section className="bg-white border-y border-border">
         <div className="mx-auto max-w-6xl px-4 py-12 text-center">
-          <h2 className="font-display text-2xl font-bold text-ink sm:text-3xl">
+          <h2 className="reveal font-display text-2xl font-bold text-ink sm:text-3xl">
             Ready to save on every visit?
           </h2>
           <div className="mt-6 flex flex-wrap justify-center gap-3">

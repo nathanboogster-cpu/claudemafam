@@ -17,7 +17,7 @@ const variantClasses: Record<Variant, string> = {
 };
 
 const baseClasses =
-  "inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-base font-semibold shadow-sm transition-colors min-h-[44px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2";
+  "inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-base font-semibold shadow-sm transition-[color,background-color,border-color,translate,box-shadow] duration-200 motion-safe:hover:-translate-y-0.5 hover:shadow-md motion-safe:active:translate-y-0 min-h-[44px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2";
 
 export function CallButton({
   variant = "primary",

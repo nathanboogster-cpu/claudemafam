@@ -71,7 +71,7 @@ export default function GalleryPage() {
       </section>
 
       <section className="mx-auto max-w-6xl px-4 pb-16">
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
+        <div className="reveal-group grid grid-cols-2 gap-4 sm:grid-cols-3">
           {recentWork.map((item, i) => (
             <GalleryPhotoCard key={i} service={item.service} location={item.location} src={"src" in item ? item.src : undefined} />
           ))}
@@ -83,7 +83,7 @@ export default function GalleryPage() {
       <section className="bg-white border-y border-border">
         <div className="mx-auto max-w-6xl px-4 py-14 text-center">
           <Eyebrow>Why Book With Us</Eyebrow>
-          <h2 className="mt-1 font-display text-2xl font-bold text-ink sm:text-3xl">
+          <h2 className="reveal mt-1 font-display text-2xl font-bold text-ink sm:text-3xl">
             Why Pet Parents Keep Coming Back
           </h2>
           <p className="mx-auto mt-3 max-w-xl text-ink-soft">
@@ -118,7 +118,7 @@ export default function GalleryPage() {
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-16 text-center">
-        <h2 className="font-display text-2xl font-bold text-ink sm:text-3xl">Like what you see?</h2>
+        <h2 className="reveal font-display text-2xl font-bold text-ink sm:text-3xl">Like what you see?</h2>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <CallButton location="gallery_bottom" label="Call Now" />
           <BookButton location="gallery_bottom" />

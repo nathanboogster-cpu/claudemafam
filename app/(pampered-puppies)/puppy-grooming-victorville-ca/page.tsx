@@ -101,8 +101,8 @@ export default function PuppyGroomingPage() {
 
       <section className="bg-white border-y border-border">
         <div className="mx-auto max-w-6xl px-4 py-12">
-          <h2 className="font-display text-2xl font-bold text-ink">What a First Visit Typically Includes</h2>
-          <ul className="mt-6 grid gap-x-6 gap-y-3 sm:grid-cols-2">
+          <h2 className="reveal font-display text-2xl font-bold text-ink">What a First Visit Typically Includes</h2>
+          <ul className="reveal-group mt-6 grid gap-x-6 gap-y-3 sm:grid-cols-2">
             {firstVisitIncludes.map((s) => (
               <li key={s} className="flex items-start gap-2 text-sm text-ink-soft">
                 <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-sage-dark" />
@@ -153,7 +153,7 @@ export default function PuppyGroomingPage() {
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-12 text-center">
-        <h2 className="font-display text-2xl font-bold text-ink sm:text-3xl">
+        <h2 className="reveal font-display text-2xl font-bold text-ink sm:text-3xl">
           Book your puppy&rsquo;s first groom
         </h2>
         <div className="mt-6 flex flex-wrap justify-center gap-3">

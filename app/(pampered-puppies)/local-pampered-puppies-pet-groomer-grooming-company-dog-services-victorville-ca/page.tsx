@@ -11,6 +11,7 @@ import { CheckIcon } from "@/components/icons";
 import { WhyChooseUs } from "@/components/WhyChooseUs";
 import { ProcessSteps } from "@/components/ProcessSteps";
 import { FaqBlock } from "@/components/FaqBlock";
+import { PriceRange } from "@/components/PriceRange";
 
 const pageUrl = `${SITE_URL}${PATHS.dog}`;
 
@@ -89,8 +90,8 @@ export default function DogGroomingPage() {
 
       <section className="bg-white border-y border-border">
         <div className="mx-auto max-w-6xl px-4 py-12">
-          <h2 className="font-display text-2xl font-bold text-ink">Dog Grooming Services</h2>
-          <ul className="mt-6 grid gap-x-6 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
+          <h2 className="reveal font-display text-2xl font-bold text-ink">Dog Grooming Services</h2>
+          <ul className="reveal-group mt-6 grid gap-x-6 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
             {dogServices.map((s) => (
               <li key={s} className="flex items-start gap-2 text-sm text-ink-soft">
                 <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-sage-dark" />
@@ -102,19 +103,21 @@ export default function DogGroomingPage() {
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-12">
-        <h2 className="font-display text-2xl font-bold text-ink">Pricing</h2>
-        <div className="mt-6 grid gap-4 sm:grid-cols-2">
+        <h2 className="reveal font-display text-2xl font-bold text-ink">Pricing</h2>
+        <div className="reveal-group mt-6 grid gap-4 sm:grid-cols-2">
           <div className="rounded-2xl border border-border bg-cream-deep p-6">
             <p className="text-sm font-semibold uppercase tracking-wide text-ink-soft">Small Dogs</p>
             <p className="mt-1 font-display text-3xl font-bold text-terracotta-dark">
               {dogPricing.small}
             </p>
+            <PriceRange price={dogPricing.small} className="mt-4" />
           </div>
           <div className="rounded-2xl border border-border bg-cream-deep p-6">
             <p className="text-sm font-semibold uppercase tracking-wide text-ink-soft">Large Dogs</p>
             <p className="mt-1 font-display text-3xl font-bold text-terracotta-dark">
               {dogPricing.large}
             </p>
+            <PriceRange price={dogPricing.large} className="mt-4" />
           </div>
         </div>
         <p className="mt-4 text-sm text-ink-soft">{dogPricing.note}</p>
@@ -147,10 +150,10 @@ export default function DogGroomingPage() {
 
       <section className="bg-white border-y border-border">
         <div className="mx-auto max-w-6xl px-4 py-12">
-          <h2 className="font-display text-xl font-bold text-ink text-center">
+          <h2 className="reveal font-display text-xl font-bold text-ink text-center">
             More Ways We Can Help
           </h2>
-          <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="reveal-group mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             <Link href={PATHS.puppy} className="rounded-xl border border-border bg-cream p-4 text-sm font-semibold text-terracotta-dark hover:bg-cream-deep">
               Puppy Grooming →
             </Link>
@@ -174,7 +177,7 @@ export default function DogGroomingPage() {
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-12 text-center">
-        <h2 className="font-display text-2xl font-bold text-ink sm:text-3xl">
+        <h2 className="reveal font-display text-2xl font-bold text-ink sm:text-3xl">
           Prefer grooming at home?
         </h2>
         <p className="mt-3 text-ink-soft">

@@ -102,8 +102,8 @@ export default function MobileGroomingPage() {
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-12">
-        <h2 className="font-display text-2xl font-bold text-ink">How It Works</h2>
-        <ol className="mt-6 grid gap-4 sm:grid-cols-3">
+        <h2 className="reveal font-display text-2xl font-bold text-ink">How It Works</h2>
+        <ol className="reveal-group mt-6 grid gap-4 sm:grid-cols-3">
           {howItWorks.map((step, i) => (
             <li key={step} className="rounded-2xl border border-border bg-cream-deep p-5">
               <span className="flex h-8 w-8 items-center justify-center rounded-full bg-gold text-sm font-bold text-ink">
@@ -136,7 +136,7 @@ export default function MobileGroomingPage() {
 
       <section className="mx-auto max-w-6xl px-4 py-12">
         <div className="rounded-2xl border border-border bg-cream-deep p-6">
-          <h2 className="font-display text-xl font-bold text-ink">Also available in-store</h2>
+          <h2 className="reveal font-display text-xl font-bold text-ink">Also available in-store</h2>
           <p className="mt-2 text-sm text-ink-soft">
             Prefer to bring your pet to us? Visit the Pampered Puppies studio
             at 15444 Bear Valley Rd, Ste A, Victorville — see our{" "}
@@ -155,7 +155,7 @@ export default function MobileGroomingPage() {
       <RelatedPosts path={PATHS.mobile} />
 
       <section className="mx-auto max-w-6xl px-4 pb-16 text-center">
-        <h2 className="font-display text-2xl font-bold text-ink sm:text-3xl">
+        <h2 className="reveal font-display text-2xl font-bold text-ink sm:text-3xl">
           Check availability in your area
         </h2>
         <div className="mt-6 flex flex-wrap justify-center gap-3">

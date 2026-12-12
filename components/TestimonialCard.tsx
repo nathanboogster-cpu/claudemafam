@@ -14,7 +14,7 @@ export function TestimonialCard({
   attribution: string;
 }) {
   return (
-    <figure className="flex h-full flex-col justify-between rounded-2xl border border-border bg-white p-6 shadow-sm">
+    <figure className="flex h-full flex-col justify-between rounded-2xl border border-border bg-white p-6 shadow-sm transition-[translate,box-shadow] duration-300 motion-safe:hover:-translate-y-1 hover:shadow-md hover:shadow-terracotta/10">
       <div>
         <div className="flex text-gold" aria-hidden="true">
           {Array.from({ length: 5 }).map((_, i) => (

@@ -105,8 +105,8 @@ export default function AnxiousSeniorDogGroomingPage() {
 
       <section className="bg-white border-y border-border">
         <div className="mx-auto max-w-6xl px-4 py-12">
-          <h2 className="font-display text-2xl font-bold text-ink">Our Approach</h2>
-          <ul className="mt-6 grid gap-4 sm:grid-cols-2">
+          <h2 className="reveal font-display text-2xl font-bold text-ink">Our Approach</h2>
+          <ul className="reveal-group mt-6 grid gap-4 sm:grid-cols-2">
             {approach.map((item) => (
               <li key={item} className="flex items-start gap-3 rounded-2xl border border-border bg-cream p-4">
                 <CheckIcon className="mt-0.5 h-5 w-5 shrink-0 text-sage-dark" />
@@ -151,7 +151,7 @@ export default function AnxiousSeniorDogGroomingPage() {
       <RelatedPosts path={PATHS.anxious} />
 
       <section className="mx-auto max-w-6xl px-4 pb-16 text-center">
-        <h2 className="font-display text-2xl font-bold text-ink sm:text-3xl">
+        <h2 className="reveal font-display text-2xl font-bold text-ink sm:text-3xl">
           Let&rsquo;s talk about your dog&rsquo;s needs
         </h2>
         <div className="mt-6 flex flex-wrap justify-center gap-3">

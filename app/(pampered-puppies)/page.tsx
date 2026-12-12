@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { business, testimonials, vipMembership, PATHS, SITE_URL } from "@/lib/site-data";
+import { business, testimonials, vipMembership, dogPricing, PATHS, SITE_URL } from "@/lib/site-data";
 import { CallButton, BookButton } from "@/components/CTAButton";
 import { TrustBar } from "@/components/TrustBar";
 import { TestimonialCard } from "@/components/TestimonialCard";
@@ -14,6 +14,9 @@ import { Eyebrow } from "@/components/Eyebrow";
 import { StatBand } from "@/components/StatBand";
 import { GalleryPhotoCard } from "@/components/GalleryPhotoCard";
 import { ProcessSteps } from "@/components/ProcessSteps";
+import { PhotoMarquee } from "@/components/PhotoMarquee";
+import { PlayClip } from "@/components/PlayClip";
+import { PawIcon } from "@/components/PawIcon";
 
 export const metadata: Metadata = {
   title: "Dog & Cat Grooming in Victorville, CA | Pampered Puppies",
@@ -44,8 +47,10 @@ export default function HomePage() {
   return (
     <div>
       <JsonLd data={breadcrumbSchema([{ name: "Home", url: SITE_URL }])} />
-      <section className="bg-gradient-to-b from-cream-deep to-cream">
-        <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 md:grid-cols-2 md:items-center md:py-20">
+      <section className="relative overflow-clip bg-gradient-to-b from-cream-deep to-cream">
+        <PawIcon className="pointer-events-none absolute -left-10 top-8 h-56 w-56 -rotate-12 text-terracotta/[0.05]" />
+        <PawIcon className="pointer-events-none absolute -right-8 bottom-6 hidden h-44 w-44 rotate-[18deg] text-terracotta/[0.05] md:block" />
+        <div className="relative mx-auto grid max-w-6xl gap-10 px-4 py-14 md:grid-cols-2 md:items-center md:py-20">
           <div>
             <Eyebrow>Victorville, CA · Dog &amp; Cat Grooming</Eyebrow>
             <h1 className="mt-2 font-display text-3xl font-bold leading-tight text-ink sm:text-4xl md:text-5xl">
@@ -74,28 +79,46 @@ export default function HomePage() {
             </div>
             <TrustBar className="mt-8" />
           </div>
-          <PhotoPlaceholder
-            caption="A freshly groomed client at the Pampered Puppies studio in Victorville, CA"
-            aspect="portrait"
-            src="/images/gallery-bichon.jpg"
-          />
+          <div className="relative">
+            <PhotoPlaceholder
+              caption="A freshly groomed client at the Pampered Puppies studio in Victorville, CA"
+              aspect="portrait"
+              src="/images/gallery-bichon.jpg"
+              className="shadow-xl shadow-terracotta/15"
+            />
+            <p
+              className="float-chip absolute -bottom-4 left-3 rounded-2xl border border-border bg-white px-4 py-3 shadow-lg shadow-terracotta/15 md:-left-5"
+              style={{ "--tilt": "-3deg" } as React.CSSProperties}
+            >
+              <span className="block font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-ink-soft">
+                Dog grooming
+              </span>
+              <span className="block font-display text-xl font-bold leading-tight text-terracotta-dark">
+                Starting at {dogPricing.small}
+              </span>
+            </p>
+          </div>
         </div>
       </section>
 
       <StatBand />
 
+      <section aria-label="Photos of recent grooms" className="pt-10">
+        <PhotoMarquee />
+      </section>
+
       <section className="mx-auto max-w-6xl px-4 py-14">
-        <div className="text-center">
+        <div className="reveal text-center">
           <Eyebrow>Services</Eyebrow>
           <h2 className="mt-1 font-display text-2xl font-bold text-ink sm:text-3xl">
             Our Services
           </h2>
         </div>
-        <p className="mx-auto mt-3 max-w-2xl text-center text-ink-soft">
+        <p className="reveal mx-auto mt-3 max-w-2xl text-center text-ink-soft">
           Full-service grooming for every dog and cat, plus specialty care for
           puppies, seniors, and pets who need extra patience.
         </p>
-        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="reveal-group mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           <ServiceCard
             title="Dog Grooming"
             description="Baths, haircuts, deshedding, nail trims, and more."
@@ -144,12 +167,16 @@ export default function HomePage() {
 
       <section className="bg-white border-y border-border">
         <div className="mx-auto max-w-6xl px-4 py-14 grid gap-10 md:grid-cols-2 md:items-center">
-          <PhotoPlaceholder
-            caption="Inside the Pampered Puppies grooming studio in Victorville, CA"
-            aspect="square"
-            src="/images/studio-interior.jpg"
-          />
-          <div>
+          <div className="relative pb-16 sm:pb-20">
+            <PhotoPlaceholder
+              caption="Inside the Pampered Puppies grooming studio in Victorville, CA"
+              aspect="square"
+              src="/images/studio-interior.jpg"
+              className="reveal"
+            />
+            <PlayClip className="absolute bottom-0 right-2 w-[58%] max-w-[19rem] sm:-right-3" />
+          </div>
+          <div className="reveal">
             <Eyebrow>Meet Ellen &amp; The Team</Eyebrow>
             <h2 className="mt-1 font-display text-2xl font-bold text-ink sm:text-3xl">
               Gentle Grooming. Never an Assembly Line.
@@ -182,13 +209,13 @@ export default function HomePage() {
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-14">
-        <div className="text-center">
+        <div className="reveal text-center">
           <Eyebrow>Recent Work</Eyebrow>
           <h2 className="mt-1 font-display text-2xl font-bold text-ink sm:text-3xl">
             A Look at Our Grooms
           </h2>
         </div>
-        <div className="mt-8 grid gap-4 sm:grid-cols-3">
+        <div className="reveal-group mt-8 grid gap-4 sm:grid-cols-3">
           <GalleryPhotoCard service="Full Groom" location="Victorville Studio" src="/images/gallery-bichon.jpg" />
           <GalleryPhotoCard service="Full Groom" location="Victorville Studio" src="/images/gallery-yorkie.jpg" />
           <GalleryPhotoCard service="Full Groom" location="Victorville Studio" src="/images/gallery-bernedoodle.jpg" />
@@ -208,13 +235,13 @@ export default function HomePage() {
 
       <section className="bg-white border-y border-border">
         <div className="mx-auto max-w-6xl px-4 py-14">
-          <div className="text-center">
+          <div className="reveal text-center">
             <Eyebrow>Reviews</Eyebrow>
             <h2 className="mt-1 font-display text-2xl font-bold text-ink sm:text-3xl">
               What Pet Parents Say
             </h2>
           </div>
-          <div className="mt-8 grid gap-6 sm:grid-cols-3">
+          <div className="reveal-group mt-8 grid gap-6 sm:grid-cols-3">
             {homeTestimonials.map((t) => (
               <TestimonialCard key={t.attribution} quote={t.quote} attribution={t.attribution} />
             ))}
@@ -242,7 +269,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-14 text-center">
+      <section className="reveal mx-auto max-w-6xl px-4 py-14 text-center">
         <h2 className="font-display text-2xl font-bold text-ink sm:text-3xl">
           Ready to book with Ellen?
         </h2>

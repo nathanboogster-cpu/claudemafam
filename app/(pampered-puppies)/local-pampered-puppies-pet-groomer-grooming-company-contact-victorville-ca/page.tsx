@@ -5,6 +5,7 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd, breadcrumbSchema } from "@/lib/schema";
 import { PhotoPlaceholder } from "@/components/PhotoPlaceholder";
 import { TrackedPhoneLink } from "@/components/TrackedPhoneLink";
+import { HoursWeek } from "@/components/HoursWeek";
 
 const pageUrl = `${SITE_URL}${PATHS.contact}`;
 
@@ -70,6 +71,7 @@ export default function ContactPage() {
                 Hours{" "}
                 <span className="text-xs font-normal text-ink-soft/70">(pending confirmation)</span>
               </h2>
+              <HoursWeek className="mt-4" />
               <ul className="mt-4 space-y-1 text-sm text-ink-soft">
                 {hours.map((h) => (
                   <li key={h.day} className="flex justify-between gap-4">

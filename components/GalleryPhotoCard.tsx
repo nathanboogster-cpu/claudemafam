@@ -25,10 +25,10 @@ export function GalleryPhotoCard({
     <div
       role="img"
       aria-label={src ? `${service}, ${location}` : `${service}, ${location} — real photo pending from client`}
-      className={`${aspectClass} relative overflow-hidden rounded-2xl border border-border bg-gradient-to-br from-cream-deep to-terracotta-light/30`}
+      className={`${aspectClass} group relative overflow-hidden rounded-2xl border border-border bg-gradient-to-br from-cream-deep to-terracotta-light/30 transition-shadow duration-300 hover:shadow-lg hover:shadow-terracotta/15`}
     >
       {src ? (
-        <Image src={src} alt="" fill className="object-cover" sizes="(max-width: 768px) 50vw, 33vw" />
+        <Image src={src} alt="" fill className="object-cover transition-[scale] duration-700 ease-out motion-safe:group-hover:scale-105" sizes="(max-width: 768px) 50vw, 33vw" />
       ) : (
         <div className="absolute inset-0 flex items-center justify-center">
           <PawIcon className="h-10 w-10 text-ink-soft/30" />

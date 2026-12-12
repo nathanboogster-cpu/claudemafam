@@ -3,6 +3,7 @@ import { PATHS, serviceAreaGeneral, serviceAreaPages, business } from "@/lib/sit
 import { ServiceAreaCard } from "./ServiceAreaCard";
 import { Eyebrow } from "./Eyebrow";
 import { StudioInfoCard } from "./StudioInfoCard";
+import { DistanceBars } from "./DistanceBars";
 
 export function ServiceAreaSection({
   className = "",
@@ -11,7 +12,7 @@ export function ServiceAreaSection({
 }) {
   return (
     <section id="area" className={className}>
-      <div className="text-center">
+      <div className="reveal text-center">
         <Eyebrow>Service Areas</Eyebrow>
         <h2 className="mt-1 font-display text-2xl font-bold text-ink sm:text-3xl">
           Where We Groom
@@ -22,10 +23,10 @@ export function ServiceAreaSection({
         grooming across {serviceAreaGeneral}.
       </p>
 
-      <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="reveal-group mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <Link
           href={PATHS.contact}
-          className="group flex items-center justify-between gap-2 rounded-2xl border-2 border-terracotta bg-terracotta-light/10 p-5 shadow-sm transition-shadow hover:shadow-md"
+          className="group flex items-center justify-between gap-2 rounded-2xl border-2 border-terracotta bg-terracotta-light/10 p-5 shadow-sm transition-[translate,box-shadow] duration-300 motion-safe:hover:-translate-y-0.5 hover:shadow-md hover:shadow-terracotta/10"
         >
           <div>
             <p className="text-xs font-semibold uppercase tracking-wide text-terracotta-dark">
@@ -43,7 +44,9 @@ export function ServiceAreaSection({
         ))}
       </div>
 
-      <StudioInfoCard className="mt-6 max-w-2xl mx-auto" />
+      <DistanceBars className="mt-6 max-w-2xl mx-auto" />
+
+      <StudioInfoCard className="reveal mt-6 max-w-2xl mx-auto" />
 
       <p className="mt-6 text-center text-sm text-ink-soft">
         Don&rsquo;t see your area listed? Call {business.phoneDisplay} — we
