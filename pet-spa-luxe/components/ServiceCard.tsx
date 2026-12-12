@@ -17,10 +17,10 @@ export function ServiceCard({
   return (
     <Link
       href={href}
-      className="group flex flex-col gap-3 rounded-2xl border border-psl-border bg-white p-6 shadow-sm transition-shadow hover:shadow-md font-psl-sans"
+      className="reveal group flex flex-col gap-3 rounded-2xl border border-psl-border bg-white p-6 shadow-sm transition duration-300 hover:border-psl-pink hover:shadow-lg hover:shadow-psl-pink-dark/10 motion-safe:hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-psl-brass-dark font-psl-sans"
     >
       <div className="flex items-start justify-between gap-2">
-        <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-psl-pink/15 text-psl-pink-dark">
+        <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-psl-pink/15 text-psl-pink-dark transition-transform duration-300 motion-safe:group-hover:-rotate-6 motion-safe:group-hover:scale-110">
           {icon}
         </div>
         {price && (

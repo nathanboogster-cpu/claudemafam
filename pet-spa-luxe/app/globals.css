@@ -58,6 +58,123 @@ body {
   font-family: var(--font-psl-sans);
 }
 
+/* Text selection in the logo's blush pink. */
+::selection {
+  background: var(--color-psl-pink);
+  color: var(--color-psl-ink);
+}
+
+/* Faint paw-print texture (the gold paw from the logo crest) for dark bands. */
+.psl-paw-texture {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='%23ffffff' fill-opacity='.04'%3E%3Cellipse cx='38' cy='44' rx='11' ry='9'/%3E%3Cellipse cx='22' cy='28' rx='4.5' ry='6'/%3E%3Cellipse cx='33' cy='21' rx='4.5' ry='6'/%3E%3Cellipse cx='45' cy='21' rx='4.5' ry='6'/%3E%3Cellipse cx='55' cy='29' rx='4.5' ry='6'/%3E%3Cg transform='rotate(24 118 118)'%3E%3Cellipse cx='118' cy='124' rx='11' ry='9'/%3E%3Cellipse cx='102' cy='108' rx='4.5' ry='6'/%3E%3Cellipse cx='113' cy='101' rx='4.5' ry='6'/%3E%3Cellipse cx='125' cy='101' rx='4.5' ry='6'/%3E%3Cellipse cx='135' cy='109' rx='4.5' ry='6'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* ---------------------------------------------------------------------------
+   Ambient motion: the photo strip and the gently bobbing chips. Both stand
+   still for anyone who has asked their device for reduced motion.
+   --------------------------------------------------------------------------- */
+@keyframes psl-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes psl-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+.psl-marquee-track {
+  animation: psl-marquee 70s linear infinite;
+}
+/* The photo strip pauses while someone is looking at it. */
+.psl-marquee-track:hover,
+.psl-marquee-track:focus-within {
+  animation-play-state: paused;
+}
+.psl-float {
+  animation: psl-float 7s ease-in-out infinite;
+}
+
+/* ---------------------------------------------------------------------------
+   Scroll-driven motion. Everything below is progressive enhancement: with no
+   browser support, or with "reduce motion" on, the content is simply there.
+   Nothing is hidden until script runs, so crawlers and screen readers always
+   get the full page. Only opacity and transform are animated (no layout shift).
+   --------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    @keyframes psl-reveal-up {
+      from {
+        opacity: 0;
+        transform: translateY(28px);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+    @keyframes psl-grow-x {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+    @keyframes psl-pop {
+      from {
+        opacity: 0;
+        transform: scale(0.6);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+    /* Section headings across the site rise in as they enter the viewport
+       (never the H1, and not the headings inside blog articles, which are
+       for reading). A heading inside a block that already reveals as a
+       whole is left alone so it doesn't animate twice. */
+    .reveal,
+    #main-content h2:not(.reveal h2, article h2) {
+      animation: psl-reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+    .grow-x {
+      transform-origin: left center;
+      animation: psl-grow-x linear both;
+      animation-timeline: view();
+      /* Finishes low on the screen so a growing bar is never read as a price. */
+      animation-range: entry 0% cover 18%;
+    }
+    .pop {
+      animation: psl-pop linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .psl-marquee-track,
+  .psl-float {
+    animation: none;
+  }
+}
+
+/* Native <details> FAQ: no default marker, so the plus chip is the only one. */
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
 /* Reserve space so the sticky mobile CTA bar never overlaps content */
 @media (max-width: 767px) {
   body {

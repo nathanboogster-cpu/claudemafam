@@ -4,6 +4,7 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { CallButton } from "@/components/CTAButton";
 import { LeadForm } from "@/components/LeadForm";
 import { StatBand } from "@/components/StatBand";
+import { HoursWeek } from "@/components/HoursWeek";
 import { JsonLd, breadcrumbSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/metadata";
 import { business, hoursNote, PATHS, SITE_URL } from "@/lib/site-data";
@@ -59,6 +60,8 @@ export default function ContactPage() {
               <p className="text-sm font-semibold uppercase tracking-wide text-psl-ink">Hours</p>
               <p className="mt-1 text-psl-ink-soft">{hoursNote}</p>
             </div>
+            {/* The same hours as a week strip, with today marked once the page loads. */}
+            <HoursWeek className="sm:col-span-2" />
             <div className="sm:col-span-2">
               <p className="text-sm font-semibold uppercase tracking-wide text-psl-ink">Reviews</p>
               <a href={business.yelpUrl} target="_blank" rel="noopener noreferrer" className="mt-1 inline-block text-psl-brass-dark hover:underline">

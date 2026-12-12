@@ -25,15 +25,18 @@ export function FaqBlock({
         {items.map((item) => (
           <details
             key={item.question}
-            className="group rounded-2xl border border-psl-border bg-white p-5 shadow-sm"
+            className="reveal group rounded-2xl border border-psl-border bg-white shadow-sm transition-shadow hover:shadow-md open:shadow-md"
           >
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 font-semibold text-psl-ink">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-2xl p-5 font-semibold text-psl-ink transition-colors hover:text-psl-brass-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-psl-brass-dark">
               {item.question}
-              <span className="shrink-0 text-psl-brass-dark transition-transform group-open:rotate-45" aria-hidden="true">
+              <span
+                className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-psl-cream-deep text-base leading-none text-psl-brass-dark transition-transform duration-300 group-open:rotate-45"
+                aria-hidden="true"
+              >
                 +
               </span>
             </summary>
-            <p className="mt-3 text-sm text-psl-ink-soft leading-relaxed">{item.answer}</p>
+            <p className="-mt-2 px-5 pb-5 text-sm text-psl-ink-soft leading-relaxed">{item.answer}</p>
           </details>
         ))}
       </div>

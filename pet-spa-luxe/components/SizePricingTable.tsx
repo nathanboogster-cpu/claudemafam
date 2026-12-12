@@ -13,7 +13,7 @@ import { sizePricing } from "@/lib/site-data";
 // scrolling required.
 export function SizePricingTable({ className = "" }: { className?: string }) {
   return (
-    <div className={className}>
+    <div className={`reveal ${className}`}>
       <div className="grid gap-3 sm:hidden">
         {sizePricing.map((tier) => (
           <div key={tier.size} className="rounded-2xl border border-psl-border bg-white p-4">
@@ -46,7 +46,7 @@ export function SizePricingTable({ className = "" }: { className?: string }) {
           </thead>
           <tbody>
             {sizePricing.map((tier) => (
-              <tr key={tier.size} className="border-b border-psl-border last:border-0">
+              <tr key={tier.size} className="border-b border-psl-border transition-colors last:border-0 hover:bg-psl-cream">
                 <td className="px-4 py-3 font-semibold text-psl-ink sm:px-6">{tier.size}</td>
                 <td className="px-4 py-3 text-psl-ink-soft sm:px-6">{tier.weightRange}</td>
                 <td className="px-4 py-3 font-bold text-psl-brass-dark sm:px-6">{tier.essentialBath}</td>

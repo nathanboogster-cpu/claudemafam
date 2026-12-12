@@ -11,7 +11,7 @@ export function ServiceAreaCard({
   return (
     <Link
       href={href}
-      className="group flex items-center justify-between gap-2 rounded-2xl border border-psl-border bg-white p-5 shadow-sm transition-shadow hover:shadow-md font-psl-sans"
+      className="reveal group flex items-center justify-between gap-2 rounded-2xl border border-psl-border bg-white p-5 shadow-sm transition duration-300 hover:border-psl-pink hover:shadow-md motion-safe:hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-psl-brass-dark font-psl-sans"
     >
       <div>
         <p className="text-xs font-semibold uppercase tracking-wide text-psl-brass-dark">

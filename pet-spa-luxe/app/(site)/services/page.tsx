@@ -3,6 +3,7 @@ import { Eyebrow } from "@/components/Eyebrow";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ServiceCard } from "@/components/ServiceCard";
 import { SizePricingTable } from "@/components/SizePricingTable";
+import { PriceBars } from "@/components/PriceBars";
 import { StatBand } from "@/components/StatBand";
 import { CallButton, RequestButton } from "@/components/CTAButton";
 import { JsonLd, breadcrumbSchema } from "@/lib/schema";
@@ -74,6 +75,10 @@ export default function ServicesHub() {
         </p>
         <div className="mt-6">
           <SizePricingTable />
+        </div>
+        {/* The same prices as bars, so the step up by size is easy to see. */}
+        <div className="mt-6">
+          <PriceBars />
         </div>
 
         <div className="mt-16 rounded-3xl border border-psl-border bg-psl-cream-deep p-8 sm:p-10">

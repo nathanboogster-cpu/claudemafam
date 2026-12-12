@@ -142,3 +142,17 @@ export function SparkleIcon({ className = "h-6 w-6" }: { className?: string }) {
     </svg>
   );
 }
+
+// The crown from the Pet Spa Luxe logo crest, as a solid mark. Decorative
+// only: used for the small eyebrow accent and the faint section watermarks.
+export function CrownIcon({ className = "h-4 w-4" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 64 48" fill="currentColor" className={className} aria-hidden="true">
+      <path d="M11 35 6.5 13.5 21 25 32 7.5 43 25l14.5-11.5L53 35z" />
+      <rect x="10" y="38" width="44" height="7" rx="2.5" />
+      <circle cx="6" cy="10.5" r="4" />
+      <circle cx="32" cy="5" r="4.5" />
+      <circle cx="58" cy="10.5" r="4" />
+    </svg>
+  );
+}

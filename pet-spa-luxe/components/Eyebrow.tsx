@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { CrownIcon } from "./icons";
 
 const toneClasses = {
   // Default: dark gold on light backgrounds (cream, cream-deep, white).
@@ -20,6 +21,8 @@ export function Eyebrow({
     <p
       className={`font-psl-sans text-xs font-semibold uppercase tracking-[0.2em] ${toneClasses[tone]} ${className}`}
     >
+      {/* The crown from the logo crest, as a small decorative accent. */}
+      <CrownIcon className="-mt-0.5 mr-2 inline-block h-3 w-4 align-middle opacity-80" />
       {children}
     </p>
   );

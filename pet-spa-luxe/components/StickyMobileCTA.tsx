@@ -28,8 +28,8 @@ export function StickyMobileCTA() {
       // `inert` when hidden removes it from tab order and click/hover
       // interaction in one native attribute, on top of the opacity fade.
       inert={!visible}
-      className={`fixed inset-x-0 bottom-0 z-30 flex gap-2 border-t border-psl-border bg-white p-2 transition-opacity duration-300 md:hidden ${
-        visible ? "opacity-100" : "opacity-0"
+      className={`fixed inset-x-0 bottom-0 z-30 flex gap-2 border-t border-psl-border bg-white p-2 shadow-[0_-6px_20px_-12px_rgba(42,26,20,0.35)] transition-[opacity,translate] duration-300 ease-out motion-reduce:transition-opacity md:hidden ${
+        visible ? "translate-y-0 opacity-100" : "translate-y-full opacity-0 motion-reduce:translate-y-0"
       }`}
     >
       <CallButton

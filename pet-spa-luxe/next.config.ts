@@ -13,6 +13,15 @@ const nextConfig: NextConfig = {
   experimental: {
     optimizeCss: true,
   },
+  // The clip and its poster never change under the same file name.
+  async headers() {
+    return [
+      {
+        source: "/videos/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
+    ];
+  },
 };
 
 export default nextConfig;

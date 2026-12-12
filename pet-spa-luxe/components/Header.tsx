@@ -46,7 +46,10 @@ export function Header() {
         </nav>
 
         <div className="hidden lg:flex items-center gap-3 shrink-0">
-          <a href={business.phoneHref} className="text-sm font-semibold text-psl-ink-soft hover:text-psl-brass-dark whitespace-nowrap">
+          {/* Shown only where there is room: below ~1340px the three items
+              here pushed the header wider than the screen (sideways scroll at
+              1280px). The Call Now button beside it dials the same number. */}
+          <a href={business.phoneHref} className="hidden text-sm font-semibold text-psl-ink-soft hover:text-psl-brass-dark whitespace-nowrap min-[1340px]:inline">
             {business.phoneDisplay}
           </a>
           <RequestButton location="header" variant="secondary" className="px-4 py-2 text-sm" />
