@@ -4,6 +4,7 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { BookButton, CallButton } from "@/components/CTAButton";
 import { TrackedLink } from "@/components/TrackedLink";
 import { StatBand } from "@/components/StatBand";
+import { HoursWeek } from "@/components/HoursWeek";
 import { JsonLd, breadcrumbSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/metadata";
 import { business, hours, cancellationPolicy, PATHS, SITE_URL } from "@/lib/site-data";
@@ -43,7 +44,7 @@ export default function ContactPage() {
             params={{ location: "contact_page_heading" }}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-2 block font-bb-display text-2xl font-bold text-bb-ink hover:text-bb-coral-dark sm:text-3xl"
+            className="mt-2 block break-words font-bb-display text-[clamp(1rem,4.9vw,1.5rem)] font-bold text-bb-ink hover:text-bb-coral-dark sm:text-3xl"
           >
             barkandbork.glossgenius.com
           </TrackedLink>
@@ -78,6 +79,9 @@ export default function ContactPage() {
                   </li>
                 ))}
               </ul>
+            </div>
+            <div className="min-w-0">
+              <HoursWeek />
             </div>
             <div className="sm:col-span-2">
               <p className="text-sm font-semibold uppercase tracking-wide text-bb-ink">Service Area</p>

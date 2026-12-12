@@ -10,7 +10,7 @@ export function BlogCard({ post }: { post: BlogPost }) {
   return (
     <Link
       href={blogPostPath(post.slug)}
-      className="group flex flex-col gap-3 rounded-2xl border border-bb-border bg-white p-6 shadow-sm transition-shadow hover:shadow-md font-bb-sans"
+      className="reveal group flex flex-col gap-3 rounded-2xl border border-bb-border bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-bb-coral hover:shadow-lg hover:shadow-bb-coral/20 motion-reduce:hover:translate-y-0 font-bb-sans"
     >
       <time dateTime={post.publishedAt} className="text-xs font-semibold uppercase tracking-wide text-bb-ink-soft">
         {formatDate(post.publishedAt)}

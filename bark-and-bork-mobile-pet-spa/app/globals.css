@@ -61,6 +61,195 @@ body {
   font-family: var(--font-bb-sans);
 }
 
+/* Brand-coloured text selection (the logo's pastel pink, mocha ink on top). */
+::selection {
+  background: var(--color-bb-coral);
+  color: var(--color-bb-ink);
+}
+
+/* ---------------------------------------------------------------------------
+   Ambient touches. The logo is a dog and a cat in a bubble bath, so the
+   decoration is soap bubbles: faint ones drifting in the hero, and a bubble
+   texture on the dark closing bands.
+   --------------------------------------------------------------------------- */
+@keyframes bb-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes bb-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--tilt, 0deg));
+  }
+  50% {
+    transform: translateY(-10px) rotate(var(--tilt, 0deg));
+  }
+}
+@keyframes bb-drift {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(8px, -16px);
+  }
+}
+@keyframes bb-pulse-ring {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+.bb-marquee {
+  animation: bb-marquee 70s linear infinite;
+}
+/* The photo strip pauses while someone is looking at it. */
+.bb-marquee:hover,
+.bb-marquee:focus-within {
+  animation-play-state: paused;
+}
+.bb-marquee-wrap {
+  scrollbar-width: none;
+}
+.bb-marquee-wrap::-webkit-scrollbar {
+  display: none;
+}
+
+.bb-float {
+  animation: bb-float 7s ease-in-out infinite;
+}
+
+.bb-bubble {
+  position: absolute;
+  border-radius: 9999px;
+  border: 1.5px solid color-mix(in srgb, var(--color-bb-coral) 38%, transparent);
+  background:
+    radial-gradient(circle at 30% 28%, rgb(255 255 255 / 0.95) 0 9%, transparent 10%),
+    radial-gradient(circle at 50% 50%, transparent 55%, color-mix(in srgb, var(--color-bb-coral) 16%, transparent) 100%);
+  animation: bb-drift var(--bb-drift, 9s) ease-in-out infinite;
+}
+
+.bb-pulse-ring {
+  animation: bb-pulse-ring 2.6s ease-out infinite;
+}
+
+/* Soap-bubble texture for the dark closing bands. Selected by the band's
+   existing classes so every page's closing call-to-action picks it up. */
+main section.bg-bb-ink {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.055' stroke-width='1.5'%3E%3Ccircle cx='38' cy='44' r='22'/%3E%3Ccircle cx='150' cy='30' r='9'/%3E%3Ccircle cx='176' cy='128' r='30'/%3E%3Ccircle cx='86' cy='150' r='13'/%3E%3Ccircle cx='24' cy='186' r='7'/%3E%3C/g%3E%3Cg fill='%23ffffff' fill-opacity='.06'%3E%3Ccircle cx='30' cy='35' r='3.5'/%3E%3Ccircle cx='165' cy='115' r='4.5'/%3E%3Ccircle cx='82' cy='145' r='2.2'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* ---------------------------------------------------------------------------
+   Motion. Everything below is progressive enhancement: with no support, or
+   with "reduce motion" on, the content is simply there. Nothing is hidden
+   until script runs, so crawlers and screen readers always get the full page.
+   --------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    @keyframes bb-reveal-up {
+      from {
+        opacity: 0;
+        transform: translateY(28px);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+    @keyframes bb-grow-x {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+    @keyframes bb-grow-y {
+      from {
+        transform: scaleY(0);
+      }
+      to {
+        transform: scaleY(1);
+      }
+    }
+    @keyframes bb-pop {
+      from {
+        opacity: 0;
+        transform: scale(0.6);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+    .reveal {
+      animation: bb-reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+    /* Cards that sit side by side come in one after another. */
+    .reveal.reveal-1 {
+      animation-range: entry 10% entry 72%;
+    }
+    .reveal.reveal-2 {
+      animation-range: entry 20% entry 86%;
+    }
+    .reveal.reveal-3 {
+      animation-range: entry 30% entry 100%;
+    }
+    .grow-x {
+      transform-origin: left center;
+      animation: bb-grow-x linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 32%;
+    }
+    .grow-y {
+      transform-origin: center bottom;
+      animation: bb-grow-y linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 30%;
+    }
+    .pop {
+      animation: bb-pop linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
+  }
+
+  /* FAQ answers ease in when a question is opened. */
+  @keyframes bb-faq-in {
+    from {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  details[open] > summary ~ * {
+    animation: bb-faq-in 0.28s ease-out;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .bb-marquee,
+  .bb-float,
+  .bb-bubble,
+  .bb-pulse-ring {
+    animation: none;
+  }
+}
+
 /* Reserve space so the sticky mobile CTA bar never overlaps content */
 @media (max-width: 767px) {
   body {

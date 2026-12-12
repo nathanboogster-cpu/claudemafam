@@ -13,7 +13,7 @@ const variantClasses: Record<Variant, string> = {
 };
 
 const baseClasses =
-  "inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-base font-semibold shadow-sm transition-colors min-h-[44px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 font-bb-sans";
+  "inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-base font-semibold shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 motion-reduce:hover:translate-y-0 min-h-[44px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 font-bb-sans";
 
 // PRIMARY conversion action across the whole site: routes straight to the
 // existing GlossGenius online booking platform. Never a fabricated internal

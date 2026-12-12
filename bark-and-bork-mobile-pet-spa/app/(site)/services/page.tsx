@@ -5,6 +5,7 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { BookButton, SecondaryLinkButton } from "@/components/CTAButton";
 import { ServiceCard } from "@/components/ServiceCard";
 import { PricingTable } from "@/components/PricingTable";
+import { PriceBars } from "@/components/PriceBars";
 import { JsonLd, breadcrumbSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/metadata";
 import { DogIcon, ScissorsIcon, DropletIcon, BrushIcon, ShieldCheckIcon, HeartIcon } from "@/components/icons";
@@ -58,9 +59,10 @@ export default function ServicesPage() {
         </p>
 
         <div className="mt-10 grid gap-8 lg:grid-cols-2">
-          <div className="rounded-3xl border border-bb-border bg-white p-6 shadow-sm">
+          <div className="min-w-0 rounded-3xl border border-bb-border bg-white p-6 shadow-sm">
             <h2 className="font-bb-display text-xl font-bold text-bb-ink">Full Groom</h2>
             <p className="mt-1 text-sm text-bb-ink-soft">{fullGroom.summary}</p>
+            <PriceBars pricing={fullGroom.pricing} className="mt-4" />
             <PricingTable pricing={fullGroom.pricing} className="mt-4" />
             <SecondaryLinkButton
               location="services_hub_full_groom"
@@ -70,9 +72,10 @@ export default function ServicesPage() {
               className="mt-4"
             />
           </div>
-          <div className="rounded-3xl border border-bb-border bg-white p-6 shadow-sm">
+          <div className="min-w-0 rounded-3xl border border-bb-border bg-white p-6 shadow-sm">
             <h2 className="font-bb-display text-xl font-bold text-bb-ink">Bath &amp; Tidy</h2>
             <p className="mt-1 text-sm text-bb-ink-soft">{bathAndTidy.summary}</p>
+            <PriceBars pricing={bathAndTidy.pricing} className="mt-4" />
             <PricingTable pricing={bathAndTidy.pricing} className="mt-4" />
             <SecondaryLinkButton
               location="services_hub_bath_tidy"
@@ -111,7 +114,7 @@ export default function ServicesPage() {
             <Link
               key={a.slug}
               href={addOnLink[a.slug] ?? PATHS.services}
-              className="rounded-2xl border border-bb-border bg-white p-5 hover:border-bb-coral-dark"
+              className="reveal rounded-2xl border border-bb-border bg-white p-5 transition duration-300 hover:-translate-y-1 hover:border-bb-coral-dark hover:shadow-md hover:shadow-bb-coral/20 motion-reduce:hover:translate-y-0"
             >
               <p className="font-bb-display text-lg font-bold text-bb-ink">{a.name}</p>
               <p className="mt-1 text-sm font-semibold text-bb-coral-dark">
@@ -122,7 +125,7 @@ export default function ServicesPage() {
           ))}
           <Link
             href={servicePath("dematting")}
-            className="rounded-2xl border border-bb-border bg-white p-5 hover:border-bb-coral-dark"
+            className="reveal rounded-2xl border border-bb-border bg-white p-5 transition duration-300 hover:-translate-y-1 hover:border-bb-coral-dark hover:shadow-md hover:shadow-bb-coral/20 motion-reduce:hover:translate-y-0"
           >
             <p className="font-bb-display text-lg font-bold text-bb-ink">Dematting</p>
             <p className="mt-1 text-sm font-semibold text-bb-coral-dark">$50+ · 60 minutes</p>

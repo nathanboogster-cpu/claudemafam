@@ -6,16 +6,18 @@ export function ServiceAreaCard({
   state,
   description,
   href,
+  className = "",
 }: {
   city: string;
   state: string;
   description: string;
   href: string;
+  className?: string;
 }) {
   return (
     <Link
       href={href}
-      className="group flex flex-col gap-2 rounded-2xl border border-bb-border bg-white p-5 shadow-sm transition-shadow hover:shadow-md font-bb-sans"
+      className={`reveal group flex flex-col gap-2 rounded-2xl border border-bb-border bg-white p-5 shadow-sm transition duration-300 hover:-translate-y-0.5 hover:border-bb-coral hover:shadow-md hover:shadow-bb-coral/20 motion-reduce:hover:translate-y-0 font-bb-sans ${className}`}
     >
       <div className="flex items-center justify-between gap-2">
         <p className="flex items-center gap-1.5 font-bb-display text-lg font-bold text-bb-ink">

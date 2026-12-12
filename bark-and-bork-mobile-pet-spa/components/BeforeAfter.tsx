@@ -10,13 +10,13 @@ function BeforeAfterCard({ item }: { item: (typeof transformations)[number] }) {
           { label: "After", photo: item.after },
         ] as const
       ).map(({ label, photo }) => (
-        <div key={label} className="relative">
+        <div key={label} className="reveal group relative">
           <div className="aspect-[3/4] relative overflow-hidden rounded-2xl border border-bb-border">
             <Image
               src={photo.src}
               alt={photo.alt}
               fill
-              className="object-cover"
+              className="object-cover transition-transform duration-700 group-hover:scale-105 motion-reduce:group-hover:scale-100"
               sizes="(max-width: 768px) 50vw, 25vw"
             />
           </div>

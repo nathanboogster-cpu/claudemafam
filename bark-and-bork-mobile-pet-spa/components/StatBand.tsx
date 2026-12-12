@@ -6,7 +6,7 @@ import { trustStats } from "@/lib/site-data";
 export function StatBand({ className = "" }: { className?: string }) {
   return (
     <div
-      className={`grid grid-cols-2 divide-x divide-y divide-bb-border rounded-3xl border border-bb-border bg-white shadow-sm sm:grid-cols-4 sm:divide-y-0 ${className}`}
+      className={`reveal grid grid-cols-2 divide-x divide-y divide-bb-border rounded-3xl border border-bb-border bg-white shadow-sm sm:grid-cols-4 sm:divide-y-0 ${className}`}
     >
       {trustStats.map((s) => (
         <div key={s.label} className="flex flex-col items-center justify-center gap-1 px-4 py-6 text-center">

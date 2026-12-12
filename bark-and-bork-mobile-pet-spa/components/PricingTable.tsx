@@ -8,7 +8,7 @@ export function PricingTable({
   className?: string;
 }) {
   return (
-    <div className={`overflow-x-auto rounded-2xl border border-bb-border bg-white shadow-sm font-bb-sans ${className}`}>
+    <div className={`reveal overflow-x-auto rounded-2xl border border-bb-border bg-white shadow-sm font-bb-sans ${className}`}>
       <table className="w-full min-w-[480px] text-left text-sm">
         <thead>
           <tr className="border-b border-bb-border bg-bb-cream-deep text-bb-ink">

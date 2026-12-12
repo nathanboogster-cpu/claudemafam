@@ -11,6 +11,7 @@ export function PhotoPlaceholder({
   className = "",
   src,
   priority = false,
+  reveal = false,
 }: {
   caption: string;
   aspect?: "square" | "video" | "portrait" | "wide";
@@ -19,6 +20,8 @@ export function PhotoPlaceholder({
   // Set true for above-the-fold hero images so they're eagerly fetched and
   // preloaded instead of lazy-loaded, improving LCP.
   priority?: boolean;
+  // Rise-and-fade in on scroll. Leave off for hero / above-the-fold images.
+  reveal?: boolean;
 }) {
   const aspectClass = {
     square: "aspect-square",
@@ -29,12 +32,12 @@ export function PhotoPlaceholder({
 
   if (src) {
     return (
-      <div className={`${aspectClass} ${className} relative overflow-hidden rounded-2xl border border-bb-border`}>
+      <div className={`${aspectClass} ${className} ${reveal && !priority ? "reveal" : ""} group relative overflow-hidden rounded-2xl border border-bb-border`}>
         <Image
           src={src}
           alt={caption}
           fill
-          className="object-cover"
+          className={`object-cover ${reveal && !priority ? "transition-transform duration-700 group-hover:scale-105 motion-reduce:group-hover:scale-100" : ""}`}
           sizes="(max-width: 768px) 100vw, 50vw"
           priority={priority}
         />

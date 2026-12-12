@@ -65,8 +65,9 @@ export default function GalleryPage() {
         </div>
 
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {galleryPhotos.map((p) => (
-            <PhotoPlaceholder key={p.caption} caption={p.caption} src={p.src} aspect={p.aspect} />
+          {galleryPhotos.map((p, i) => (
+            // The first row is on screen at load, so it stays out of the scroll reveal.
+            <PhotoPlaceholder key={p.caption} caption={p.caption} src={p.src} aspect={p.aspect} reveal={i > 2} />
           ))}
         </div>
 
