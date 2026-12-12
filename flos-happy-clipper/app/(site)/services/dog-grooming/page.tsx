@@ -92,8 +92,8 @@ export default function DogGroomingPage() {
 
       <section className="fh-paw-pattern bg-fh-cream-deep">
         <div className="mx-auto max-w-6xl px-4 py-14">
-          <h2 className="font-fh-display text-2xl font-bold text-fh-ink sm:text-3xl">What to Expect</h2>
-          <ul className="mt-6 grid gap-x-8 gap-y-3 sm:grid-cols-2">
+          <h2 className="fh-reveal font-fh-display text-2xl font-bold text-fh-ink sm:text-3xl">What to Expect</h2>
+          <ul className="fh-reveal mt-6 grid gap-x-8 gap-y-3 sm:grid-cols-2">
             {[
               "A thorough bath and brush-out",
               "A haircut or trim suited to your dog's breed and coat",
@@ -112,8 +112,8 @@ export default function DogGroomingPage() {
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-14">
-        <h2 className="font-fh-display text-2xl font-bold text-fh-ink sm:text-3xl">Related Services & Areas</h2>
-        <div className="mt-5 flex flex-wrap gap-3">
+        <h2 className="fh-reveal font-fh-display text-2xl font-bold text-fh-ink sm:text-3xl">Related Services & Areas</h2>
+        <div className="fh-reveal mt-5 flex flex-wrap gap-3">
           <Link href={servicePath("dog-bathing")} className="rounded-full border border-fh-border bg-white px-4 py-2 text-sm font-medium text-fh-ink shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-fh-pink-dark hover:text-fh-pink-dark">
             Dog Bathing
           </Link>
@@ -135,9 +135,9 @@ export default function DogGroomingPage() {
         <FaqBlock items={faqs} />
       </section>
 
-      <section className="relative overflow-hidden bg-fh-ink text-white">
+      <section className="relative overflow-clip bg-fh-ink text-white">
         <div className="fh-blob -left-16 top-0 h-56 w-56 bg-fh-blue/20" aria-hidden="true" />
-        <div className="relative mx-auto flex max-w-3xl flex-col items-center gap-4 px-4 py-14 text-center">
+        <div className="fh-reveal relative mx-auto flex max-w-3xl flex-col items-center gap-4 px-4 py-14 text-center">
           <h2 className="font-fh-display text-3xl font-bold">Book Your Dog&apos;s Groom</h2>
           <p className="text-white/80">Call {business.phoneDisplay} to schedule.</p>
           <CallButton location="service_dog_grooming_cta" variant="primary" className="mt-2" />

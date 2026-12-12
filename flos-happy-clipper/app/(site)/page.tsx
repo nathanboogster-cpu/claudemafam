@@ -6,6 +6,9 @@ import { ServiceCard } from "@/components/ServiceCard";
 import { PhotoPlaceholder } from "@/components/PhotoPlaceholder";
 import { FaqBlock } from "@/components/FaqBlock";
 import { ServiceAreaCard } from "@/components/ServiceAreaCard";
+import { PhotoMarquee } from "@/components/PhotoMarquee";
+import { HoursWeek } from "@/components/HoursWeek";
+import { PawIcon } from "@/components/PawIcon";
 import { DogIcon, ScissorsIcon, CheckIcon, HeartIcon } from "@/components/icons";
 import { business, services, differentiators, servicePath, serviceAreas, areaPath, photos, PATHS } from "@/lib/site-data";
 
@@ -34,13 +37,27 @@ const homeFaqs = [
   },
 ];
 
+// The photo strip under the hero: real grooms from the salon that are not
+// already shown elsewhere on this page.
+const stripPhotos = [
+  photos.toyPoodleApricot,
+  photos.cockapooTan,
+  photos.maltipooPuppy,
+  photos.tanDogSmiling,
+  photos.bichonPoodleMix,
+  photos.terrierMixGroom,
+  photos.puppyVisit,
+];
+
 export default function HomePage() {
   return (
     <>
       {/* Hero */}
-      <section className="relative overflow-hidden bg-fh-cream">
+      <section className="relative overflow-clip bg-fh-cream">
         <div className="fh-blob -left-24 -top-24 h-72 w-72 bg-fh-pink/25" aria-hidden="true" />
         <div className="fh-blob -right-32 top-10 h-80 w-80 bg-fh-blue/25" aria-hidden="true" />
+        <PawIcon className="pointer-events-none absolute -right-10 top-6 hidden h-72 w-72 rotate-12 text-fh-ink/[0.04] lg:block" />
+        <PawIcon className="pointer-events-none absolute -left-16 bottom-10 h-64 w-64 -rotate-[18deg] text-fh-pink-dark/[0.05]" />
         <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 py-12 lg:grid-cols-2 lg:py-20">
           <div>
             <Eyebrow className="fh-rise">Eatontown, NJ • Professional Dog Grooming</Eyebrow>
@@ -60,7 +77,7 @@ export default function HomePage() {
 
           <div className="fh-rise fh-rise-delay-1 relative">
             <PhotoPlaceholder caption={photos.redPoodleGroupFloor.alt} src={photos.redPoodleGroupFloor.src} aspect="portrait" className="w-full" priority />
-            <div className="absolute -bottom-5 -left-5 hidden items-center gap-2 rounded-2xl border border-fh-border bg-white px-4 py-3 shadow-lg sm:flex">
+            <div className="fh-float absolute -bottom-5 -left-5 hidden items-center gap-2 rounded-2xl border border-fh-border bg-white px-4 py-3 shadow-lg sm:flex">
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-fh-pink/15 text-fh-pink-dark">
                 <HeartIcon className="h-5 w-5" />
               </span>
@@ -76,9 +93,12 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Photo strip */}
+      <PhotoMarquee photos={stripPhotos} />
+
       {/* Services */}
       <section className="mx-auto max-w-6xl px-4 py-16">
-        <div className="text-center">
+        <div className="fh-reveal text-center">
           <Eyebrow>Grooming Services</Eyebrow>
           <h2 className="mt-1 font-fh-display text-3xl font-bold text-fh-ink sm:text-4xl">
             Professional Dog Grooming
@@ -88,7 +108,7 @@ export default function HomePage() {
             and coat type at our Eatontown salon.
           </p>
         </div>
-        <div className="mt-10 grid gap-6 sm:grid-cols-2">
+        <div className="fh-cascade-2 mt-10 grid gap-6 sm:grid-cols-2">
           {services
             .filter((s) => s.isFlagship)
             .map((s) => (
@@ -109,16 +129,18 @@ export default function HomePage() {
       {/* Why Flo's Happy Clipper */}
       <section className="fh-paw-pattern bg-fh-cream-deep">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 lg:grid-cols-2">
-          <PhotoPlaceholder caption={photos.chowChowFluffy.alt} src={photos.chowChowFluffy.src} aspect="portrait" className="w-full lg:order-2" />
+          <div className="relative lg:order-2">
+            <PhotoPlaceholder caption={photos.chowChowFluffy.alt} src={photos.chowChowFluffy.src} aspect="portrait" className="fh-reveal fh-reveal-tall w-full" />
+          </div>
           <div className="lg:order-1">
-            <Eyebrow>Why Flo&apos;s Happy Clipper</Eyebrow>
-            <h2 className="mt-1 font-fh-display text-3xl font-bold text-fh-ink sm:text-4xl">
+            <Eyebrow className="fh-reveal">Why Flo&apos;s Happy Clipper</Eyebrow>
+            <h2 className="fh-reveal mt-1 font-fh-display text-3xl font-bold text-fh-ink sm:text-4xl">
               A Local, Personal Alternative to Chain Grooming
             </h2>
             <ul className="mt-6 space-y-4">
               {differentiators.map((d) => (
-                <li key={d.title} className="flex gap-3">
-                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-fh-pink/15 text-fh-pink-dark">
+                <li key={d.title} className="fh-reveal flex gap-3">
+                  <span className="fh-pop mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-fh-pink/15 text-fh-pink-dark">
                     <CheckIcon className="h-4 w-4" />
                   </span>
                   <div>
@@ -137,17 +159,17 @@ export default function HomePage() {
 
       {/* Real grooming results teaser */}
       <section className="mx-auto max-w-6xl px-4 py-16">
-        <div className="text-center">
+        <div className="fh-reveal text-center">
           <Eyebrow>Our Work</Eyebrow>
           <h2 className="mt-1 font-fh-display text-3xl font-bold text-fh-ink sm:text-4xl">Real Grooming Results</h2>
           <p className="mx-auto mt-3 max-w-2xl text-fh-ink-soft">
             A few recent grooms from our Eatontown salon — visit our Gallery page to see more.
           </p>
         </div>
-        <div className="mt-8 grid gap-4 sm:grid-cols-3">
-          <PhotoPlaceholder caption={photos.shihTzuGroomed.alt} src={photos.shihTzuGroomed.src} aspect="portrait" />
-          <PhotoPlaceholder caption={photos.standardPoodleContinental.alt} src={photos.standardPoodleContinental.src} aspect="portrait" />
-          <PhotoPlaceholder caption={photos.chowChowBath.alt} src={photos.chowChowBath.src} aspect="portrait" />
+        <div className="fh-cascade-3 mt-8 grid gap-4 sm:grid-cols-3">
+          <PhotoPlaceholder caption={photos.shihTzuGroomed.alt} src={photos.shihTzuGroomed.src} aspect="portrait" className="fh-reveal fh-reveal-tall" />
+          <PhotoPlaceholder caption={photos.standardPoodleContinental.alt} src={photos.standardPoodleContinental.src} aspect="portrait" className="fh-reveal fh-reveal-tall" />
+          <PhotoPlaceholder caption={photos.chowChowBath.alt} src={photos.chowChowBath.src} aspect="portrait" className="fh-reveal fh-reveal-tall" />
         </div>
         <div className="mt-8 flex justify-center">
           <SecondaryLinkButton location="home_gallery_teaser" variant="ghost" label="View Gallery" href={PATHS.gallery} />
@@ -157,14 +179,14 @@ export default function HomePage() {
       {/* Location map */}
       <section className="fh-paw-pattern bg-fh-cream-deep">
         <div className="mx-auto max-w-6xl px-4 py-16">
-          <div className="text-center">
+          <div className="fh-reveal text-center">
             <Eyebrow>Our Location</Eyebrow>
             <h2 className="mt-1 font-fh-display text-3xl font-bold text-fh-ink sm:text-4xl">{business.addressFull}</h2>
             <p className="mx-auto mt-3 max-w-2xl text-fh-ink-soft">
               Right on Main St in Eatontown — easy to reach from across Monmouth County.
             </p>
           </div>
-          <div className="mx-auto mt-8 max-w-4xl overflow-hidden rounded-2xl border border-fh-border shadow-sm">
+          <div className="fh-reveal fh-reveal-tall mx-auto mt-8 max-w-4xl overflow-hidden rounded-2xl border border-fh-border shadow-sm">
             <iframe
               title={`Map showing ${business.name}'s location in ${business.addressCity}, ${business.addressState}`}
               src={business.mapsEmbedUrl}
@@ -175,6 +197,7 @@ export default function HomePage() {
               referrerPolicy="no-referrer-when-downgrade"
             />
           </div>
+          <HoursWeek className="mx-auto mt-6 max-w-4xl" />
           <div className="mt-6 flex justify-center">
             <a href={business.mapsUrl} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-fh-pink-dark hover:underline">
               Get Directions →
@@ -185,7 +208,7 @@ export default function HomePage() {
 
       {/* Service areas teaser */}
       <section className="mx-auto max-w-6xl px-4 py-16">
-        <div className="text-center">
+        <div className="fh-reveal text-center">
           <Eyebrow>Service Area</Eyebrow>
           <h2 className="mt-1 font-fh-display text-3xl font-bold text-fh-ink sm:text-4xl">
             Serving Eatontown & Nearby Monmouth County
@@ -194,7 +217,7 @@ export default function HomePage() {
             We welcome pet owners from anywhere within about a 20-minute drive of our Main St salon.
           </p>
         </div>
-        <div className="mt-8 grid gap-4 sm:grid-cols-3">
+        <div className="fh-cascade-3 mt-8 grid gap-4 sm:grid-cols-3">
           {serviceAreas.slice(0, 6).map((a) => (
             <ServiceAreaCard key={a.slug} city={a.city} state={a.state} description={a.description} href={areaPath(a.slug)} />
           ))}
@@ -205,10 +228,11 @@ export default function HomePage() {
       </section>
 
       {/* Reviews teaser */}
-      <section className="relative overflow-hidden bg-fh-ink text-white">
+      <section className="relative overflow-clip bg-fh-ink text-white">
         <div className="fh-blob -left-20 top-1/2 h-72 w-72 -translate-y-1/2 bg-fh-pink/20" aria-hidden="true" />
         <div className="fh-blob -right-24 top-0 h-72 w-72 bg-fh-blue/20" aria-hidden="true" />
-        <div className="relative mx-auto max-w-3xl px-4 py-16 text-center">
+        <PawIcon className="pointer-events-none absolute -bottom-12 right-6 h-56 w-56 -rotate-12 text-white/[0.05]" />
+        <div className="fh-reveal relative mx-auto max-w-3xl px-4 py-16 text-center">
           <Eyebrow tone="onDark">Local Reputation</Eyebrow>
           <h2 className="mt-1 font-fh-display text-3xl font-bold sm:text-4xl">
             A Longtime Favorite for Eatontown Pet Owners
@@ -235,7 +259,7 @@ export default function HomePage() {
 
       {/* Final CTA */}
       <section className="fh-paw-pattern bg-fh-cream-deep">
-        <div className="mx-auto flex max-w-3xl flex-col items-center gap-4 px-4 py-16 text-center">
+        <div className="fh-reveal mx-auto flex max-w-3xl flex-col items-center gap-4 px-4 py-16 text-center">
           <h2 className="font-fh-display text-3xl font-bold text-fh-ink sm:text-4xl">Ready to Schedule Your Dog&apos;s Groom?</h2>
           <p className="max-w-xl text-fh-ink-soft">
             Call Flo&apos;s Happy Clipper today to schedule grooming at our Eatontown salon.

@@ -117,9 +117,9 @@ export default async function BlogPostPage({
         </div>
       </article>
 
-      <section className="relative overflow-hidden bg-fh-ink text-white">
+      <section className="relative overflow-clip bg-fh-ink text-white">
         <div className="fh-blob -right-16 top-0 h-56 w-56 bg-fh-pink/20" aria-hidden="true" />
-        <div className="relative mx-auto flex max-w-3xl flex-col items-center gap-4 px-4 py-14 text-center">
+        <div className="fh-reveal relative mx-auto flex max-w-3xl flex-col items-center gap-4 px-4 py-14 text-center">
           <h2 className="font-fh-display text-3xl font-bold">Ready to Schedule a Groom?</h2>
           <p className="text-white/80">Call {business.phoneDisplay} to book an appointment.</p>
           <div className="mt-2 flex flex-wrap justify-center gap-3">

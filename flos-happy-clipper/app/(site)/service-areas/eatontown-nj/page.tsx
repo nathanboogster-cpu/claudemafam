@@ -74,10 +74,10 @@ export default function EatontownPage() {
 
       <section className="fh-paw-pattern bg-fh-cream-deep">
         <div className="mx-auto max-w-6xl px-4 py-14">
-          <h2 className="font-fh-display text-2xl font-bold text-fh-ink sm:text-3xl">
+          <h2 className="fh-reveal font-fh-display text-2xl font-bold text-fh-ink sm:text-3xl">
             Why Eatontown Pet Owners Choose Flo&apos;s Happy Clipper
           </h2>
-          <ul className="mt-6 grid gap-x-8 gap-y-3 sm:grid-cols-2">
+          <ul className="fh-reveal mt-6 grid gap-x-8 gap-y-3 sm:grid-cols-2">
             {[
               "A local salon, right on Main St, for years",
               "Personal, one-on-one attention for every dog",
@@ -94,8 +94,8 @@ export default function EatontownPage() {
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-14">
-        <h2 className="font-fh-display text-2xl font-bold text-fh-ink sm:text-3xl">Services Available in Eatontown</h2>
-        <div className="mt-5 flex flex-wrap gap-3">
+        <h2 className="fh-reveal font-fh-display text-2xl font-bold text-fh-ink sm:text-3xl">Services Available in Eatontown</h2>
+        <div className="fh-reveal mt-5 flex flex-wrap gap-3">
           {services.map((s) => (
             <Link
               key={s.slug}
@@ -112,9 +112,9 @@ export default function EatontownPage() {
         <FaqBlock items={faqs} />
       </section>
 
-      <section className="relative overflow-hidden bg-fh-ink text-white">
+      <section className="relative overflow-clip bg-fh-ink text-white">
         <div className="fh-blob -right-16 top-0 h-56 w-56 bg-fh-blue/20" aria-hidden="true" />
-        <div className="relative mx-auto flex max-w-3xl flex-col items-center gap-4 px-4 py-14 text-center">
+        <div className="fh-reveal relative mx-auto flex max-w-3xl flex-col items-center gap-4 px-4 py-14 text-center">
           <h2 className="font-fh-display text-3xl font-bold">Visit Our Eatontown Salon</h2>
           <p className="text-white/80">{business.addressFull} · Call {business.phoneDisplay} to schedule.</p>
           <CallButton location="area_eatontown_cta" variant="primary" className="mt-2" />

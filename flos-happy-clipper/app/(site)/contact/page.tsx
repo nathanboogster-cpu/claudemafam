@@ -3,6 +3,7 @@ import { Eyebrow } from "@/components/Eyebrow";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { CallButton } from "@/components/CTAButton";
 import { StatBand } from "@/components/StatBand";
+import { HoursWeek } from "@/components/HoursWeek";
 import { JsonLd, breadcrumbSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/metadata";
 import { business, hours, PATHS, SITE_URL } from "@/lib/site-data";
@@ -70,7 +71,9 @@ export default function ContactPage() {
           </div>
         </div>
 
-        <div className="mx-auto mt-10 max-w-4xl overflow-hidden rounded-2xl border border-fh-border shadow-sm">
+        <HoursWeek className="mt-10" />
+
+        <div className="fh-reveal fh-reveal-tall mx-auto mt-10 max-w-4xl overflow-hidden rounded-2xl border border-fh-border shadow-sm">
           <iframe
             title={`Map showing ${business.name}'s location in ${business.addressCity}, ${business.addressState}`}
             src={business.mapsEmbedUrl}

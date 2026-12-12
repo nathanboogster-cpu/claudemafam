@@ -39,9 +39,16 @@ export default function GalleryPage() {
           </p>
         </div>
 
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {galleryPhotos.map((p) => (
-            <PhotoPlaceholder key={p.alt} caption={p.alt} src={p.src} aspect="portrait" />
+        <div className="fh-cascade-3 mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {galleryPhotos.map((p, i) => (
+            <PhotoPlaceholder
+              key={p.alt}
+              caption={p.alt}
+              src={p.src}
+              aspect="portrait"
+              // The first row is on screen when the page loads, so it stays put.
+              className={i >= 3 ? "fh-reveal fh-reveal-tall" : ""}
+            />
           ))}
         </div>
 

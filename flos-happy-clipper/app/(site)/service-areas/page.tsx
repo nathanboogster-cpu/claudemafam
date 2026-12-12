@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Eyebrow } from "@/components/Eyebrow";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ServiceAreaCard } from "@/components/ServiceAreaCard";
+import { AreaMap } from "@/components/AreaMap";
 import { CallButton, SecondaryLinkButton } from "@/components/CTAButton";
 import { JsonLd, breadcrumbSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/metadata";
@@ -35,13 +36,15 @@ export default function ServiceAreasHub() {
           within roughly a 20-minute drive across Monmouth County.
         </p>
 
-        <div className="mt-10 grid gap-4 sm:grid-cols-3">
+        <AreaMap className="mt-10" />
+
+        <div className="fh-cascade-3 mt-10 grid gap-4 sm:grid-cols-3">
           {serviceAreas.map((a) => (
             <ServiceAreaCard key={a.slug} city={a.city} state={a.state} description={a.description} href={areaPath(a.slug)} />
           ))}
         </div>
 
-        <div className="fh-paw-pattern mt-10 rounded-3xl border border-fh-border bg-fh-cream-deep p-8 text-center sm:p-10">
+        <div className="fh-reveal fh-paw-pattern mt-10 rounded-3xl border border-fh-border bg-fh-cream-deep p-8 text-center sm:p-10">
           <h2 className="font-fh-display text-2xl font-bold text-fh-ink">Not Sure If We Serve Your Area?</h2>
           <p className="mx-auto mt-3 max-w-xl text-fh-ink-soft">
             Call Flo&apos;s Happy Clipper directly and we&apos;ll let you know whether your area is a fit for an appointment.

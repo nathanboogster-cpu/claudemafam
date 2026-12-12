@@ -114,10 +114,10 @@ export default async function ServiceAreaPage({
 
       <section className="fh-paw-pattern bg-fh-cream-deep">
         <div className="mx-auto max-w-6xl px-4 py-14">
-          <h2 className="font-fh-display text-2xl font-bold text-fh-ink sm:text-3xl">
+          <h2 className="fh-reveal font-fh-display text-2xl font-bold text-fh-ink sm:text-3xl">
             Why {area.city} Pet Owners Choose Flo&apos;s Happy Clipper
           </h2>
-          <ul className="mt-6 grid gap-x-8 gap-y-3 sm:grid-cols-2">
+          <ul className="fh-reveal mt-6 grid gap-x-8 gap-y-3 sm:grid-cols-2">
             {content.whyChoose.map((f) => (
               <li key={f} className="flex items-center gap-2 text-sm text-fh-ink-soft">
                 <CheckIcon className="h-4 w-4 shrink-0 text-fh-pink-dark" />
@@ -129,8 +129,8 @@ export default async function ServiceAreaPage({
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-14">
-        <h2 className="font-fh-display text-2xl font-bold text-fh-ink sm:text-3xl">Services Available in {area.city}</h2>
-        <div className="mt-5 flex flex-wrap gap-3">
+        <h2 className="fh-reveal font-fh-display text-2xl font-bold text-fh-ink sm:text-3xl">Services Available in {area.city}</h2>
+        <div className="fh-reveal mt-5 flex flex-wrap gap-3">
           {services.map((s) => (
             <Link
               key={s.slug}
@@ -147,9 +147,9 @@ export default async function ServiceAreaPage({
         <FaqBlock items={content.faqs} />
       </section>
 
-      <section className="relative overflow-hidden bg-fh-ink text-white">
+      <section className="relative overflow-clip bg-fh-ink text-white">
         <div className="fh-blob -left-16 top-0 h-56 w-56 bg-fh-pink/20" aria-hidden="true" />
-        <div className="relative mx-auto flex max-w-3xl flex-col items-center gap-4 px-4 py-14 text-center">
+        <div className="fh-reveal relative mx-auto flex max-w-3xl flex-col items-center gap-4 px-4 py-14 text-center">
           <h2 className="font-fh-display text-3xl font-bold">Book Grooming From {area.city}</h2>
           <p className="text-white/80">Call {business.phoneDisplay} to schedule.</p>
           <CallButton location={`area_${area.slug}_cta`} variant="primary" className="mt-2" />

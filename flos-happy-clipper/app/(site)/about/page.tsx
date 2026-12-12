@@ -65,14 +65,14 @@ export default function AboutPage() {
 
       <section className="fh-paw-pattern bg-fh-cream-deep">
         <div className="mx-auto max-w-6xl px-4 py-14">
-          <h2 className="font-fh-display text-2xl font-bold text-fh-ink sm:text-3xl">
+          <h2 className="fh-reveal font-fh-display text-2xl font-bold text-fh-ink sm:text-3xl">
             What Makes Flo&apos;s Happy Clipper Different
           </h2>
-          <div className="mt-6 grid gap-6 sm:grid-cols-2">
+          <div className="fh-cascade-2 mt-6 grid gap-6 sm:grid-cols-2">
             {differentiators.map((d) => (
               <div
                 key={d.title}
-                className="rounded-2xl border border-fh-border bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"
+                className="fh-reveal rounded-2xl border border-fh-border bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"
               >
                 <p className="font-semibold text-fh-ink">{d.title}</p>
                 <p className="mt-1 text-sm text-fh-ink-soft">{d.body}</p>
@@ -83,13 +83,13 @@ export default function AboutPage() {
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-14">
-        <h2 className="font-fh-display text-2xl font-bold text-fh-ink sm:text-3xl">Our Approach to Grooming</h2>
-        <p className="mt-4 max-w-3xl text-fh-ink-soft">
+        <h2 className="fh-reveal font-fh-display text-2xl font-bold text-fh-ink sm:text-3xl">Our Approach to Grooming</h2>
+        <p className="fh-reveal mt-4 max-w-3xl text-fh-ink-soft">
           Every dog gets individual, unhurried attention — not a rushed assembly line. Small breeds and
           purebred dogs needing a precise, breed-standard cut are a particular specialty, alongside doodle
           and poodle trims. We&apos;re just as comfortable with nervous dogs and first-time grooming visits.
         </p>
-        <ul className="mt-6 grid gap-x-8 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="fh-reveal mt-6 grid gap-x-8 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
           {[
             "Full-service dog grooming",
             "Dog bathing & brushing",
@@ -106,9 +106,9 @@ export default function AboutPage() {
         </ul>
       </section>
 
-      <section className="relative overflow-hidden bg-fh-ink text-white">
+      <section className="relative overflow-clip bg-fh-ink text-white">
         <div className="fh-blob -right-20 top-0 h-64 w-64 bg-fh-pink/20" aria-hidden="true" />
-        <div className="relative mx-auto flex max-w-3xl flex-col items-center gap-4 px-4 py-14 text-center">
+        <div className="fh-reveal relative mx-auto flex max-w-3xl flex-col items-center gap-4 px-4 py-14 text-center">
           <h2 className="font-fh-display text-3xl font-bold">Ready to Meet Flo&apos;s Happy Clipper?</h2>
           <p className="text-white/80">Call {business.phoneDisplay} to schedule your dog&apos;s grooming appointment.</p>
           <CallButton location="about_cta" variant="primary" className="mt-2" />

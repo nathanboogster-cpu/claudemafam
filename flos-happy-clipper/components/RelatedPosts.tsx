@@ -10,10 +10,10 @@ export function RelatedPosts({ service }: { service: ServiceSlug }) {
   if (posts.length === 0) return null;
   return (
     <section className="mx-auto max-w-6xl px-4 pb-14">
-      <h2 className="font-fh-display text-2xl font-bold text-fh-ink sm:text-3xl">Grooming Tips From Our Blog</h2>
-      <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+      <h2 className="fh-reveal font-fh-display text-2xl font-bold text-fh-ink sm:text-3xl">Grooming Tips From Our Blog</h2>
+      <ul className="fh-cascade-2 mt-5 grid gap-3 sm:grid-cols-2">
         {posts.map((p) => (
-          <li key={p.slug}>
+          <li key={p.slug} className="fh-reveal">
             <Link
               href={blogPostPath(p.slug)}
               className="block rounded-xl border border-fh-border bg-white px-4 py-3 text-fh-ink shadow-sm transition-colors hover:border-fh-pink-dark hover:text-fh-pink-dark"

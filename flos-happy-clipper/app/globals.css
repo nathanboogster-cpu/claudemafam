@@ -72,9 +72,78 @@ body {
   z-index: 0;
 }
 
-/* A gentle one-shot rise-and-fade for above-the-fold content. Runs once on
-   load, never loops, and is skipped entirely for reduced-motion users. */
+/* Brand-coloured text selection (ink on the logo's pink, about 8:1). */
+::selection {
+  background: var(--color-fh-pink);
+  color: var(--color-fh-ink);
+}
+
+/* ---------------------------------------------------------------------------
+   Motion. All of it is progressive enhancement: with no browser support, or
+   with "reduce motion" on, the content is simply there. Nothing is hidden
+   until script runs, so crawlers and screen readers always get the full page.
+   Only opacity and transform are animated, so nothing shifts layout.
+   --------------------------------------------------------------------------- */
+
+/* One rise-and-fade shape, used two ways: once on load for the hero
+   (.fh-rise), and tied to scroll position for everything below it
+   (.fh-reveal). Keyframes use `transform`, which leaves the separate
+   `translate`/`scale` properties free for Tailwind's hover lifts. */
+@keyframes fh-rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--fh-rise-y, 14px));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes fh-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes fh-grow-y {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+@keyframes fh-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes fh-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+@keyframes fh-pulse-ring {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
+  /* Above-the-fold content: runs once on load, never loops. */
   .fh-rise {
     animation: fh-rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
@@ -84,17 +153,84 @@ body {
   .fh-rise-delay-2 {
     animation-delay: 0.16s;
   }
+
+  /* Ambient loops: the photo strip, the hero chip, the map's home dot. */
+  .fh-marquee {
+    animation: fh-marquee 70s linear infinite;
+  }
+  .fh-marquee:hover,
+  .fh-marquee:focus-within {
+    animation-play-state: paused;
+  }
+  .fh-float {
+    animation: fh-float 7s ease-in-out infinite;
+  }
+  .fh-pulse-ring {
+    animation: fh-pulse-ring 2.6s ease-out infinite;
+  }
+
+  /* Scroll-driven: headings, cards and rows rise in as they enter the
+     viewport; small marks pop; the hours bars grow. */
+  @supports (animation-timeline: view()) {
+    .fh-reveal {
+      --fh-rise-y: 26px;
+      animation: fh-rise linear both;
+      animation-timeline: view();
+      animation-range: entry var(--fh-reveal-from, 0%) entry var(--fh-reveal-to, 55%);
+    }
+    /* Tall blocks (portrait photos, the map) finish early so they are not
+       half-faded for a whole screen of scrolling. */
+    .fh-reveal-tall {
+      --fh-reveal-to: 28%;
+    }
+    /* Cards in a row arrive left to right instead of all at once. */
+    .fh-cascade-2 > :nth-child(2n),
+    .fh-cascade-3 > :nth-child(3n + 2),
+    .fh-cascade-4 > :nth-child(4n + 2) {
+      --fh-reveal-from: 14%;
+      --fh-reveal-to: 69%;
+    }
+    .fh-cascade-3 > :nth-child(3n + 3),
+    .fh-cascade-4 > :nth-child(4n + 3) {
+      --fh-reveal-from: 28%;
+      --fh-reveal-to: 83%;
+    }
+    .fh-cascade-4 > :nth-child(4n + 4) {
+      --fh-reveal-from: 42%;
+      --fh-reveal-to: 97%;
+    }
+    .fh-pop {
+      animation: fh-pop linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 10%;
+    }
+    /* Marks inside a group (the dots on the area map) pop together as the
+       whole group comes into view, rather than one by one. */
+    .fh-pop-group {
+      view-timeline-name: --fh-pop-group;
+    }
+    .fh-pop-group .fh-pop {
+      animation-timeline: --fh-pop-group;
+      animation-range: entry 15% entry 55%;
+    }
+    .fh-grow-y {
+      transform-origin: center top;
+      animation: fh-grow-y linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 35%;
+    }
+  }
 }
 
-@keyframes fh-rise {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+}
+
+/* The photo strip fades out at both edges rather than being cut off. */
+.fh-marquee-mask {
+  mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
 }
 
 /* Subtle paw-print pattern for section backgrounds — a repeating inline SVG

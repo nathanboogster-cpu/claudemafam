@@ -51,8 +51,8 @@ export default function ServicesHub() {
 
         <StatBand className="mt-10" />
 
-        <h2 className="mt-14 font-fh-display text-2xl font-bold text-fh-ink sm:text-3xl">Full Grooming Appointments</h2>
-        <div className="mt-6 grid gap-6 sm:grid-cols-2">
+        <h2 className="fh-reveal mt-14 font-fh-display text-2xl font-bold text-fh-ink sm:text-3xl">Full Grooming Appointments</h2>
+        <div className="fh-cascade-2 mt-6 grid gap-6 sm:grid-cols-2">
           {fullAppointments.map((s) => (
             <ServiceCard
               key={s.slug}
@@ -64,11 +64,11 @@ export default function ServicesHub() {
           ))}
         </div>
 
-        <h2 className="mt-14 font-fh-display text-2xl font-bold text-fh-ink sm:text-3xl">Add-On Services</h2>
+        <h2 className="fh-reveal mt-14 font-fh-display text-2xl font-bold text-fh-ink sm:text-3xl">Add-On Services</h2>
         <p className="mt-2 max-w-2xl text-fh-ink-soft">
           Available on their own as a quick appointment, or added to any bath or full groom.
         </p>
-        <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="fh-cascade-4 mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {addOnServices.map((s) => (
             <ServiceCard
               key={s.slug}
@@ -80,7 +80,7 @@ export default function ServicesHub() {
           ))}
         </div>
 
-        <div className="fh-paw-pattern mt-16 rounded-3xl border border-fh-border bg-fh-cream-deep p-8 sm:p-10 text-center">
+        <div className="fh-reveal fh-paw-pattern mt-16 rounded-3xl border border-fh-border bg-fh-cream-deep p-8 sm:p-10 text-center">
           <h2 className="font-fh-display text-2xl font-bold text-fh-ink">Not Sure Which Service Is Right?</h2>
           <p className="mx-auto mt-3 max-w-xl text-fh-ink-soft">
             Call us and we&apos;ll help you figure out the right groom for your dog&apos;s breed, coat, and age.

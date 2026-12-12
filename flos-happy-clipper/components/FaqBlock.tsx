@@ -14,7 +14,7 @@ export function FaqBlock({
   return (
     <section className={`font-fh-sans ${className}`}>
       {title ? (
-        <div className="text-center">
+        <div className="fh-reveal text-center">
           {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
           <h2 className="mt-1 font-fh-display text-2xl font-bold text-fh-ink sm:text-3xl">{title}</h2>
         </div>
@@ -23,7 +23,7 @@ export function FaqBlock({
         {items.map((item) => (
           <details
             key={item.question}
-            className="group rounded-2xl border border-fh-border bg-white p-5 shadow-sm transition-colors duration-200 open:border-fh-pink-dark/30 open:bg-fh-pink/5"
+            className="fh-reveal group rounded-2xl border border-fh-border bg-white p-5 shadow-sm transition-colors duration-200 open:border-fh-pink-dark/30 open:bg-fh-pink/5"
           >
             <summary className="flex cursor-pointer list-none items-center justify-between gap-3 font-semibold text-fh-ink marker:content-none">
               {item.question}
