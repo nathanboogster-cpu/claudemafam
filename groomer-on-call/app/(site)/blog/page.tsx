@@ -48,9 +48,9 @@ export default function BlogPage() {
       </section>
 
       <Section tone="white">
-        <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <ul className="goc-stagger grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {posts.map((post) => (
-            <li key={post.slug}>
+            <li key={post.slug} className="goc-reveal-tall">
               <Link
                 href={blogPostPath(post.slug)}
                 className="group flex h-full flex-col overflow-hidden rounded-3xl border-2 border-goc-border bg-goc-cream transition-all duration-200 hover:-translate-y-1 hover:border-goc-magenta-dark hover:shadow-xl hover:shadow-black/5"

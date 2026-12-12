@@ -148,7 +148,7 @@ export default function ContactPage() {
           </div>
 
           <div className="space-y-6">
-            <div className="rounded-3xl border-2 border-goc-border bg-goc-cream p-7">
+            <div className="goc-reveal-tall rounded-3xl border-2 border-goc-border bg-goc-cream p-7">
               <h2 className="font-goc-display text-xl font-extrabold text-goc-ink">What to mention when you call</h2>
               <ul className="mt-5 space-y-3">
                 {[
@@ -169,7 +169,7 @@ export default function ContactPage() {
               </p>
             </div>
 
-            <div className="rounded-3xl border-2 border-goc-border bg-goc-cream p-7">
+            <div className="goc-reveal-tall rounded-3xl border-2 border-goc-border bg-goc-cream p-7">
               <h2 className="font-goc-display text-xl font-extrabold text-goc-ink">Book a specific service</h2>
               <ul className="mt-5 space-y-2.5 text-sm">
                 {services.map((s) => (

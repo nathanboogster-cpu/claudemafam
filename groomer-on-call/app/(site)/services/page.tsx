@@ -73,7 +73,7 @@ export default function ServicesPage() {
           title="For Dogs"
           intro="Three appointment types, covering everything from a complete groom with a haircut down to a ten-minute nail trim."
         />
-        <div className="mt-9 grid gap-5 md:grid-cols-3">
+        <div className="goc-stagger mt-9 grid gap-5 md:grid-cols-3">
           {services
             .filter((s) => s.slug !== "mobile-cat-bathing")
             .map((service) => (
@@ -86,7 +86,7 @@ export default function ServicesPage() {
               />
             ))}
         </div>
-        <div className="mt-8 rounded-3xl border-2 border-goc-border bg-goc-cream p-6 sm:p-8">
+        <div className="goc-reveal-tall mt-8 rounded-3xl border-2 border-goc-border bg-goc-cream p-6 sm:p-8">
           <h3 className="flex items-center gap-2.5 font-goc-display text-lg font-extrabold text-goc-ink">
             <PawIcon className="h-5 w-5 text-goc-magenta-dark" />
             Which one does my dog need?
@@ -129,13 +129,13 @@ export default function ServicesPage() {
           title="For Cats"
           intro="Cats are welcome, with a scope we'd rather state plainly than have you discover on the day."
         />
-        <div className="mt-9 grid gap-5 md:grid-cols-2">
+        <div className="goc-stagger mt-9 grid gap-5 md:grid-cols-2">
           <ServiceCard
             slug="mobile-cat-bathing"
             name={services.find((s) => s.slug === "mobile-cat-bathing")!.name}
             summary={services.find((s) => s.slug === "mobile-cat-bathing")!.summary}
           />
-          <div className="rounded-3xl border-2 border-goc-border bg-white p-7">
+          <div className="goc-reveal rounded-3xl border-2 border-goc-border bg-white p-7">
             <h3 className="flex items-center gap-2.5 font-goc-display text-lg font-extrabold text-goc-ink">
               <CatIcon className="h-5 w-5 text-goc-magenta-dark" />
               What&rsquo;s offered for cats
@@ -162,9 +162,9 @@ export default function ServicesPage() {
           title="Services Offered Alongside A Groom"
           intro="These are real services, but they aren't separate appointments — they're covered in full on the pages below rather than on thin pages of their own."
         />
-        <ul className="mt-8 grid gap-4 sm:grid-cols-3">
+        <ul className="goc-stagger mt-8 grid gap-4 sm:grid-cols-3">
           {supportingServices.map((s) => (
-            <li key={s.name} className="rounded-2xl border-2 border-goc-border bg-goc-cream p-6">
+            <li key={s.name} className="goc-reveal rounded-2xl border-2 border-goc-border bg-goc-cream p-6">
               <h3 className="font-goc-display text-lg font-extrabold text-goc-ink">{s.name}</h3>
               <p className="mt-2 text-sm leading-relaxed text-goc-ink-soft">{s.summary}</p>
               <Link

@@ -109,13 +109,13 @@ export default function DogBathAndBlowDryPage() {
           title="How Often Is Reasonable"
           intro="More often than a full groom, less often than you'd think for most coats."
         />
-        <div className="mt-8 grid gap-6 md:grid-cols-3">
+        <div className="goc-stagger mt-8 grid gap-6 md:grid-cols-3">
           {[
             { title: "Double coats", body: "Every 6–12 weeks, tightening up through heavy shedding periods when the undercoat is releasing in quantity." },
             { title: "Short smooth coats", body: "Every 6–12 weeks, often paired with a nail trim which is usually the more urgent half." },
             { title: "Between full grooms", body: "A bath partway through a grooming cycle keeps a growing coat manageable without shortening it." },
           ].map((item) => (
-            <div key={item.title} className="rounded-3xl border-2 border-goc-border bg-goc-cream p-6">
+            <div key={item.title} className="goc-reveal rounded-3xl border-2 border-goc-border bg-goc-cream p-6">
               <h3 className="font-goc-display text-lg font-extrabold text-goc-ink">{item.title}</h3>
               <p className="mt-2 leading-relaxed text-goc-ink-soft">{item.body}</p>
             </div>

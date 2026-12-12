@@ -61,7 +61,7 @@ export default function FaqPage() {
         <div className="mx-auto max-w-3xl space-y-14">
           {faqGroups.map((group) => (
             <div key={group.heading}>
-              <h2 className="font-goc-display text-2xl font-extrabold text-goc-ink sm:text-3xl">{group.heading}</h2>
+              <h2 className="goc-reveal font-goc-display text-2xl font-extrabold text-goc-ink sm:text-3xl">{group.heading}</h2>
               <div className="mt-6">
                 <FaqBlock faqs={group.faqs} />
               </div>

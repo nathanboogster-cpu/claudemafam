@@ -110,7 +110,7 @@ export default function ServiceAreasPage() {
             </div>
           </div>
 
-          <div className="rounded-3xl border-2 border-goc-border bg-goc-cream p-7">
+          <div className="goc-reveal-tall rounded-3xl border-2 border-goc-border bg-goc-cream p-7">
             <h2 className="font-goc-display text-xl font-extrabold text-goc-ink">What to have ready when you call</h2>
             <ul className="mt-5 space-y-3">
               {[
@@ -139,7 +139,7 @@ export default function ServiceAreasPage() {
           intro="Groomer On Call has no storefront, no waiting room and no public address. That isn't a limitation — it's the entire service."
           align="center"
         />
-        <div className="mt-10 grid gap-6 md:grid-cols-3">
+        <div className="goc-stagger mt-10 grid gap-6 md:grid-cols-3">
           {[
             {
               Icon: VanIcon,
@@ -157,7 +157,7 @@ export default function ServiceAreasPage() {
               body: `Call ${business.phoneDisplay} and you'll know immediately whether we reach you, and what's realistic for your pet's coat.`,
             },
           ].map(({ Icon, title, body }) => (
-            <div key={title} className="rounded-3xl border-2 border-goc-border bg-white p-7">
+            <div key={title} className="goc-reveal rounded-3xl border-2 border-goc-border bg-white p-7">
               <span className="grid h-12 w-12 place-items-center rounded-2xl bg-goc-cream-deep text-goc-magenta-darker">
                 <Icon className="h-6 w-6" />
               </span>
@@ -174,9 +174,9 @@ export default function ServiceAreasPage() {
           title="Services Available At Your Address"
           intro="Everything Groomer On Call offers is a mobile service. There is no reduced 'mobile menu' — this is the menu."
         />
-        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="goc-stagger mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {services.map((s) => (
-            <li key={s.slug}>
+            <li key={s.slug} className="goc-reveal">
               <Link
                 href={servicePath(s.slug)}
                 className="flex h-full flex-col rounded-2xl border-2 border-goc-border bg-goc-cream p-6 transition-all duration-200 hover:-translate-y-1 hover:border-goc-magenta-dark"

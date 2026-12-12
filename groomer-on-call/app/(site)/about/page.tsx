@@ -6,6 +6,7 @@ import { Section, SectionHeading } from "@/components/Section";
 import { CallButton, SecondaryLinkButton } from "@/components/CTAButton";
 import { CtaBand } from "@/components/CtaBand";
 import { BrandArt } from "@/components/BrandArt";
+import { StepRoute } from "@/components/StepRoute";
 import { JsonLd, breadcrumbSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/metadata";
 import { business, market, PATHS, SITE_URL, servicePath, howItWorks, hoursNote } from "@/lib/site-data";
@@ -88,7 +89,7 @@ export default function AboutPage() {
             </div>
           </div>
 
-          <div className="rounded-3xl border-2 border-goc-border bg-goc-cream p-7 sm:p-8">
+          <div className="goc-reveal-tall rounded-3xl border-2 border-goc-border bg-goc-cream p-7 sm:p-8">
             <h2 className="font-goc-display text-xl font-extrabold text-goc-ink">The essentials</h2>
             <dl className="mt-6 space-y-5 text-sm">
               <div>
@@ -138,20 +139,23 @@ export default function AboutPage() {
           intro="No account to create, no app to download."
           align="center"
         />
-        <ol className="mt-12 grid gap-6 md:grid-cols-3">
-          {howItWorks.map((step) => (
-            <li key={step.step} className="rounded-3xl border-2 border-goc-border bg-white p-7">
-              <span
-                aria-hidden="true"
-                className="grid h-12 w-12 place-items-center rounded-2xl bg-goc-magenta-dark font-goc-display text-xl font-extrabold text-white"
-              >
-                {step.step}
-              </span>
-              <h3 className="mt-5 font-goc-display text-xl font-extrabold text-goc-ink">{step.title}</h3>
-              <p className="mt-2 leading-relaxed text-goc-ink-soft">{step.body}</p>
-            </li>
-          ))}
-        </ol>
+        <div className="goc-steps relative mt-12">
+          <ol className="goc-stagger grid gap-6 md:grid-cols-3">
+            {howItWorks.map((step) => (
+              <li key={step.step} className="goc-reveal rounded-3xl border-2 border-goc-border bg-white p-7">
+                <span
+                  aria-hidden="true"
+                  className="grid h-12 w-12 place-items-center rounded-2xl bg-goc-magenta-dark font-goc-display text-xl font-extrabold text-white"
+                >
+                  {step.step}
+                </span>
+                <h3 className="mt-5 font-goc-display text-xl font-extrabold text-goc-ink">{step.title}</h3>
+                <p className="mt-2 leading-relaxed text-goc-ink-soft">{step.body}</p>
+              </li>
+            ))}
+          </ol>
+          <StepRoute />
+        </div>
       </Section>
 
       <Section tone="white">
@@ -177,7 +181,7 @@ export default function AboutPage() {
                   body: "If something about your pet's skin, ears or coat looks wrong rather than just overdue, you'll be told to see a vet. A grooming appointment should never be the thing standing between your pet and that.",
                 },
               ].map((item) => (
-                <li key={item.title} className="flex gap-3.5">
+                <li key={item.title} className="goc-reveal flex gap-3.5">
                   <CheckIcon className="mt-1 h-5 w-5 shrink-0 text-goc-magenta-dark" />
                   <span>
                     <span className="block font-goc-display text-lg font-extrabold text-goc-ink">{item.title}</span>
@@ -206,7 +210,7 @@ export default function AboutPage() {
               <FacebookIcon className="h-5 w-5" />
               Groomer On Call on Facebook
             </a>
-            <div className="mt-8 rounded-3xl border-2 border-goc-border bg-goc-cream p-6">
+            <div className="goc-reveal mt-8 rounded-3xl border-2 border-goc-border bg-goc-cream p-6">
               <h3 className="font-goc-display text-lg font-extrabold text-goc-ink">Start here</h3>
               <ul className="mt-4 space-y-2.5 text-sm">
                 <li>

@@ -24,7 +24,12 @@ const navLinks = [
  */
 export function Header() {
   return (
-    <header className="sticky top-0 z-40 border-b border-goc-border bg-goc-cream/95 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-goc-border">
+      {/* The translucent, blurred header ground lives on its own layer rather
+          than on <header> itself. A backdrop-filter on <header> would make it
+          the containing block for the mobile menu's `position: fixed` panel,
+          clipping the open menu to the header's own height. Same look. */}
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-goc-cream/95 backdrop-blur" />
       <div className="mx-auto flex h-[4.5rem] max-w-6xl items-center justify-between gap-4 px-4">
         {/* No aria-label here: an aria-label would override the visible
             wordmark text and break WCAG 2.5.3 (Label in Name). The visible

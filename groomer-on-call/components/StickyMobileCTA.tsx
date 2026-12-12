@@ -14,7 +14,7 @@ import { PhoneIcon } from "./icons";
  */
 export function StickyMobileCTA() {
   return (
-    <div className="fixed inset-x-0 bottom-0 z-50 border-t border-black/10 bg-goc-ink/95 px-3 py-2.5 backdrop-blur md:hidden [padding-bottom:calc(0.625rem+env(safe-area-inset-bottom))]">
+    <div className="goc-sticky-cta fixed inset-x-0 bottom-0 z-50 border-t border-black/10 bg-goc-ink/95 px-3 py-2.5 backdrop-blur md:hidden [padding-bottom:calc(0.625rem+env(safe-area-inset-bottom))]">
       <a
         href={business.phoneHref}
         data-goc-event="call_click"

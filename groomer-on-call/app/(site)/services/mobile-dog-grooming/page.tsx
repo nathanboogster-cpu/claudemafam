@@ -66,7 +66,7 @@ export default function MobileDogGroomingPage() {
             "Ear cleaning",
           ]}
         />
-        <div className="mt-8 max-w-3xl rounded-3xl border-2 border-goc-border bg-goc-cream p-6">
+        <div className="goc-reveal mt-8 max-w-3xl rounded-3xl border-2 border-goc-border bg-goc-cream p-6">
           <p className="leading-relaxed text-goc-ink-soft">
             <strong className="text-goc-ink">Not sure your dog needs the haircut?</strong> If the coat is in good shape
             and you just want them clean and de-shedded, a{" "}
@@ -133,7 +133,7 @@ export default function MobileDogGroomingPage() {
           title="What Changes When The Groomer Comes To You"
           intro="The grooming is the same professional grooming. The day around it is completely different."
         />
-        <div className="mt-8 grid gap-6 md:grid-cols-3">
+        <div className="goc-stagger mt-8 grid gap-6 md:grid-cols-3">
           {[
             {
               title: "No two trips across town",
@@ -148,7 +148,7 @@ export default function MobileDogGroomingPage() {
               body: "Your dog is groomed where they already live, rather than in an unfamiliar building full of other animals.",
             },
           ].map((item) => (
-            <div key={item.title} className="rounded-3xl border-2 border-goc-border bg-goc-cream p-6">
+            <div key={item.title} className="goc-reveal rounded-3xl border-2 border-goc-border bg-goc-cream p-6">
               <h3 className="font-goc-display text-lg font-extrabold text-goc-ink">{item.title}</h3>
               <p className="mt-2 leading-relaxed text-goc-ink-soft">{item.body}</p>
             </div>

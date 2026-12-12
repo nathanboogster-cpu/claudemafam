@@ -52,7 +52,7 @@ export function CallButton({
       href={business.phoneHref}
       data-goc-event="call_click"
       data-goc-location={location}
-      className={`${variants[variant]} ${className}`}
+      className={`goc-call ${variants[variant]} ${className}`}
     >
       <PhoneIcon className="h-5 w-5" />
       <span>{label ?? `Call ${business.phoneDisplay}`}</span>

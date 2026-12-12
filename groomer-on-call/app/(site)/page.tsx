@@ -7,6 +7,7 @@ import { CallButton, SecondaryLinkButton } from "@/components/CTAButton";
 import { CtaBand } from "@/components/CtaBand";
 import { FaqBlock } from "@/components/FaqBlock";
 import { BrandArt } from "@/components/BrandArt";
+import { StepRoute } from "@/components/StepRoute";
 import { JsonLd, webSiteSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/metadata";
 import {
@@ -21,7 +22,7 @@ import {
   hoursNote,
 } from "@/lib/site-data";
 import { homeFaqs } from "@/lib/faq-data";
-import { CheckIcon, VanIcon, HomeIcon, PawIcon, CatIcon, FacebookIcon, PhoneIcon, PinIcon, ClockIcon } from "@/components/icons";
+import { CheckIcon, VanIcon, HomeIcon, PawIcon, CatIcon, FacebookIcon, PhoneIcon, PinIcon, ClockIcon, HeartIcon } from "@/components/icons";
 
 export const metadata: Metadata = pageMetadata({
   title: `Mobile Pet Grooming in ${market.cityState} | ${business.name}`,
@@ -43,6 +44,8 @@ export default function HomePage() {
       <section className="relative overflow-hidden bg-goc-cream">
         <div className="goc-blob -left-24 -top-16 h-80 w-80 bg-goc-magenta/25" aria-hidden="true" />
         <div className="goc-blob -right-20 top-40 h-80 w-80 bg-goc-orange/30" aria-hidden="true" />
+        {/* Faint oversized heart — the brand motif — as a watermark. */}
+        <HeartIcon className="pointer-events-none absolute -bottom-24 -left-16 hidden h-[22rem] w-[22rem] -rotate-12 text-goc-magenta/[0.05] sm:block" />
         <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 py-14 sm:py-20 lg:grid-cols-[1.05fr_0.95fr]">
           <div>
             <div className="goc-rise">
@@ -83,7 +86,7 @@ export default function HomePage() {
 
           <div className="relative">
             <BrandArt scene="route" aspect="wide" className="shadow-xl shadow-black/5" />
-            <div className="absolute -bottom-5 left-4 right-4 rounded-2xl border-2 border-goc-border bg-white p-4 shadow-lg sm:left-8 sm:right-8">
+            <div className="goc-float absolute -bottom-5 left-4 right-4 rounded-2xl border-2 border-goc-border bg-white p-4 shadow-lg sm:left-8 sm:right-8">
               <p className="flex items-center justify-center gap-2 text-center font-goc-display text-base font-extrabold text-goc-ink">
                 <VanIcon className="h-5 w-5 text-goc-magenta-dark" />
                 100% mobile — there is no salon to visit
@@ -97,13 +100,13 @@ export default function HomePage() {
           2. QUICK TRUST BAR
           ------------------------------------------------------------------ */}
       <div className="goc-dark border-y border-black/10 bg-goc-ink text-white">
-        <ul className="mx-auto grid max-w-6xl gap-4 px-4 py-7 sm:grid-cols-3">
+        <ul className="goc-stagger mx-auto grid max-w-6xl gap-4 px-4 py-7 sm:grid-cols-3">
           {[
             { Icon: HomeIcon, label: "Groomed at home", sub: "We arrive at your address" },
             { Icon: PawIcon, label: "Dogs & cats", sub: "Grooming, baths, nails, ears" },
             { Icon: PinIcon, label: `${market.cityState} area`, sub: "Call to confirm we reach you" },
           ].map(({ Icon, label, sub }) => (
-            <li key={label} className="flex items-center gap-3.5">
+            <li key={label} className="goc-reveal flex items-center gap-3.5">
               <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-white/10 text-goc-orange">
                 <Icon className="h-6 w-6" />
               </span>
@@ -125,7 +128,7 @@ export default function HomePage() {
           title="What Groomer On Call Does"
           intro="Every one of these happens at your home. Not sure which your pet needs? Describe the coat on the phone and we'll tell you straight."
         />
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="goc-stagger mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {services.map((service) => (
             <ServiceCard
               key={service.slug}
@@ -136,7 +139,7 @@ export default function HomePage() {
             />
           ))}
         </div>
-        <div className="mt-8 rounded-3xl border-2 border-goc-border bg-white p-6 sm:p-8">
+        <div className="goc-reveal-tall mt-8 rounded-3xl border-2 border-goc-border bg-white p-6 sm:p-8">
           <h3 className="font-goc-display text-lg font-extrabold text-goc-ink">Included alongside a groom</h3>
           <ul className="mt-4 grid gap-3 sm:grid-cols-3">
             {supportingServices.map((s) => (
@@ -173,7 +176,7 @@ export default function HomePage() {
             />
             <ul className="mt-8 space-y-5">
               {mobileBenefits.map((benefit) => (
-                <li key={benefit.title} className="flex gap-4">
+                <li key={benefit.title} className="goc-reveal flex gap-4">
                   <span className="mt-1 grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-goc-cream-deep text-goc-magenta-darker">
                     <CheckIcon className="h-5 w-5" />
                   </span>
@@ -198,20 +201,23 @@ export default function HomePage() {
           intro="No account to create, no app to download. You call, we agree a time, we come to you."
           align="center"
         />
-        <ol className="mt-12 grid gap-6 md:grid-cols-3">
-          {howItWorks.map((step) => (
-            <li key={step.step} className="relative rounded-3xl border-2 border-goc-border bg-white p-7">
-              <span
-                aria-hidden="true"
-                className="grid h-12 w-12 place-items-center rounded-2xl bg-goc-magenta-dark font-goc-display text-xl font-extrabold text-white"
-              >
-                {step.step}
-              </span>
-              <h3 className="mt-5 font-goc-display text-xl font-extrabold text-goc-ink">{step.title}</h3>
-              <p className="mt-2 leading-relaxed text-goc-ink-soft">{step.body}</p>
-            </li>
-          ))}
-        </ol>
+        <div className="goc-steps relative mt-12">
+          <ol className="goc-stagger grid gap-6 md:grid-cols-3">
+            {howItWorks.map((step) => (
+              <li key={step.step} className="goc-reveal relative rounded-3xl border-2 border-goc-border bg-white p-7">
+                <span
+                  aria-hidden="true"
+                  className="grid h-12 w-12 place-items-center rounded-2xl bg-goc-magenta-dark font-goc-display text-xl font-extrabold text-white"
+                >
+                  {step.step}
+                </span>
+                <h3 className="mt-5 font-goc-display text-xl font-extrabold text-goc-ink">{step.title}</h3>
+                <p className="mt-2 leading-relaxed text-goc-ink-soft">{step.body}</p>
+              </li>
+            ))}
+          </ol>
+          <StepRoute />
+        </div>
         <div className="mt-10 flex justify-center">
           <CallButton location="how_it_works" label={`Start With A Call — ${business.phoneDisplay}`} />
         </div>
@@ -227,7 +233,7 @@ export default function HomePage() {
           intro="Being straight about scope saves everyone a wasted phone call — so here is exactly what is and isn't offered."
         />
         <div className="mt-10 grid gap-6 lg:grid-cols-2">
-          <article className="rounded-3xl border-2 border-goc-border bg-goc-cream p-7 sm:p-8">
+          <article className="goc-reveal-tall rounded-3xl border-2 border-goc-border bg-goc-cream p-7 sm:p-8">
             <span className="grid h-12 w-12 place-items-center rounded-2xl bg-white text-goc-magenta-darker">
               <PawIcon className="h-6 w-6" />
             </span>
@@ -257,7 +263,7 @@ export default function HomePage() {
             </Link>
           </article>
 
-          <article className="rounded-3xl border-2 border-goc-border bg-goc-cream p-7 sm:p-8">
+          <article className="goc-reveal-tall rounded-3xl border-2 border-goc-border bg-goc-cream p-7 sm:p-8">
             <span className="grid h-12 w-12 place-items-center rounded-2xl bg-white text-goc-magenta-darker">
               <CatIcon className="h-6 w-6" />
             </span>
@@ -309,7 +315,7 @@ export default function HomePage() {
               <SecondaryLinkButton href={PATHS.serviceAreas} label="About Our Service Area" />
             </div>
           </div>
-          <div className="rounded-3xl border-2 border-goc-border bg-white p-7">
+          <div className="goc-reveal-tall rounded-3xl border-2 border-goc-border bg-white p-7">
             <h3 className="font-goc-display text-lg font-extrabold text-goc-ink">Booking at a glance</h3>
             <dl className="mt-5 space-y-4 text-sm">
               <div className="flex gap-3">

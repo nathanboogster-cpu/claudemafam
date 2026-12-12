@@ -21,7 +21,7 @@ export function SectionHeading({
   id?: string;
 }) {
   return (
-    <div className={align === "center" ? "mx-auto max-w-2xl text-center" : "max-w-2xl"}>
+    <div className={`goc-reveal ${align === "center" ? "mx-auto max-w-2xl text-center" : "max-w-2xl"}`}>
       {eyebrow ? <Eyebrow onDark={onDark}>{eyebrow}</Eyebrow> : null}
       <h2
         id={id}

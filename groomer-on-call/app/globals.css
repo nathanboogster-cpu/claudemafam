@@ -149,3 +149,258 @@ body {
     transform: translateY(0);
   }
 }
+
+/* Brand-coloured text selection. White on magenta-dark is 6.1:1. */
+::selection {
+  background: var(--color-goc-magenta-dark);
+  color: #ffffff;
+}
+
+/* ---------------------------------------------------------------------------
+   Motion layer. Everything below is progressive enhancement: with no support
+   for scroll-driven animation, or with "reduce motion" switched on, every
+   element is simply there in its finished state. Nothing is hidden until
+   script runs, so crawlers and screen readers always get the full page.
+   Only opacity and transform are animated, so nothing shifts layout.
+   --------------------------------------------------------------------------- */
+@keyframes goc-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes goc-drift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(22px, -16px, 0) scale(1.08);
+  }
+}
+
+@keyframes goc-ring {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  20% {
+    transform: rotate(-14deg);
+  }
+  40% {
+    transform: rotate(12deg);
+  }
+  60% {
+    transform: rotate(-8deg);
+  }
+  80% {
+    transform: rotate(5deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The hero's "100% mobile" chip bobs gently. */
+  .goc-float {
+    animation: goc-float 7s ease-in-out infinite;
+  }
+
+  /* The soft colour blobs breathe very slowly behind hero and CTA content. */
+  .goc-blob {
+    animation: goc-drift 16s ease-in-out infinite alternate;
+  }
+
+  /* The phone icon gives one short ring when a call button is hovered. */
+  .goc-call:hover svg,
+  .goc-call:focus-visible svg {
+    animation: goc-ring 0.7s ease-in-out;
+  }
+
+  /* An opened FAQ answer eases in instead of snapping. */
+  details[open] > .goc-faq-answer {
+    animation: goc-rise 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  @supports (animation-timeline: view()) {
+    @keyframes goc-reveal-up {
+      from {
+        opacity: 0;
+        transform: translateY(26px);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+    @keyframes goc-pop {
+      from {
+        opacity: 0;
+        transform: scale(0.6);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+    @keyframes goc-grow-x {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+    @keyframes goc-sweep-out {
+      from {
+        transform: translateX(-100%);
+      }
+      to {
+        transform: none;
+      }
+    }
+    @keyframes goc-sweep-in {
+      from {
+        transform: translateX(100%);
+      }
+      to {
+        transform: none;
+      }
+    }
+    @keyframes goc-drive-in {
+      from {
+        transform: translateX(-64px);
+      }
+      to {
+        transform: none;
+      }
+    }
+    @keyframes goc-scale-in {
+      from {
+        transform: scale(0.35);
+      }
+      to {
+        transform: none;
+      }
+    }
+    @keyframes goc-bar-in {
+      from {
+        transform: translateY(110%);
+      }
+      to {
+        transform: none;
+      }
+    }
+
+    /* A view timeline follows the nearest scroll container, and
+       `overflow: hidden` makes one — so anything animated inside a hero, the
+       closing band or a guide card would track that box (which never
+       scrolls) and stick part-way. `overflow: clip` clips identically
+       without becoming a scroll container. It is only swapped in here,
+       where scroll-driven animation (and therefore `clip`) is supported;
+       every other browser keeps `overflow: hidden` untouched. */
+    section.overflow-hidden,
+    header.overflow-hidden,
+    a.overflow-hidden {
+      overflow: clip;
+    }
+
+    /* Headings, cards and list rows rise and fade in as they enter the
+       viewport. Never used on a hero, an H1 or the hero illustration. */
+    .goc-reveal {
+      animation: goc-reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+    /* Tall boxes finish early so their copy is never half-faded for long. */
+    .goc-reveal-tall {
+      animation: goc-reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 28%;
+    }
+    /* Cards that sit side by side arrive one after another. */
+    .goc-stagger > .goc-reveal:nth-child(4n + 2) {
+      animation-range: entry 12% entry 67%;
+    }
+    .goc-stagger > .goc-reveal:nth-child(4n + 3) {
+      animation-range: entry 24% entry 79%;
+    }
+    .goc-stagger > .goc-reveal:nth-child(4n + 4) {
+      animation-range: entry 36% entry 91%;
+    }
+
+    .goc-pop {
+      animation: goc-pop linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
+
+    /* The dashed route rule draws out from the left. */
+    .goc-grow-x {
+      transform-origin: left center;
+      animation: goc-grow-x linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 32%;
+    }
+
+    /* The route that links the three "how it works" steps. A clipping window
+       slides in from the left while its contents slide the opposite way by
+       the same amount, so the dashes stay put and are simply uncovered —
+       a "draw" made of two transforms. Both run on the wrapper's timeline. */
+    .goc-steps {
+      view-timeline-name: --goc-steps;
+    }
+    .goc-steps-sweep {
+      animation: goc-sweep-out linear both;
+      animation-timeline: --goc-steps;
+      animation-range: entry 55% cover 46%;
+    }
+    .goc-steps-sweep > * {
+      animation: goc-sweep-in linear both;
+      animation-timeline: --goc-steps;
+      animation-range: entry 55% cover 46%;
+    }
+    .goc-steps-home {
+      animation: goc-pop linear both;
+      animation-timeline: --goc-steps;
+      animation-range: cover 42% cover 50%;
+    }
+
+    /* Brand illustrations. Each panel names its own view timeline so the
+       shapes inside can follow it even though the panel clips its overflow.
+       Transform only (no fade): these panels also sit in page heroes. */
+    .goc-art {
+      view-timeline-name: --goc-art;
+    }
+    .goc-art-drive {
+      animation: goc-drive-in linear both;
+      animation-timeline: --goc-art;
+      animation-range: entry 0% cover 42%;
+    }
+    .goc-art-pop {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: goc-scale-in linear both;
+      animation-timeline: --goc-art;
+      animation-range: entry 20% cover 40%;
+    }
+    .goc-art-pop-late {
+      animation-range: entry 60% cover 48%;
+    }
+
+    /* The phone-only call bar stays out of the way at the very top of the
+       page and slides in once the visitor starts to scroll. */
+    .goc-sticky-cta {
+      animation: goc-bar-in linear both;
+      animation-timeline: scroll(root);
+      animation-range: 40px 220px;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

@@ -23,18 +23,18 @@ export function CtaBand({
       <div className="goc-blob -left-20 top-0 h-72 w-72 bg-goc-magenta/30" aria-hidden="true" />
       <div className="goc-blob -bottom-24 right-0 h-72 w-72 bg-goc-orange/25" aria-hidden="true" />
       <div className="relative mx-auto flex max-w-3xl flex-col items-center gap-5 px-4 py-16 text-center sm:py-20">
-        <h2 className="font-goc-display text-3xl font-extrabold sm:text-4xl">{heading}</h2>
-        <p className="max-w-xl text-lg leading-relaxed text-white/75">
+        <h2 className="goc-reveal font-goc-display text-3xl font-extrabold sm:text-4xl">{heading}</h2>
+        <p className="goc-reveal max-w-xl text-lg leading-relaxed text-white/75">
           {body ??
             `Call ${business.phoneDisplay} and we'll go over what your pet needs, confirm we reach your address in the ${market.cityState} area, and find a time. Your groomer comes to you.`}
         </p>
-        <div className="mt-2 flex flex-wrap justify-center gap-3">
+        <div className="goc-reveal mt-2 flex flex-wrap justify-center gap-3">
           <CallButton location={location} variant="accent" />
           {secondary ? (
             <SecondaryLinkButton href={secondary.href} label={secondary.label} variant="ghost" />
           ) : null}
         </div>
-        <div className="goc-route mt-4 w-40 opacity-70" aria-hidden="true" />
+        <div className="goc-route goc-grow-x mt-4 w-40 opacity-70" aria-hidden="true" />
       </div>
     </section>
   );

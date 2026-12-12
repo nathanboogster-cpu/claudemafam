@@ -108,7 +108,7 @@ export default function MobileCatBathingPage() {
           title="How A Cat Bath Is Handled"
           intro="Calm, quick and quiet is the whole approach."
         />
-        <div className="mt-8 grid gap-6 md:grid-cols-3">
+        <div className="goc-stagger mt-8 grid gap-6 md:grid-cols-3">
           {[
             {
               title: "Methodical, not rushed",
@@ -123,7 +123,7 @@ export default function MobileCatBathingPage() {
               body: "Not every cat is a candidate on the day. A cat who is genuinely distressed rather than merely unimpressed is one where stopping is the right call, and you'll be told so.",
             },
           ].map((item) => (
-            <div key={item.title} className="rounded-3xl border-2 border-goc-border bg-goc-cream p-6">
+            <div key={item.title} className="goc-reveal rounded-3xl border-2 border-goc-border bg-goc-cream p-6">
               <h3 className="font-goc-display text-lg font-extrabold text-goc-ink">{item.title}</h3>
               <p className="mt-2 leading-relaxed text-goc-ink-soft">{item.body}</p>
             </div>

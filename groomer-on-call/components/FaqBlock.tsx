@@ -13,8 +13,10 @@ export function FaqBlock({ faqs, onDark = false }: { faqs: Faq[]; onDark?: boole
       {faqs.map((faq) => (
         <details
           key={faq.question}
-          className={`group rounded-2xl border-2 px-5 py-1 transition-colors ${
-            onDark ? "border-white/15 bg-white/5" : "border-goc-border bg-white"
+          className={`goc-reveal group rounded-2xl border-2 px-5 py-1 transition-colors ${
+            onDark
+              ? "border-white/15 bg-white/5 hover:border-white/35"
+              : "border-goc-border bg-white hover:border-goc-magenta-dark/45 open:border-goc-magenta-dark/45"
           }`}
         >
           <summary
@@ -34,7 +36,7 @@ export function FaqBlock({ faqs, onDark = false }: { faqs: Faq[]; onDark?: boole
               </svg>
             </span>
           </summary>
-          <p className={`pb-4 leading-relaxed ${onDark ? "text-white/75" : "text-goc-ink-soft"}`}>{faq.answer}</p>
+          <p className={`goc-faq-answer pb-4 leading-relaxed ${onDark ? "text-white/75" : "text-goc-ink-soft"}`}>{faq.answer}</p>
         </details>
       ))}
     </div>

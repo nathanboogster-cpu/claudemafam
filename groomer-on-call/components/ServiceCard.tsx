@@ -29,13 +29,13 @@ export function ServiceCard({
   return (
     <Link
       href={servicePath(slug)}
-      className={`group flex flex-col rounded-3xl border-2 p-6 transition-all duration-200 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/5 ${
+      className={`goc-reveal group flex flex-col rounded-3xl border-2 p-6 transition-all duration-200 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/5 ${
         featured
           ? "border-goc-magenta-dark bg-white shadow-lg shadow-goc-magenta-dark/10"
           : "border-goc-border bg-white hover:border-goc-magenta-dark"
       }`}
     >
-      <span className="grid h-12 w-12 place-items-center rounded-2xl bg-goc-cream-deep text-goc-magenta-darker">
+      <span className="grid h-12 w-12 place-items-center rounded-2xl bg-goc-cream-deep text-goc-magenta-darker transition-transform duration-200 group-hover:-rotate-6 group-hover:scale-110">
         <Icon className="h-6 w-6" />
       </span>
       <h3 className="mt-5 font-goc-display text-xl font-extrabold text-goc-ink">{name}</h3>

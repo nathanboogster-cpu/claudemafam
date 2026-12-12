@@ -107,9 +107,9 @@ export function ServicePageShell({
           title="Other Mobile Grooming Services"
           intro={`Everything Groomer On Call offers happens at your home in the ${market.cityState} area.`}
         />
-        <ul className="mt-8 grid gap-4 sm:grid-cols-3">
+        <ul className="goc-stagger mt-8 grid gap-4 sm:grid-cols-3">
           {related.map((s) => (
-            <li key={s.slug}>
+            <li key={s.slug} className="goc-reveal">
               <Link
                 href={servicePath(s.slug)}
                 className="group flex h-full flex-col rounded-2xl border-2 border-goc-border bg-goc-cream p-6 transition-all duration-200 hover:-translate-y-1 hover:border-goc-magenta-dark"
@@ -150,7 +150,7 @@ export function Prose({ title, children, id }: { title?: string; children: React
   return (
     <div className="max-w-3xl">
       {title ? (
-        <h2 id={id} className="font-goc-display text-2xl font-extrabold text-goc-ink sm:text-3xl">
+        <h2 id={id} className="goc-reveal font-goc-display text-2xl font-extrabold text-goc-ink sm:text-3xl">
           {title}
         </h2>
       ) : null}
@@ -166,7 +166,7 @@ export function CheckList({ items }: { items: string[] }) {
   return (
     <ul className="mt-5 grid gap-3 sm:grid-cols-2">
       {items.map((item) => (
-        <li key={item} className="flex items-start gap-2.5 rounded-2xl border-2 border-goc-border bg-white p-4">
+        <li key={item} className="goc-reveal flex items-start gap-2.5 rounded-2xl border-2 border-goc-border bg-white p-4">
           <CheckIcon className="mt-0.5 h-5 w-5 shrink-0 text-goc-magenta-dark" />
           <span className="font-semibold text-goc-ink">{item}</span>
         </li>

@@ -38,7 +38,7 @@ export function BrandArt({
   return (
     <div
       aria-hidden="true"
-      className={`goc-paw-pattern relative overflow-hidden rounded-3xl bg-goc-cream-deep ring-1 ring-goc-border ${aspects[aspect]} ${className}`}
+      className={`goc-art goc-paw-pattern relative overflow-hidden rounded-3xl bg-goc-cream-deep ring-1 ring-goc-border ${aspects[aspect]} ${className}`}
     >
       <svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full">
         {scene === "route" ? <RouteScene /> : null}
@@ -68,8 +68,11 @@ function RouteScene() {
         <path d="M-6 36 34 2l40 34" stroke="#c0006f" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
       </g>
 
-      {/* Grooming van */}
+      {/* Grooming van. The inner group carries the scroll-linked drive-in
+          (see .goc-art-drive in globals.css); the outer keeps the placement,
+          because a CSS transform would replace the transform attribute. */}
       <g transform="translate(46 116)">
+        <g className="goc-art-drive">
         <rect x="0" y="8" width="104" height="58" rx="10" fill="#c0006f" stroke="#171215" strokeWidth="3.4" />
         <path d="M104 28h26l24 26v12a6 6 0 0 1-6 6h-44V28Z" fill="#fb8b24" stroke="#171215" strokeWidth="3.4" strokeLinejoin="round" />
         <rect x="110" y="34" width="22" height="16" rx="3" fill="#ffe9d8" stroke="#171215" strokeWidth="2.6" />
@@ -79,6 +82,7 @@ function RouteScene() {
         <circle cx="122" cy="74" r="5" fill="#ffe9d8" />
         {/* Heart badge on the side of the van — the brand motif. */}
         <path d="M52 46 38 33a9 9 0 0 1 13-12.4l1 1 1-1A9 9 0 0 1 66 33L52 46Z" fill="#ffffff" />
+        </g>
       </g>
     </g>
   );
@@ -93,10 +97,10 @@ function BathScene() {
 
       {/* Suds */}
       <g fill="#ffffff" stroke="#171215" strokeWidth="2.6">
-        <circle cx="96" cy="58" r="13" />
-        <circle cx="128" cy="42" r="9" />
-        <circle cx="286" cy="52" r="11" />
-        <circle cx="312" cy="76" r="7" />
+        <circle className="goc-art-pop" cx="96" cy="58" r="13" />
+        <circle className="goc-art-pop goc-art-pop-late" cx="128" cy="42" r="9" />
+        <circle className="goc-art-pop" cx="286" cy="52" r="11" />
+        <circle className="goc-art-pop goc-art-pop-late" cx="312" cy="76" r="7" />
       </g>
 
       {/* Tub */}
@@ -165,9 +169,9 @@ function CatScene() {
 
       {/* Suds */}
       <g fill="#ffffff" stroke="#171215" strokeWidth="3">
-        <circle cx="70" cy="64" r="13" />
-        <circle cx="100" cy="44" r="8" />
-        <circle cx="332" cy="170" r="10" />
+        <circle className="goc-art-pop" cx="70" cy="64" r="13" />
+        <circle className="goc-art-pop goc-art-pop-late" cx="100" cy="44" r="8" />
+        <circle className="goc-art-pop" cx="332" cy="170" r="10" />
       </g>
     </g>
   );
@@ -201,6 +205,7 @@ function ToolsScene() {
       {/* Heart */}
       <g transform="translate(162 148) scale(3.2)">
         <path
+          className="goc-art-pop"
           d="M12 20.6 4.3 13.2a4.7 4.7 0 0 1 6.7-6.6l1 1 1-1a4.7 4.7 0 1 1 6.7 6.6L12 20.6Z"
           fill="#c0006f"
           stroke="#171215"
