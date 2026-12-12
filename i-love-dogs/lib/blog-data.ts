@@ -762,6 +762,69 @@ export const blogPosts: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: "winter-paw-care-salt-ice-dry-pads",
+    title: "Winter Paw Care: Salt, Ice and Dry Pads on the Main Line",
+    seoTitle: "Winter Paw Care for Dogs | Bryn Mawr, PA",
+    description:
+      "Sidewalk salt, ice balls between the toes and cracked pads: how to look after your dog's paws this winter. From I Love Dogs in Bryn Mawr, PA.",
+    date: "2026-12-12",
+    category: "Seasonal Care",
+    kind: "service",
+    tag: "Full Spa Day",
+    excerpt: "Salted sidewalks and cold, dry air are hard on paws. A few simple habits keep them comfortable until spring.",
+    relatedPath: `${PATHS.dogGrooming}#pricing`,
+    relatedLabel: "See Full Spa Day and our other packages",
+    content: [
+      {
+        type: "paragraph",
+        text: "Once the first freeze hits, sidewalks and driveways from Bryn Mawr to Havertown get a coat of rock salt and de-icer. It keeps people on their feet, but it's rough on dogs. Add cold, dry air and the occasional slushy walk, and winter is the season when paws need the most attention.",
+      },
+      { type: "heading", text: "What winter does to paws" },
+      {
+        type: "list",
+        items: [
+          "Salt and de-icer crystals get stuck between the toes and can sting, especially if a pad is already dry or cracked.",
+          "Dogs lick their feet clean after a walk, so whatever is on the sidewalk can end up in their mouth.",
+          "Snow packs into the fur between the pads and freezes into hard little ice balls that make walking uncomfortable.",
+          "Cold, dry air and heated homes can leave pads rough and cracked.",
+        ],
+      },
+      { type: "heading", text: "Simple habits after every walk" },
+      {
+        type: "list",
+        items: [
+          "Keep an old towel and a bowl of lukewarm water by the door, and wipe each paw when you come in, including between the toes.",
+          "Dry the feet fully. Damp fur between the pads is what picks up the next round of snow and salt.",
+          "Where you can, walk your dog on grass or snow rather than freshly salted pavement.",
+          "Wipe up any spilled antifreeze in the garage or driveway right away. It tastes sweet to dogs and is very dangerous if licked.",
+        ],
+      },
+      { type: "heading", text: "Keep the fur between the pads short" },
+      {
+        type: "paragraph",
+        text: "Long, fluffy feet collect ice and salt. In The Works (from $115), a tidy-up trim neatens the feet along with the face, eyes and rear, which helps cut down on those ice balls. If your dog's coat already has a style you like, just ask us to keep the feet short for winter.",
+      },
+      { type: "heading", text: "Dry or cracked pads" },
+      {
+        type: "paragraph",
+        text: "Our Full Spa Day (from $150) includes paw balm, to help keep paw pads soft, along with a skin and coat treatment and teeth brushing. It's a good fit for dogs whose pads tend to dry out in the colder months. Between grooms, ask your vet which paw balm or protective wax they suggest, and consider booties if your dog will wear them.",
+      },
+      {
+        type: "paragraph",
+        text: "If a pad is bleeding or deeply cracked, your dog is limping, or they keep licking or chewing one foot, that's a reason to see your vet, not a groomer.",
+      },
+      { type: "heading", text: "Bath time in the cold" },
+      {
+        type: "paragraph",
+        text: "Winter baths are easier when the water stays warm. Ours is heated by a tankless system, so it doesn't run cold halfway through, and every package includes a full blow dry, so your dog doesn't go back out into the cold with a damp coat.",
+      },
+      {
+        type: "paragraph",
+        text: "Call 610-525-7387 to book a winter groom at 723 County Line Rd, or ask about pickup and delivery from your address. We'll confirm whether we cover it.",
+      },
+    ],
+  },
 ];
 
 export function getBlogPost(slug: string) {

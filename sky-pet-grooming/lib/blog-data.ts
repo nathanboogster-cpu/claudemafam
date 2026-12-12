@@ -311,6 +311,63 @@ const servicePosts: BlogPost[] = [
       ...closeService("anal gland expression"),
     ],
   },
+  {
+    slug: "dog-sprayed-by-a-skunk-what-to-do",
+    service: "skunk-off",
+    title: "Dog Sprayed by a Skunk? What to Do in the First Hour",
+    metaDescription:
+      "Your dog just got skunked. What to do first, why tomato juice does not work, when to call the vet, and how a Skunk-Off bath at your door helps.",
+    excerpt: "Skunked at 10 p.m.? Keep the dog outside, check the eyes, skip the tomato juice. Here is what actually helps.",
+    eyebrow: "Skunk-Off Treatment",
+    publishedAt: "2026-12-12",
+    photo: "two-doodles-in-van-bathtub",
+    body: [
+      {
+        type: "p",
+        text: "Skunks are out at dusk and after dark, which is exactly when most dogs get their last trip to the yard. One curious sniff under a hedge and the whole house knows about it. Here is what to do, in order, while the smell is still fresh.",
+      },
+      { type: "h2", text: "1. Keep Your Dog Outside" },
+      {
+        type: "p",
+        text: "Skunk spray is an oily liquid, and it transfers to anything your dog rubs against: carpet, couch cushions, your bed. Keep your dog in the yard, the garage or on a hard floor you can wash, and put on old clothes before you handle them.",
+      },
+      { type: "h2", text: "2. Check the Eyes, Nose and Mouth" },
+      {
+        type: "p",
+        text: "Most dogs get sprayed in the face. The spray stings, so expect squinting, drooling, sneezing or pawing at the face. Gently flush the eyes with plenty of clean, cool water. If the eyes stay red, swollen or half closed after rinsing, call your vet.",
+      },
+      { type: "h2", text: "3. Look for Bites or Scratches" },
+      {
+        type: "p",
+        text: "If your dog got close enough to tangle with the skunk, check for bites or scratches, especially around the face and front legs. Skunks can carry rabies, so any wound means a call to your vet, even if your dog's rabies vaccine is up to date.",
+      },
+      { type: "h2", text: "4. Skip the Tomato Juice" },
+      {
+        type: "p",
+        text: "Tomato juice is the classic home fix, and it does not really work. It can mask the smell for a while, which is why people swear by it, but the oily compounds that cause the odor are still in the coat. Plain water and regular shampoo do not do much either, because the oil sticks to the hair.",
+      },
+      { type: "h2", text: "5. Get the Oil Out of the Coat" },
+      {
+        type: "list",
+        items: [
+          "The sooner the coat is treated, the better. The oil gets harder to lift once it has soaked in.",
+          "Work from the face back, keeping product away from the eyes.",
+          "Long, thick or double coats hold more oil and take more work than short coats.",
+          "Expect a faint smell to come back when the coat gets wet for the next few weeks. That is normal and fades with time.",
+        ],
+      },
+      { type: "h2", text: "When It Is More Than a Smell" },
+      {
+        type: "p",
+        text: "In rare cases, skunk spray can make a dog unwell. If your dog seems weak or lethargic, vomits, or has pale gums in the hours or days after being sprayed, call your vet right away. The same goes for cats: if your cat was sprayed and seems off, check with your vet before anything else.",
+      },
+      { type: "h2", text: "Book It at Your Door" },
+      {
+        type: "p",
+        text: `Skunk-Off is one of Sky Pet Grooming's main services: a bath-only treatment for dogs of every size and for cats. The van parks at your home in San Bruno, South San Francisco, Millbrae, Burlingame, San Mateo and across the northern Peninsula, plus southern and western San Francisco, so a skunked dog never has to ride in your car. Book a Skunk-Off treatment online, or call ${PHONE}.`,
+      },
+    ],
+  },
 ];
 
 const areaPosts: BlogPost[] = [

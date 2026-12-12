@@ -1155,6 +1155,64 @@ export const blogPosts: BlogPost[] = [
     ],
     relatedServiceSlugs: ["cat-grooming", "deshedding-treatment"],
   },
+  {
+    slug: "puppy-coat-to-adult-coat-what-changes",
+    title: "From Puppy Fluff to Adult Coat: What Changes and How to Stay Ahead of Mats",
+    metaDescription:
+      "Somewhere in your puppy's first year or two, the soft puppy coat gives way to the adult coat. What that looks like, why it mats so easily, and how to keep up.",
+    excerpt:
+      "That soft puppy fluff doesn't last forever. Here's what happens when the adult coat comes in, and how to keep it from turning into mats.",
+    eyebrow: "Puppy Grooming",
+    publishedAt: "2026-12-12",
+    heroPhotoKey: "whiteFluffyYellowBandana",
+    body: [
+      {
+        type: "p",
+        text: "A lot of puppy owners in Funkstown and Hagerstown get a surprise somewhere in the first year: the coat that was soft and easy to brush suddenly starts tangling, shedding, or looking patchy. Nothing is wrong. Your puppy is trading the puppy coat for the adult one, and that stretch is when a little extra brushing saves a lot of trouble later.",
+      },
+      { type: "h2", text: "What's Actually Happening" },
+      {
+        type: "p",
+        text: "Most puppies start out with a soft, fine coat. As they grow, the adult coat comes in underneath and gradually takes over. For many breeds that happens somewhere between about 4 and 12 months, but it varies a lot, and some curly-coated breeds and doodles can take well into their second year to finish the change.",
+      },
+      { type: "h2", text: "What It Looks Like by Coat Type" },
+      {
+        type: "list",
+        items: [
+          "Curly and wavy coats (Poodles, Doodles, Bichons): the adult hair is coarser and tighter than the puppy fluff, and the two textures tangle together fast. This is the most common time for a young doodle to mat.",
+          "Double coats (Huskies, Shepherds, Corgis, Goldens): the dense undercoat comes in and the puppy fluff sheds out, sometimes in clumps. Expect a lot of loose fur for a while.",
+          "Long, silky coats (Shih Tzus, Yorkies, Maltese): the coat gets longer and finer, and tangles start forming behind the ears, in the armpits, and on the legs.",
+          "Short, smooth coats (Labs, Beagles, Pugs): usually the easiest change, though you may notice more shedding and a slightly coarser feel.",
+        ],
+      },
+      { type: "h2", text: "Staying Ahead of Mats at Home" },
+      {
+        type: "list",
+        items: [
+          "Brush more often during the change than you think you need to. A few minutes most days beats one long session a week.",
+          "Brush all the way down to the skin, a small section at a time, not just across the top of the coat.",
+          "Run a metal comb through afterward. If it snags, that spot needs more work.",
+          "Pay extra attention to behind the ears, the armpits, the collar line, and the backs of the legs, where friction tangles hair first.",
+          "Never bathe a tangled coat before brushing it out. Water tightens tangles into mats.",
+        ],
+      },
+      { type: "h2", text: "How Grooming Helps During the Change" },
+      {
+        type: "p",
+        text: "Regular grooming visits during this stretch keep small tangles from turning into mats close to the skin. For curly and long-coated puppies, a shorter, easy-care trim while the adult coat comes in can make home brushing far more manageable. For double-coated puppies, a deshedding treatment can help lift out the loose puppy fluff and undercoat. And puppies who already know the grooming table from their early visits handle this extra attention much better.",
+      },
+      {
+        type: "p",
+        text: "Some shedding and a scruffy look are normal during the change. Bald patches, red or flaky skin, sores, or constant scratching are not, and are worth a call to your veterinarian.",
+      },
+      { type: "h2", text: "When to Book" },
+      {
+        type: "p",
+        text: "If your puppy hasn't been to a groomer yet, a gentle first visit before the adult coat arrives makes everything easier. Sittin' Pretty's Puppy's First Groom is a gentle, low-stress introduction to the grooming table for puppies and kittens, and our Funkstown salon is cage-free, so young pets aren't kenneled between steps. Call (301) 790-0466 to schedule. We're open Tuesday through Friday 8 AM to 4 PM and Saturday 8 AM to 2 PM.",
+      },
+    ],
+    relatedServiceSlugs: ["puppy-first-groom", "dog-grooming", "deshedding-treatment"],
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {

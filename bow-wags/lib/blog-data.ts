@@ -15,6 +15,9 @@ import {
   groomer,
   groomingServices,
   groomingEquipment,
+  daycarePricing,
+  daycarePlayrooms,
+  daycareOutdoor,
   type ServiceSlug,
 } from "./site-data";
 
@@ -151,6 +154,71 @@ export const blogPosts: BlogPost[] = [
       },
     ],
     relatedServiceSlugs: ["dog-grooming"],
+  },
+  {
+    slug: "half-day-or-full-day-choosing-a-daycare-schedule",
+    title: "Half Day or Full Day? Choosing the Right Daycare Schedule for Your Dog",
+    metaDescription:
+      "How to decide between half-day and full-day dog daycare at Bow Wags in Marietta, how often to come, and how size-matched playrooms keep group play safe.",
+    excerpt:
+      "Half day or full day, twice a week or every weekday? Here's how to pick a daycare schedule that leaves your dog happily tired, not worn out.",
+    eyebrow: "Dog Daycare",
+    publishedAt: "2026-12-12",
+    heroImage: { src: "/images/indoor-playroom-group-1.jpg", alt: "Dogs playing together in an indoor daycare playroom at Bow Wags" },
+    body: [
+      {
+        type: "p",
+        text: `Most new daycare families ask the same two questions: should my dog come for a half day or a full day, and how many days a week? At Bow Wags a half day is ${daycarePricing.halfDay.note.toLowerCase()} (${daycarePricing.halfDay.price}) and a full day is ${daycarePricing.fullDay.note.toLowerCase()} (${daycarePricing.fullDay.price}). The right choice has less to do with price than with your dog's age, energy, and how they handle a busy room.`,
+      },
+      { type: "h2", text: "How Daycare Play Is Set Up" },
+      {
+        type: "p",
+        text: "Dogs aren't all thrown into one big room. Play is split by size and fully supervised, indoors and out:",
+      },
+      {
+        type: "list",
+        items: [...daycarePlayrooms.map((r) => `${r.title}: ${r.body}`), ...daycareOutdoor],
+      },
+      {
+        type: "p",
+        text: "Size-matched groups matter because a playful Lab and a five-pound Yorkie play very differently. Keeping them apart lets each dog play at their own pace without getting bowled over or overwhelmed.",
+      },
+      { type: "h2", text: "When a Half Day Makes More Sense" },
+      {
+        type: "list",
+        items: [
+          "Young puppies, who need a lot of sleep and tire quickly in a group.",
+          "Senior dogs, or dogs with joint stiffness, who enjoy company but not hours of running.",
+          "Dogs still getting used to group play. A shorter first few visits help them finish on a good note.",
+          "Days when you just need a few hours covered, like an appointment or a long meeting.",
+        ],
+      },
+      { type: "h2", text: "When a Full Day Fits Better" },
+      {
+        type: "list",
+        items: [
+          "Young, high-energy dogs, especially herding and sporting breeds, who get restless and destructive when bored at home.",
+          "Owners working a full day away. Doors open at 6:30 AM on weekdays and pickup runs until 6:30 PM.",
+          "Dogs who already know the routine and settle into play, rest, and play again on their own.",
+        ],
+      },
+      { type: "h2", text: "How Many Days a Week?" },
+      {
+        type: "p",
+        text: "More isn't always better. Group play is real exercise and real social effort, and most dogs need downtime at home to recover. For many dogs, two or three days a week is a comfortable rhythm, with quieter days in between. Watch your dog the evening after daycare: a good nap and a normal appetite mean it's going well. If your dog seems sore, cranky, or too wired to settle, try shorter or fewer days for a while.",
+      },
+      { type: "h2", text: "Saving on Regular Visits" },
+      {
+        type: "p",
+        text: `If daycare is part of your weekly routine, packages bring the daily price down. Current packages include ${daycarePricing.packages.map((p) => `${p.label.toLowerCase()} for ${p.price}`).join(", ")}. Bringing two dogs? Siblings get 20% off a second package.`,
+      },
+      { type: "h2", text: "Before Your Dog's First Day" },
+      {
+        type: "p",
+        text: `Every new daycare dog starts with a ${temperamentTest.durationNote} (${temperamentTest.price}) and needs current ${vaccinationRequirements.join(", ")} vaccinations. If your dog has a health condition that affects how much activity they should get, check with your vet before booking full days. Call ${business.phoneDisplay} to schedule the temperament test and pick a schedule that suits your dog.`,
+      },
+    ],
+    relatedServiceSlugs: ["dog-daycare"],
   },
 ];
 
