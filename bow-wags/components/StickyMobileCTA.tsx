@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { CallButton, ReserveButton } from "./CTAButton";
 
-// Only fade in once the visitor has scrolled past the hero's own CTA
+// Only fade and slide in once the visitor has scrolled past the hero's own CTA
 // buttons — showing it immediately made it look like a duplicate of the
 // hero's Call/Reserve buttons on first load.
 const SHOW_AFTER_PX = 480;
@@ -28,8 +28,8 @@ export function StickyMobileCTA() {
       // `inert` when hidden removes it from tab order and click/hover
       // interaction in one native attribute, on top of the opacity fade.
       inert={!visible}
-      className={`fixed inset-x-0 bottom-0 z-30 flex gap-2 border-t border-bw-border bg-white p-2 transition-opacity duration-300 md:hidden ${
-        visible ? "opacity-100" : "opacity-0"
+      className={`fixed inset-x-0 bottom-0 z-30 flex gap-2 border-t border-bw-border bg-white p-2 transition-[opacity,translate] duration-300 ease-out md:hidden ${
+        visible ? "translate-y-0 opacity-100" : "translate-y-full opacity-0 motion-reduce:translate-y-0"
       }`}
     >
       <ReserveButton

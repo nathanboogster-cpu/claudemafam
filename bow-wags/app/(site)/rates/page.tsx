@@ -4,6 +4,7 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ReserveButton, CallButton } from "@/components/CTAButton";
 import { DaycarePricingTable } from "@/components/DaycarePricingTable";
 import { BoardingPricingTable } from "@/components/BoardingPricingTable";
+import { BoardingRateBars } from "@/components/BoardingRateBars";
 import { JsonLd, breadcrumbSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/metadata";
 import { business, PATHS, SITE_URL } from "@/lib/site-data";
@@ -48,6 +49,8 @@ export default function RatesPage() {
         <div className="mx-auto max-w-3xl px-4 py-16">
           <h2 className="font-bw-display text-2xl font-bold text-bw-ink">Dog Boarding</h2>
           <BoardingPricingTable className="mt-6" />
+          {/* The same three nightly rates as bars, to show the drop for longer stays. */}
+          <BoardingRateBars className="mt-6" />
           <div className="mt-6">
             <ReserveButton location="rates_boarding" variant="primary" label="Book Boarding" />
           </div>

@@ -7,6 +7,7 @@ import { JsonLd, breadcrumbSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/metadata";
 import { business, hours, PATHS, SITE_URL } from "@/lib/site-data";
 import { TrackedPhoneLink } from "@/components/TrackedPhoneLink";
+import { HoursWeek } from "@/components/HoursWeek";
 
 export const metadata: Metadata = pageMetadata({
   title: "Contact Us",
@@ -93,6 +94,9 @@ export default function ContactPage() {
         </div>
 
         <StatBand className="mt-10" />
+
+        {/* The week at a glance, drawn from the same hours listed above. */}
+        <HoursWeek className="mx-auto mt-10 max-w-xl" />
       </section>
     </>
   );

@@ -68,3 +68,125 @@ body {
     padding-bottom: 4.25rem;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Ambient touches. Small, brand-coloured details that sit on top of the
+   existing design without changing its layout.
+   --------------------------------------------------------------------------- */
+::selection {
+  background: var(--color-bw-red);
+  color: var(--color-bw-ink);
+}
+
+@keyframes bw-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes bw-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+@keyframes bw-pulse-ring {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+/* The slow strip of real Bow Wags photos under the hero. It pauses while
+   someone is looking at it. */
+.bw-marquee-track {
+  animation: bw-marquee 70s linear infinite;
+}
+.bw-marquee-track:hover,
+.bw-marquee-track:focus-within {
+  animation-play-state: paused;
+}
+/* The hero's "Loved by West Cobb dogs" chip bobs gently. */
+.bw-float {
+  animation: bw-float 7s ease-in-out infinite;
+}
+.bw-pulse-ring {
+  animation: bw-pulse-ring 2.6s ease-out infinite;
+}
+
+/* Soft paw-print texture (the paw from the logo) for the dark bands. */
+.bw-paw-texture {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='%23ffffff' fill-opacity='.05'%3E%3Cellipse cx='38' cy='44' rx='11' ry='9'/%3E%3Cellipse cx='22' cy='28' rx='4.5' ry='6'/%3E%3Cellipse cx='33' cy='21' rx='4.5' ry='6'/%3E%3Cellipse cx='45' cy='21' rx='4.5' ry='6'/%3E%3Cellipse cx='55' cy='29' rx='4.5' ry='6'/%3E%3Cg transform='rotate(24 118 118)'%3E%3Cellipse cx='118' cy='124' rx='11' ry='9'/%3E%3Cellipse cx='102' cy='108' rx='4.5' ry='6'/%3E%3Cellipse cx='113' cy='101' rx='4.5' ry='6'/%3E%3Cellipse cx='125' cy='101' rx='4.5' ry='6'/%3E%3Cellipse cx='135' cy='109' rx='4.5' ry='6'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* ---------------------------------------------------------------------------
+   Scroll motion. Everything below is progressive enhancement: with no
+   support, or with "reduce motion" on, the content is simply there. Nothing
+   is hidden until script runs, so crawlers and screen readers always get the
+   full page. Only opacity and transform are animated, so nothing shifts.
+   --------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    @keyframes bw-reveal-up {
+      from {
+        opacity: 0;
+        transform: translateY(26px);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+    @keyframes bw-grow-x {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+    .reveal {
+      animation: bw-reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+    /* Later items in a row of cards arrive a beat after the first. */
+    .reveal-2 {
+      animation-range: entry 12% entry 75%;
+    }
+    .reveal-3 {
+      animation-range: entry 24% entry 95%;
+    }
+    .grow-x {
+      transform-origin: left center;
+      animation: bw-grow-x linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 32%;
+    }
+    /* Section headings on every page rise in as they scroll into view.
+       Headings already inside a revealed block are left alone so they don't
+       fade twice. The page's H1 never animates. */
+    main h2:not(.reveal, .reveal *) {
+      animation: bw-reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .bw-marquee-track,
+  .bw-float,
+  .bw-pulse-ring {
+    animation: none;
+  }
+}

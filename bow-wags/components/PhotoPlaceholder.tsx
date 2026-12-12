@@ -36,7 +36,7 @@ export function PhotoPlaceholder({
           src={src}
           alt={caption}
           fill
-          className="object-cover"
+          className="object-cover transition-transform duration-700 ease-out hover:scale-[1.04] motion-reduce:hover:scale-100"
           sizes="(max-width: 768px) 100vw, 50vw"
           priority={priority}
         />

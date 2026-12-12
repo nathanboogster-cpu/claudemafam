@@ -13,7 +13,7 @@ export function RelatedPosts({ service }: { service: ServiceSlug }) {
       <h2 className="font-bw-display text-2xl font-bold text-bw-ink sm:text-3xl">From the Bow Wags Blog</h2>
       <ul className="mt-5 grid gap-3 sm:grid-cols-2">
         {posts.map((p) => (
-          <li key={p.slug}>
+          <li key={p.slug} className="reveal">
             <Link
               href={blogPostPath(p.slug)}
               className="block rounded-xl border border-bw-border bg-white px-4 py-3 text-bw-ink shadow-sm transition-colors hover:border-bw-red-dark hover:text-bw-red-dark"

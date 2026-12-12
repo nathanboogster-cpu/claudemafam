@@ -9,6 +9,10 @@ import { PhotoPlaceholder } from "@/components/PhotoPlaceholder";
 import { FaqBlock } from "@/components/FaqBlock";
 import { DaycarePricingTable } from "@/components/DaycarePricingTable";
 import { BoardingPricingTable } from "@/components/BoardingPricingTable";
+import { PhotoMarquee } from "@/components/PhotoMarquee";
+import { PlayClip } from "@/components/PlayClip";
+import { HoursWeek } from "@/components/HoursWeek";
+import { PawIcon } from "@/components/PawIcon";
 import { CheckIcon, StarIcon, SyringeIcon, ClipboardIcon, HouseIcon, ScissorsIcon } from "@/components/icons";
 import {
   business,
@@ -35,6 +39,24 @@ const serviceIcons: Record<string, React.ReactNode> = {
   "dog-grooming": <ScissorsIcon className="h-6 w-6" />,
 };
 
+// Real Bow Wags photos for the strip under the hero: the same files and
+// captions the gallery page uses, leaving out the four already in the hero.
+const stripPhotos = [
+  { caption: "Dogs playing together indoors at Bow Wags", src: "/images/indoor-playroom-group-1.jpg" },
+  { caption: "A grooming finish with a dapper bow tie", src: "/images/groomed-dog-blue-bow-tie.jpg" },
+  { caption: "A dog taking a break in the play yard", src: "/images/dog-outdoor-bench-play.jpg" },
+  { caption: "A relaxed dog resting indoors", src: "/images/goldendoodle-resting-indoors.jpg" },
+  { caption: "Two groomed regulars at home", src: "/images/two-yorkies-groomed-bows.jpg" },
+  { caption: "A puppy visiting Bow Wags", src: "/images/german-shepherd-puppy-outdoor.jpg" },
+  { caption: "A lively play session indoors", src: "/images/indoor-playroom-group-2.jpg" },
+  { caption: "A grooming finish with a polka-dot bow tie", src: "/images/groomed-dog-polka-dot-bow-tie.jpg" },
+  { caption: "A dog relaxing on a covered patio", src: "/images/happy-dog-covered-patio.jpg" },
+  { caption: "Another happy Bow Wags regular", src: "/images/boston-terrier-portrait.jpg" },
+  { caption: "A dog out enjoying playtime outside", src: "/images/dog-outdoor-playground-2.jpg" },
+  { caption: "A creative grooming result", src: "/images/creative-grooming-pink-butterfly.jpg" },
+  { caption: "A happy daycare regular", src: "/images/dog-lobby-husky.jpg" },
+];
+
 const homeFaqs = [
   {
     question: "Where is Bow Wags located?",
@@ -60,7 +82,9 @@ export default function HomePage() {
   return (
     <>
       {/* Hero */}
-      <section className="bg-bw-cream">
+      <section className="relative isolate overflow-clip bg-bw-cream">
+        {/* A faint, oversized paw print (the paw from the logo) behind the hero photos. */}
+        <PawIcon className="pointer-events-none absolute -right-16 -top-10 -z-10 hidden h-96 w-96 rotate-12 text-bw-red opacity-[0.07] lg:block" />
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-12 lg:grid-cols-2 lg:py-20">
           <div>
             <Eyebrow>Marietta • West Cobb • Dog Daycare, Boarding &amp; Grooming</Eyebrow>
@@ -107,7 +131,7 @@ export default function HomePage() {
                 className="w-full translate-y-4"
               />
             </div>
-            <div className="absolute -bottom-6 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-2xl border border-bw-border bg-white px-5 py-3 shadow-lg sm:left-auto sm:right-4 sm:translate-x-0">
+            <div className="bw-float absolute -bottom-6 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-2xl border border-bw-border bg-white px-5 py-3 shadow-lg sm:left-auto sm:right-4 sm:translate-x-0">
               <div className="flex text-bw-red" aria-hidden="true">
                 {Array.from({ length: 5 }).map((_, i) => (
                   <StarIcon key={i} className="h-4 w-4" />
@@ -120,15 +144,16 @@ export default function HomePage() {
         <div className="mx-auto max-w-6xl px-4 pb-12 lg:pb-20">
           <StatBand />
         </div>
+        <PhotoMarquee photos={stripPhotos} className="pb-12 lg:pb-16" />
       </section>
 
       {/* Welcome to Wagsville */}
       <section className="bg-bw-teal text-white">
         <div className="mx-auto grid max-w-5xl items-center gap-10 px-4 py-14 sm:grid-cols-[auto_1fr] sm:text-left text-center">
-          <div className="relative mx-auto aspect-square w-40 shrink-0 overflow-hidden rounded-3xl bg-white p-3 shadow-lg sm:mx-0 sm:w-48">
+          <div className="reveal relative mx-auto aspect-square w-40 shrink-0 overflow-hidden rounded-3xl bg-white p-3 shadow-lg sm:mx-0 sm:w-48">
             <Image src="/images/logo.jpg" alt="Bow Wags — Boarding, Doggy Daycare, Grooming" fill className="rounded-2xl object-cover" sizes="192px" />
           </div>
-          <div>
+          <div className="reveal">
             <Eyebrow tone="onDark">Welcome To</Eyebrow>
             <h2 className="mt-1 font-bw-display text-3xl font-extrabold tracking-tight sm:text-4xl">
               &ldquo;WAGSVILLE&rdquo;
@@ -146,7 +171,7 @@ export default function HomePage() {
 
       {/* Three core services */}
       <section className="mx-auto max-w-6xl px-4 py-16">
-        <div className="text-center">
+        <div className="reveal text-center">
           <Eyebrow>Our Services</Eyebrow>
           <h2 className="mt-1 font-bw-display text-3xl font-bold text-bw-ink sm:text-4xl">
             Everything Your Dog Needs, in One Place
@@ -157,9 +182,10 @@ export default function HomePage() {
           </p>
         </div>
         <div className="mt-10 grid gap-6 sm:grid-cols-3">
-          {services.map((s) => (
+          {services.map((s, i) => (
             <ServiceCard
               key={s.slug}
+              className={["", "reveal-2", "reveal-3"][i]}
               title={s.name}
               description={s.summary}
               href={servicePath(s.slug)}
@@ -172,20 +198,27 @@ export default function HomePage() {
       {/* Why dog owners choose Bow Wags */}
       <section className="bg-bw-cream-deep">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 lg:grid-cols-2">
-          <PhotoPlaceholder
-            caption="A dog relaxing inside the Bow Wags facility"
-            src="/images/dog-lobby-husky.jpg"
-            aspect="square"
-            className="w-full lg:order-2"
-          />
+          <div className="relative mb-10 lg:order-2 lg:mb-0">
+            <PhotoPlaceholder
+              caption="A dog relaxing inside the Bow Wags facility"
+              src="/images/dog-lobby-husky.jpg"
+              aspect="square"
+              className="reveal w-full"
+            />
+            {/* A short looping clip in a little window frame, tucked over the
+                corner of the photo. Loads only when scrolled to. */}
+            <PlayClip className="absolute -bottom-10 -left-2 w-52 sm:-left-6 sm:w-64 lg:-left-10 lg:w-72" />
+          </div>
           <div className="lg:order-1">
-            <Eyebrow>Why Dog Owners Choose Bow Wags</Eyebrow>
-            <h2 className="mt-1 font-bw-display text-3xl font-bold text-bw-ink sm:text-4xl">
-              Safety, Play, and Real Personal Care
-            </h2>
+            <div className="reveal">
+              <Eyebrow>Why Dog Owners Choose Bow Wags</Eyebrow>
+              <h2 className="mt-1 font-bw-display text-3xl font-bold text-bw-ink sm:text-4xl">
+                Safety, Play, and Real Personal Care
+              </h2>
+            </div>
             <ul className="mt-6 space-y-4">
               {differentiators.map((d) => (
-                <li key={d.title} className="flex gap-3">
+                <li key={d.title} className="reveal flex gap-3">
                   <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-bw-teal/15 text-bw-teal-dark">
                     <CheckIcon className="h-4 w-4" />
                   </span>
@@ -206,7 +239,7 @@ export default function HomePage() {
       {/* Daycare */}
       <section className="mx-auto max-w-6xl px-4 py-16">
         <div className="grid gap-10 lg:grid-cols-2 lg:items-start">
-          <div>
+          <div className="reveal">
             <Eyebrow>Dog Daycare</Eyebrow>
             <h2 className="mt-1 font-bw-display text-3xl font-bold text-bw-ink sm:text-4xl">
               Size-Appropriate Playrooms, Indoors and Out
@@ -238,7 +271,7 @@ export default function HomePage() {
         <div className="mx-auto max-w-6xl px-4 py-16">
           <div className="grid gap-10 lg:grid-cols-2 lg:items-start">
             <BoardingPricingTable className="lg:order-2" />
-            <div className="lg:order-1">
+            <div className="reveal lg:order-1">
               <Eyebrow>Dog Boarding</Eyebrow>
               <h2 className="mt-1 font-bw-display text-3xl font-bold text-bw-ink sm:text-4xl">
                 Private Wooden Suites — No Cages
@@ -270,7 +303,7 @@ export default function HomePage() {
       {/* Grooming */}
       <section className="mx-auto max-w-6xl px-4 py-16">
         <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
-          <div>
+          <div className="reveal">
             <Eyebrow>Dog Grooming</Eyebrow>
             <h2 className="mt-1 font-bw-display text-3xl font-bold text-bw-ink sm:text-4xl">
               Full-Service Grooming, With a Familiar Groomer
@@ -290,20 +323,22 @@ export default function HomePage() {
             caption="A freshly groomed dog at Bow Wags"
             src="/images/groomed-dog-bandana.jpg"
             aspect="square"
-            className="w-full"
+            className="reveal w-full"
           />
         </div>
       </section>
 
       {/* Reviews */}
-      <section className="bg-bw-ink text-white">
+      <section className="bw-paw-texture bg-bw-ink text-white">
         <div className="mx-auto max-w-3xl px-4 py-16 text-center">
-          <Eyebrow tone="onDark">Real Reviews</Eyebrow>
-          <h2 className="mt-1 font-bw-display text-3xl font-bold sm:text-4xl">What Dog Owners Say</h2>
-          <p className="mt-4 text-white/80">{business.reviewsSummary}</p>
+          <div className="reveal">
+            <Eyebrow tone="onDark">Real Reviews</Eyebrow>
+            <h2 className="mt-1 font-bw-display text-3xl font-bold sm:text-4xl">What Dog Owners Say</h2>
+            <p className="mt-4 text-white/80">{business.reviewsSummary}</p>
+          </div>
           <div className="mx-auto mt-8 grid gap-4 text-left sm:grid-cols-2">
             {reviews.slice(0, 4).map((r) => (
-              <blockquote key={r.text} className="rounded-2xl border border-white/15 bg-white/5 p-6">
+              <blockquote key={r.text} className="reveal rounded-2xl border border-white/15 bg-white/5 p-6 transition-colors hover:border-white/30 hover:bg-white/10">
                 <div className="flex text-bw-red" aria-hidden="true">
                   {Array.from({ length: 5 }).map((_, i) => (
                     <StarIcon key={i} className="h-4 w-4" />
@@ -332,12 +367,12 @@ export default function HomePage() {
 
       {/* Requirements */}
       <section className="mx-auto max-w-6xl px-4 py-16">
-        <div className="text-center">
+        <div className="reveal text-center">
           <Eyebrow>Before You Book</Eyebrow>
           <h2 className="mt-1 font-bw-display text-3xl font-bold text-bw-ink sm:text-4xl">Requirements</h2>
         </div>
         <div className="mx-auto mt-8 grid max-w-3xl gap-4 sm:grid-cols-2">
-          <div className="rounded-2xl border border-bw-border bg-white p-6">
+          <div className="reveal rounded-2xl border border-bw-border bg-white p-6">
             <ClipboardIcon className="h-8 w-8 text-bw-red-dark" />
             <p className="mt-3 font-semibold text-bw-ink">Temperament Test</p>
             <p className="mt-1 text-sm text-bw-ink-soft">
@@ -345,7 +380,7 @@ export default function HomePage() {
               daycare or boarding stay. Call {business.phoneDisplay} to schedule.
             </p>
           </div>
-          <div className="rounded-2xl border border-bw-border bg-white p-6">
+          <div className="reveal reveal-2 rounded-2xl border border-bw-border bg-white p-6">
             <SyringeIcon className="h-8 w-8 text-bw-red-dark" />
             <p className="mt-3 font-semibold text-bw-ink">Vaccinations</p>
             <p className="mt-1 text-sm text-bw-ink-soft">
@@ -362,7 +397,7 @@ export default function HomePage() {
       {/* Location */}
       <section className="bg-bw-cream-deep">
         <div className="mx-auto max-w-6xl px-4 py-16">
-          <div className="text-center">
+          <div className="reveal text-center">
             <Eyebrow>Where We&apos;re Located</Eyebrow>
             <h2 className="mt-1 font-bw-display text-3xl font-bold text-bw-ink sm:text-4xl">{business.addressFull}</h2>
             <p className="mx-auto mt-3 max-w-2xl text-bw-ink-soft">
@@ -370,7 +405,9 @@ export default function HomePage() {
               Powder Springs, Smyrna, Austell, and the rest of Cobb County. {hoursNote}
             </p>
           </div>
-          <div className="mx-auto mt-8 max-w-4xl overflow-hidden rounded-2xl border border-bw-border shadow-sm">
+          {/* The week at a glance, drawn from the same published hours. */}
+          <HoursWeek className="mx-auto mt-8 max-w-xl" />
+          <div className="reveal mx-auto mt-8 max-w-4xl overflow-hidden rounded-2xl border border-bw-border shadow-sm">
             <iframe
               title={`Map showing ${business.name}'s location in ${business.addressCity}, ${business.addressState}`}
               src={business.mapsEmbedUrl}
@@ -398,7 +435,7 @@ export default function HomePage() {
           home page, so every service page and town page is one click away. */}
       <section className="mx-auto max-w-6xl px-4 pb-4 pt-16">
         <div className="grid gap-10 md:grid-cols-2">
-          <div>
+          <div className="reveal">
             <Eyebrow>Grooming Menu</Eyebrow>
             <h2 className="mt-1 font-bw-display text-2xl font-bold text-bw-ink sm:text-3xl">Every Grooming Service</h2>
             <ul className="mt-5 flex flex-wrap gap-2">
@@ -414,7 +451,7 @@ export default function HomePage() {
               ))}
             </ul>
           </div>
-          <div>
+          <div className="reveal">
             <Eyebrow>Where Our Dogs Come From</Eyebrow>
             <h2 className="mt-1 font-bw-display text-2xl font-bold text-bw-ink sm:text-3xl">Towns We Serve</h2>
             <ul className="mt-5 flex flex-wrap gap-2">
@@ -454,8 +491,8 @@ export default function HomePage() {
       </section>
 
       {/* Final CTA */}
-      <section className="bg-bw-red-dark text-white">
-        <div className="mx-auto flex max-w-3xl flex-col items-center gap-4 px-4 py-16 text-center">
+      <section className="bw-paw-texture bg-bw-red-dark text-white">
+        <div className="reveal mx-auto flex max-w-3xl flex-col items-center gap-4 px-4 py-16 text-center">
           <h2 className="font-bw-display text-3xl font-bold sm:text-4xl">Ready for Your Dog&apos;s Next Adventure?</h2>
           <p className="max-w-xl text-white/90">
             Schedule a temperament test, reserve daycare or boarding, or call to book

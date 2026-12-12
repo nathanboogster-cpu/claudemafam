@@ -13,6 +13,16 @@ const nextConfig: NextConfig = {
   experimental: {
     optimizeCss: true,
   },
+  // The home page's short looping clip and its poster never change under the
+  // same file name, so browsers can keep them.
+  async headers() {
+    return [
+      {
+        source: "/videos/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
+    ];
+  },
   // Preserve SEO equity from the previous bowwags.com information
   // architecture (/daycare, /boarding, /grooming) by permanently
   // redirecting those legacy URLs to their new, more specific paths.
