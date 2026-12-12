@@ -9,9 +9,9 @@ import { JsonLd, breadcrumbSchema } from "@/lib/schema";
 const pageUrl = `${SITE_URL}${PATHS.reviews}`;
 
 export const metadata: Metadata = {
-  title: "Reviews | Pampered Puppies Dog & Cat Grooming, Victorville CA",
+  title: "Pampered Puppies Reviews | Victorville Dog & Cat Grooming",
   description:
-    "Pampered Puppies has hundreds of 5-star Google reviews. Read real client testimonials about Ellen Flores Karikari's dog & cat grooming in Victorville, CA.",
+    `Read real Google reviews of Pampered Puppies Pet Grooming in Victorville, CA: ${business.googleReviewCount}+ reviews, a BBB A+ rating and an owner-groomer with 35+ years of experience.`,
   alternates: { canonical: PATHS.reviews },
 };
 
