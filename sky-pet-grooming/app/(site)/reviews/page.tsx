@@ -8,9 +8,9 @@ import { Eyebrow } from "@/components/Eyebrow";
 import { BottomCta } from "@/components/BottomCta";
 
 export const metadata = pageMetadata({
-  title: "5-Star Google Reviews | Sky Pet Grooming",
+  title: "Sky Pet Grooming Reviews | Mobile Dog & Cat Grooming",
   description:
-    "What customers say about Sky Pet Grooming's mobile dog and cat grooming: every 5-star Google review, word for word.",
+    "Read every 5-star Google review of Sky Pet Grooming, the mobile dog and cat groomer for San Bruno, San Mateo, San Francisco and the Peninsula, word for word.",
   path: PATHS.reviews,
 });
 
