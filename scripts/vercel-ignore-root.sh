@@ -5,6 +5,6 @@
 # inline ignoreCommand longer than 256 characters.
 git diff --quiet "${VERCEL_GIT_PREVIOUS_SHA:-HEAD^}" HEAD -- . \
   ':!bark-and-bork-mobile-pet-spa' ':!bow-wags' ':!flos-happy-clipper' \
-  ':!groomer-on-call' ':!i-love-dogs' ':!pet-spa-luxe' \
+  ':!groomer-on-call' ':!happy-paws-pet-spa' ':!i-love-dogs' ':!pet-spa-luxe' \
   ':!sittin-pretty-pet-grooming' ':!sky-pet-grooming' ':!tongfluence' \
   2>/dev/null || exit 1

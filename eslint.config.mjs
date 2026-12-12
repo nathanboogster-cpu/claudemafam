@@ -22,6 +22,7 @@ const eslintConfig = defineConfig([
     "groomer-on-call/**",
     "sky-pet-grooming/**",
     "i-love-dogs/**",
+    "happy-paws-pet-spa/**",
   ]),
 ]);
 

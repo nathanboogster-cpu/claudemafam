@@ -23,6 +23,7 @@ app and excludes every client folder.
 | `bow-wags/` | `bow-wags` | `Vercel – bow-wags` |
 | `flos-happy-clipper/` | `flos-happy-clipper` | `Vercel – flos-happy-clipper` |
 | `groomer-on-call/` | `groomer-on-call` | `Vercel – groomer-on-call` |
+| `happy-paws-pet-spa/` | `happy-paws-pet-spa` | `Vercel – happy-paws-pet-spa` |
 | `i-love-dogs/` | `i-love-dogs` | `Vercel – i-love-dogs` |
 | `pet-spa-luxe/` | `pet-spa-luxe` | `Vercel – pet-spa-luxe` |
 | `sittin-pretty-pet-grooming/` | `sittin-pretty-pet-grooming` | `Vercel – sittin-pretty-pet-grooming` |

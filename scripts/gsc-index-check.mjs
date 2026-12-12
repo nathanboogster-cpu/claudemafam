@@ -41,6 +41,10 @@ const SITES = [
   // this sitemap is the client's old site, so expect it to be reported as
   // skipped or to list the old site's URLs.
   { name: "sky-pet-grooming", property: "sc-domain:skypetgrooming.com", sitemap: "https://www.skypetgrooming.com/sitemap.xml" },
+  // Happy Paws Pet Spa: until happypawsspa.com points at the
+  // happy-paws-pet-spa Vercel project, this sitemap is the client's old
+  // WordPress site, so expect it to list the old site's URLs.
+  { name: "happy-paws-pet-spa", property: "sc-domain:happypawsspa.com", sitemap: "https://www.happypawsspa.com/sitemap.xml" },
   // groomer-on-call has no custom domain attached yet (still *.vercel.app),
   // so there is no real Search Console property to check. Add it here once
   // a domain is live. Pet Spa Luxe was removed 2026-10-06 and Bark and Bork

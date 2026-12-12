@@ -1,0 +1,197 @@
+// Blog posts as data. Each post answers one question a Lakeland pet owner
+// actually searches, opens with the short answer, and links back to the
+// service page it supports (which in turn lists the post). Prices and
+// policies quoted here are the ones in lib/site-data.ts; general grooming
+// advice stays general, and anything medical points to the vet.
+//
+// To add a post: append an entry. The blog index, the sitemap, the related
+// links on service pages and /llms.txt pick it up on the next build.
+
+export type BlogBlock =
+  | { type: "p"; text: string }
+  | { type: "h2"; text: string }
+  | { type: "list"; items: string[] }
+  | { type: "callout"; text: string };
+
+export type BlogPost = {
+  slug: string;
+  title: string;
+  /** 60 characters or fewer, shown as the page <title>. */
+  seoTitle: string;
+  /** 160 characters or fewer. */
+  description: string;
+  publishedAt: string;
+  updatedAt?: string;
+  photo: string;
+  /** The question the post answers, and the answer in two or three sentences. */
+  question: string;
+  shortAnswer: string;
+  relatedServiceSlugs: string[];
+  blocks: BlogBlock[];
+};
+
+export const blogPosts: BlogPost[] = [
+  {
+    slug: "dog-grooming-cost-lakeland-fl",
+    title: "How Much Does Dog Grooming Cost in Lakeland, FL?",
+    seoTitle: "Dog Grooming Cost in Lakeland, FL: Prices by Size",
+    description:
+      "What a dog groom costs at our Lakeland salon by size and coat: baths from $35, full grooms from $70, doodles from $130, and what changes the price.",
+    publishedAt: "2026-12-11",
+    photo: "shih-tzu-daisy-bandana",
+    question: "How much does dog grooming cost in Lakeland, FL?",
+    shortAnswer:
+      "At Happy Paws Pet Spa in south Lakeland, a bath for a short-haired dog starts at $35 and a full groom with a haircut starts at $70 for small dogs, $80–90 for medium dogs, $100 for large dogs and $130 for doodles and poodles. Size, coat and behavior set the final price, which we quote when we see your dog.",
+    relatedServiceSlugs: ["dog-grooming", "doodle-poodle-grooming"],
+    blocks: [
+      { type: "p", text: "Grooming prices look confusing until you see what they're built from: how big the dog is, how much coat there is, and how much of it needs cutting. Here is how our own price list works, so you can estimate before you call." },
+      { type: "h2", text: "Three levels of service" },
+      { type: "list", items: [
+        "Bath only, for short-haired breeds: $35 small, $45 medium, $55–60 large, $80–90 and up for extra large, $90 and up for giant breeds.",
+        "Face, feet and tail, for medium and long-haired breeds: a bath and brush plus a trim of the face, feet and tail. $75 and up small, $90 and up medium, $110 and up large, $130 and up extra large to giant.",
+        "Full grooming: the bath and brush-out plus a full-body haircut and styling, ear cleaning, nail trim, gland expression and paw pad trim. $70 and up small, $80–90 medium, $100 and up large, $120 and up extra large.",
+      ] },
+      { type: "h2", text: "Why doodles and poodles cost more" },
+      { type: "p", text: "Curly coats take longer at every step: brushing out, drying and scissoring. Doodles and poodle mixes start at $130 and standard poodles at $135." },
+      { type: "h2", text: "What changes the price" },
+      { type: "list", items: [
+        "Matting. Small mats are usually brushed out at no charge. Heavier matting is charged by the extra time it takes, from about $10.",
+        "Coat length on big dogs. A long-coated extra large dog takes longer than a short-coated one.",
+        "Behavior. A dog that needs a slower, more careful groom takes more time.",
+        "Add-ons: teeth brushing $5, specialty shampoo $5, a NAGAYU CO2 spa bath $5, a de-shedding brushout $10–20 and up.",
+      ] },
+      { type: "h2", text: "Small jobs" },
+      { type: "p", text: "Walk-in nail trims are $20 for small dogs and $25 for large dogs. Added to a bath or a groom, a nail trim is $5." },
+      { type: "callout", text: "These prices are a guide. Call or text (863) 644-4223 with your dog's breed and size and we'll tell you where your dog is likely to land, then confirm when we see the coat." },
+    ],
+  },
+  {
+    slug: "cat-lion-cut-guide",
+    title: "Lion Cuts for Cats: What They Are and When They Help",
+    seoTitle: "Lion Cuts for Cats: What They Are and When They Help",
+    description:
+      "A lion cut shaves a cat's body short and leaves the head, legs and tail tip full. When it makes sense, what it costs in Lakeland and what to expect.",
+    publishedAt: "2026-12-11",
+    photo: "tuxedo-cat-dragon-cut",
+    question: "What is a lion cut for a cat?",
+    shortAnswer:
+      "A lion cut is a haircut where the cat's body is clipped short while the fur on the head, lower legs and the tip of the tail is left long, like a lion's mane. Owners choose it for matted coats, heavy shedding and long-haired cats that can't keep up with their own grooming. At Happy Paws Pet Spa in Lakeland, cat haircuts start at $110.",
+    relatedServiceSlugs: ["cat-grooming"],
+    blocks: [
+      { type: "p", text: "Cat grooming is the thing our Google reviewers mention most, and the lion cut is the haircut they ask about by name. Here is what it is and how to decide whether your cat needs one." },
+      { type: "h2", text: "When a lion cut makes sense" },
+      { type: "list", items: [
+        "The coat is matted. Tight mats pull at the skin and can't always be brushed out comfortably. Clipping under them is kinder than hours of pulling.",
+        "A long-haired cat has stopped keeping up with its coat, which is common in older or heavier cats.",
+        "Shedding and hairballs are a constant problem and you want a reset.",
+      ] },
+      { type: "h2", text: "When a bath and brush-out is enough" },
+      { type: "p", text: "If the coat is tangle-free and you just want it clean and less shedding, a cat bath ($60 for any breed) or a brush, sanitary trim and nails without a bath ($40) may be all your cat needs. Tell us what the coat is like when you call and we'll say which fits." },
+      { type: "h2", text: "What the price depends on" },
+      { type: "p", text: "Cat haircuts start at $110 for long or short-haired cats. Two things move the price: how matted the coat is and your cat's temperament. We confirm the price when we see your cat, before we start." },
+      { type: "h2", text: "After the cut" },
+      { type: "p", text: "The coat grows back. Until it does, a clipped cat has less protection from sun and cold, so keeping a freshly cut cat indoors is the simple answer. If your cat has a skin condition or other health issue, ask your vet before booking a full clip." },
+      { type: "callout", text: "Not sure whether your cat needs a lion cut or just a bath? Call or text (863) 644-4223 and describe the coat. We'll tell you honestly." },
+    ],
+  },
+  {
+    slug: "how-often-to-groom-a-doodle",
+    title: "How Often Should You Groom a Doodle in Florida?",
+    seoTitle: "How Often Should You Groom a Doodle in Florida?",
+    description:
+      "Most doodles do best with a professional groom every 4 to 8 weeks plus brushing at home. Where doodle coats mat first and how to keep the coat long.",
+    publishedAt: "2026-12-11",
+    photo: "white-doodle-teddy-bear-cut",
+    question: "How often should a doodle be groomed?",
+    shortAnswer:
+      "Most doodles do best with a professional groom every 4 to 8 weeks, with brushing at home in between. The longer you want the coat, the closer to 4 weeks you should book, because a long curly coat mats faster than a short one.",
+    relatedServiceSlugs: ["doodle-poodle-grooming"],
+    blocks: [
+      { type: "p", text: "Goldendoodles, labradoodles, bernedoodles and poodle mixes all share a coat that keeps growing and curls back on itself. It doesn't shed out the way a lab's coat does, so loose hair stays in the coat and tangles." },
+      { type: "h2", text: "Where doodle coats mat first" },
+      { type: "list", items: [
+        "Behind the ears",
+        "Under the collar or harness",
+        "In the armpits",
+        "Anywhere that stays damp after swimming or rain",
+      ] },
+      { type: "p", text: "Mats form close to the skin, where a quick brush over the top of the coat never reaches. A coat can look fluffy on the outside and be tight underneath." },
+      { type: "h2", text: "Brushing between grooms" },
+      { type: "p", text: "Brush all the way to the skin, a section at a time, and check the spots above with your fingers. If you can part the coat and see skin everywhere, you're keeping up." },
+      { type: "h2", text: "Short for summer, or long?" },
+      { type: "p", text: "Plenty of Lakeland owners go shorter for the hot months because a short coat is easier to keep clean and brushed. If you want to keep the coat long, it can be done as long as the coat is brushed out and not matted. Tell us the length you want when you call." },
+      { type: "h2", text: "If the coat is already matted" },
+      { type: "p", text: "Tight mats pull on the skin. We'll recommend a shorter cut so your dog stays comfortable, and the coat grows back. From there, a regular schedule keeps it from happening again." },
+      { type: "callout", text: "Doodles and poodle mixes start at $130 at Happy Paws Pet Spa. Booking your next visit at pick-up is the easiest way to stay on a 4 to 8 week rhythm." },
+    ],
+  },
+  {
+    slug: "puppy-first-groom-checklist",
+    title: "Your Puppy's First Groom: How to Get Ready",
+    seoTitle: "Your Puppy's First Groom: How to Get Ready",
+    description:
+      "How to prepare a puppy for a first grooming visit: handling at home, what happens at the salon and what to tell your groomer when you book.",
+    publishedAt: "2026-12-11",
+    photo: "shih-tzu-puppy-topknot-bow",
+    question: "How do I get my puppy ready for a first groom?",
+    shortAnswer:
+      "Handle your puppy's paws, ears and face every day, brush for a few minutes with a treat afterwards, and ask your vet when vaccines are complete. Then book a short first visit, a bath, brush, nails and a light tidy, so your puppy learns that grooming is calm and ordinary.",
+    relatedServiceSlugs: ["puppy-grooming"],
+    blocks: [
+      { type: "p", text: "A puppy's first groom isn't about the haircut. It's about the dryer, the table, the clippers' hum and a stranger's hands all turning out to be fine. Get that right and grooming is easy for the rest of your dog's life." },
+      { type: "h2", text: "Practice at home first" },
+      { type: "list", items: [
+        "Touch and hold each paw for a few seconds, every day.",
+        "Lift the ears and look inside.",
+        "Hold the chin gently, the way a groomer does to trim a face.",
+        "Brush for a few minutes and follow it with a treat.",
+      ] },
+      { type: "h2", text: "When to book" },
+      { type: "p", text: "Ask your vet when your puppy's vaccines are complete, then call us. Starting while your puppy is young matters more than waiting until the coat is long enough to need a cut." },
+      { type: "h2", text: "What happens at the first visit" },
+      { type: "p", text: "A first visit is a bath and brush, a nail trim, ear cleaning and a tidy trim around the face, feet and rear. Price depends on your puppy's breed and size, so call for a quote." },
+      { type: "h2", text: "What to tell us" },
+      { type: "p", text: "Tell us your puppy's breed and age, and anything that already worries them, such as the hair dryer at home, having nails touched or being away from you. It lets us plan the visit around your puppy." },
+      { type: "callout", text: "Puppies with coats that keep growing, such as doodles, poodles, Shih Tzus and Yorkies, will be groomed every few weeks for life. The first visits are when that becomes normal." },
+    ],
+  },
+  {
+    slug: "matted-dog-brush-out-or-shave",
+    title: "Matted Dog Coat: Brush It Out or Shave It Down?",
+    seoTitle: "Matted Dog Coat: Brush It Out or Shave It Down?",
+    description:
+      "How a groomer decides between dematting and a shave-down, what each costs at our Lakeland salon, and how to stop mats coming back.",
+    publishedAt: "2026-12-11",
+    photo: "groomer-scissoring-poodle-mix",
+    question: "Should a matted dog be brushed out or shaved?",
+    shortAnswer:
+      "It depends on how tight the mats are. Small, loose mats can be brushed out, usually at no extra charge. Heavier matting takes extra time and is charged from about $10. When the coat is matted tight to the skin, shaving under the mats is the kind option, because brushing them out pulls on the skin for a long time.",
+    relatedServiceSlugs: ["dog-grooming", "doodle-poodle-grooming"],
+    blocks: [
+      { type: "p", text: "From time to time a coat develops tangles or knots. Once hair is tangled it only gets worse, and it ends up pulling tightly on the skin. That's uncomfortable for your dog, which is why we decide what to do based on comfort first and looks second." },
+      { type: "h2", text: "Three levels of matting" },
+      { type: "list", items: [
+        "Small mats: brushed out during the groom. We usually don't charge for these.",
+        "More matting: dematting takes extra time on top of the haircut, and the charge is based on that time, from about $10.",
+        "Severe matting: brushing out isn't a fair thing to ask of a dog. We shave the coat close enough to get underneath the mats.",
+      ] },
+      { type: "h2", text: "Will the coat grow back?" },
+      { type: "p", text: "Yes. A shave-down is a reset. The coat grows back, and it's much easier to keep a new coat mat-free than to rescue an old one." },
+      { type: "h2", text: "We tell you before we start" },
+      { type: "p", text: "We can't judge matting over the phone. We look at the coat when you drop off, tell you which of the three it is and give you a price before any work starts." },
+      { type: "h2", text: "Keeping mats from coming back" },
+      { type: "list", items: [
+        "Brush to the skin, not just over the top of the coat.",
+        "Check behind the ears, under the collar and in the armpits.",
+        "Brush before and after baths and swims. Water tightens tangles.",
+        "Keep a regular grooming schedule. Longer coats that keep growing do best every 4 to 8 weeks.",
+      ] },
+      { type: "callout", text: "If you think your dog is matted, call or text (863) 644-4223. We'd rather see it early, when brushing out is still an option." },
+    ],
+  },
+];
+
+export const getPost = (slug: string) => blogPosts.find((p) => p.slug === slug);
+
+export const postsForService = (serviceSlug: string) =>
+  blogPosts.filter((p) => p.relatedServiceSlugs.includes(serviceSlug));
