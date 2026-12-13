@@ -128,7 +128,7 @@ export default async function ServicePage({ params }: { params: Promise<{ servic
         <h2 className="mt-12 font-display text-3xl font-extrabold text-ink">Questions</h2>
         <dl className="mt-4 space-y-4">
           {page.faqs.map((f) => (
-            <div key={f.question} className="rounded-3xl border border-border bg-white p-6 shadow-sm">
+            <div key={f.question} className="reveal rounded-3xl border border-border bg-white p-6 shadow-sm">
               <dt className="font-display text-lg font-extrabold text-ink">{f.question}</dt>
               <dd className="mt-2 leading-relaxed text-ink-soft">{f.answer}</dd>
             </div>

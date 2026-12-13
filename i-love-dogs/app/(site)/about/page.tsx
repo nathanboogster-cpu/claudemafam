@@ -63,7 +63,7 @@ export default function AboutPage() {
 
       <section className="bg-white border-b border-border">
         <div className="mx-auto max-w-6xl px-4 py-12 grid gap-10 md:grid-cols-2">
-          <div>
+          <div className="reveal">
             <Eyebrow>The Family</Eyebrow>
             <h2 className="mt-1 font-display text-2xl font-bold text-ink">The People Behind I Love Dogs</h2>
             <p className="mt-4 text-ink-soft leading-relaxed">
@@ -76,7 +76,7 @@ export default function AboutPage() {
               {people.jolie} {people.jolieGrewUp}
             </p>
           </div>
-          <div>
+          <div className="reveal">
             <Eyebrow>Our Approach</Eyebrow>
             <h2 className="mt-1 font-display text-2xl font-bold text-ink">How We Groom</h2>
             <ul className="mt-4 space-y-3">
@@ -97,11 +97,11 @@ export default function AboutPage() {
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-12">
-        <div className="text-center">
+        <div className="reveal text-center">
           <Eyebrow>The Team</Eyebrow>
           <h2 className="mt-1 font-display text-2xl font-bold text-ink sm:text-3xl">Who Will Be Handling Your Dog</h2>
         </div>
-        <div className="mt-8 grid gap-6 sm:grid-cols-3">
+        <div className="stagger mt-8 grid gap-6 sm:grid-cols-3">
           <Photo
             photo={teamPhotos.jolieAndTheresa}
             aspect="square"

@@ -15,7 +15,7 @@ export function ServiceAreaCard({
   return (
     <Link
       href={href}
-      className="group flex flex-col gap-2 rounded-2xl border border-sp-border bg-white p-5 shadow-sm transition-shadow hover:shadow-md font-sp-sans"
+      className="reveal group flex flex-col gap-2 rounded-2xl border border-sp-border bg-white p-5 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-sp-purple/60 hover:shadow-lg hover:shadow-sp-purple/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sp-purple-dark motion-reduce:hover:translate-y-0 font-sp-sans"
     >
       <div className="flex items-center justify-between gap-2">
         <p className="flex items-center gap-1.5 font-sp-display text-lg font-bold text-sp-ink">

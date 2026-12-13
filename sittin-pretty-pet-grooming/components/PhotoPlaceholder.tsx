@@ -36,12 +36,12 @@ export function PhotoPlaceholder({
 
   if (src) {
     return (
-      <div className={`${aspectClass} ${className} relative overflow-hidden rounded-2xl border border-sp-border`}>
+      <div className={`${aspectClass} ${className} ${priority ? "" : "reveal"} group relative overflow-hidden rounded-2xl border border-sp-border`}>
         <Image
           src={src}
           alt={caption}
           fill
-          className="object-cover"
+          className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
           sizes={sizes}
           priority={priority}
         />

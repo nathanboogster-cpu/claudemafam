@@ -54,7 +54,7 @@ function ArticleCards({ posts, heading }: { posts: Post[]; heading: string }) {
             <Link
               key={post.slug}
               href={blogPostPath(post.slug)}
-              className="group flex flex-col overflow-hidden rounded-2xl border border-sp-border bg-white shadow-sm transition-shadow hover:shadow-md"
+              className="reveal group flex flex-col overflow-hidden rounded-2xl border border-sp-border bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-sp-purple/60 hover:shadow-lg hover:shadow-sp-purple/15 motion-reduce:hover:translate-y-0"
             >
               <div className="relative aspect-[4/3] w-full overflow-hidden">
                 <Image

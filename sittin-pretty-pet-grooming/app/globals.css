@@ -63,3 +63,138 @@ body {
     padding-bottom: 4.25rem;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Visual polish. Brand purple for selected text, a short accent rule under
+   section headings, and a faint paw texture for the dark ink bands.
+   --------------------------------------------------------------------------- */
+::selection {
+  background: var(--color-sp-purple-dark);
+  color: var(--color-sp-white);
+}
+
+.sp-rule {
+  display: block;
+  height: 3px;
+  width: 56px;
+  border-radius: 9999px;
+  background: var(--color-sp-purple);
+}
+
+.sp-paw-texture {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='%23ffffff' fill-opacity='.04'%3E%3Cellipse cx='38' cy='44' rx='11' ry='9'/%3E%3Cellipse cx='22' cy='28' rx='4.5' ry='6'/%3E%3Cellipse cx='33' cy='21' rx='4.5' ry='6'/%3E%3Cellipse cx='45' cy='21' rx='4.5' ry='6'/%3E%3Cellipse cx='55' cy='29' rx='4.5' ry='6'/%3E%3Cg transform='rotate(24 118 118)'%3E%3Cellipse cx='118' cy='124' rx='11' ry='9'/%3E%3Cellipse cx='102' cy='108' rx='4.5' ry='6'/%3E%3Cellipse cx='113' cy='101' rx='4.5' ry='6'/%3E%3Cellipse cx='125' cy='101' rx='4.5' ry='6'/%3E%3Cellipse cx='135' cy='109' rx='4.5' ry='6'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Native <details> FAQ: no default marker (the plus sign is the marker). */
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
+/* ---------------------------------------------------------------------------
+   Motion. Everything below is progressive enhancement: with no support, or
+   with "reduce motion" on, the content is simply there. Nothing is hidden
+   until script runs, so crawlers and screen readers always get the full page.
+   --------------------------------------------------------------------------- */
+@keyframes sp-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes sp-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--tilt, 0deg));
+  }
+  50% {
+    transform: translateY(-8px) rotate(var(--tilt, 0deg));
+  }
+}
+
+.sp-marquee {
+  animation: sp-marquee 70s linear infinite;
+}
+/* The photo strip pauses while someone is looking at it. */
+.sp-marquee:hover,
+.sp-marquee:focus-within {
+  animation-play-state: paused;
+}
+.sp-float {
+  transform: rotate(var(--tilt, 0deg));
+  animation: sp-float 7s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    @keyframes sp-reveal-up {
+      from {
+        opacity: 0;
+        transform: translateY(26px);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+    @keyframes sp-grow-x {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+    @keyframes sp-grow-y {
+      from {
+        transform: scaleY(0);
+      }
+      to {
+        transform: scaleY(1);
+      }
+    }
+    @keyframes sp-pop {
+      from {
+        opacity: 0;
+        transform: scale(0.6);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+    .reveal {
+      animation: sp-reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+    .grow-x {
+      transform-origin: left center;
+      animation: sp-grow-x linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 30%;
+    }
+    .grow-x-center {
+      transform-origin: center;
+    }
+    .grow-y {
+      transform-origin: center top;
+      animation: sp-grow-y linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 30%;
+    }
+    .pop {
+      animation: sp-pop linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 28%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .sp-marquee,
+  .sp-float {
+    animation: none;
+  }
+}

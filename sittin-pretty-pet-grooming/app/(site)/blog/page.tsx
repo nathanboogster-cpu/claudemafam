@@ -46,7 +46,7 @@ export default function BlogIndexPage() {
               <Link
                 key={post.slug}
                 href={blogPostPath(post.slug)}
-                className="group flex flex-col overflow-hidden rounded-2xl border border-sp-border bg-white shadow-sm transition-shadow hover:shadow-md"
+                className="reveal group flex flex-col overflow-hidden rounded-2xl border border-sp-border bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-sp-purple/60 hover:shadow-lg hover:shadow-sp-purple/15 motion-reduce:hover:translate-y-0"
               >
                 <div className="relative aspect-[4/3] w-full overflow-hidden">
                   <Image
@@ -74,8 +74,8 @@ export default function BlogIndexPage() {
         </div>
       </section>
 
-      <section className="bg-sp-ink text-white">
-        <div className="mx-auto flex max-w-3xl flex-col items-center gap-4 px-4 py-14 text-center">
+      <section className="sp-paw-texture bg-sp-ink text-white">
+        <div className="reveal mx-auto flex max-w-3xl flex-col items-center gap-4 px-4 py-14 text-center">
           <h2 className="font-sp-display text-3xl font-bold">Have a Grooming Question?</h2>
           <p className="text-white/80">Call {business.phoneDisplay} and we&apos;re happy to help.</p>
           <div className="mt-2 flex flex-wrap justify-center gap-3">

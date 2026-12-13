@@ -56,4 +56,15 @@ export function PinIcon({ className = "h-4 w-4" }: { className?: string }) {
   );
 }
 
-
+// The paw from the logo, filled, for faint decorative watermarks.
+export function PawIcon({ className = "h-6 w-6" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 64 64" fill="currentColor" className={className} aria-hidden="true">
+      <ellipse cx="32" cy="44" rx="14" ry="11" />
+      <ellipse cx="12" cy="27" rx="5.5" ry="7.5" />
+      <ellipse cx="25" cy="15" rx="5.5" ry="7.5" />
+      <ellipse cx="39" cy="15" rx="5.5" ry="7.5" />
+      <ellipse cx="52" cy="27" rx="5.5" ry="7.5" />
+    </svg>
+  );
+}

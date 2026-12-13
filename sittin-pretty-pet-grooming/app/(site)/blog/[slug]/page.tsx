@@ -118,7 +118,7 @@ export default async function BlogPostPage({
               <Link
                 key={slug}
                 href={servicePath(slug)}
-                className="rounded-full border border-sp-border bg-white px-4 py-2 text-sm font-medium text-sp-ink hover:border-sp-purple-dark"
+                className="rounded-full border border-sp-border bg-white px-4 py-2 text-sm font-medium text-sp-ink transition duration-200 hover:-translate-y-0.5 hover:border-sp-purple-dark hover:shadow-sm motion-reduce:hover:translate-y-0"
               >
                 {service.shortName} →
               </Link>
@@ -129,8 +129,8 @@ export default async function BlogPostPage({
 
       <MorePosts currentSlug={post.slug} />
 
-      <section className="bg-sp-ink text-white">
-        <div className="mx-auto flex max-w-3xl flex-col items-center gap-4 px-4 py-14 text-center">
+      <section className="sp-paw-texture bg-sp-ink text-white">
+        <div className="reveal mx-auto flex max-w-3xl flex-col items-center gap-4 px-4 py-14 text-center">
           <h2 className="font-sp-display text-3xl font-bold">Ready to Schedule a Groom?</h2>
           <p className="text-white/80">Call {business.phoneDisplay} to book an appointment.</p>
           <div className="mt-2 flex flex-wrap justify-center gap-3">

@@ -9,11 +9,11 @@ export function RecentWork({ offset = 0, title = "A Look at Our Grooms" }: { off
   const photos = [0, 1, 2].map((i) => beforeAfterPhotos[(i + offset) % beforeAfterPhotos.length]);
   return (
     <section>
-      <div className="text-center">
+      <div className="reveal text-center">
         <Eyebrow>Recent Work</Eyebrow>
         <h2 className="mt-1 font-display text-2xl font-bold text-ink sm:text-3xl">{title}</h2>
       </div>
-      <div className="mt-8 grid gap-4 sm:grid-cols-3">
+      <div className="stagger mt-8 grid gap-4 sm:grid-cols-3">
         {photos.map((p) => (
           <GalleryPhotoCard key={p.src} photo={p} label="Before & After" sizes="(max-width: 640px) 100vw, 33vw" />
         ))}

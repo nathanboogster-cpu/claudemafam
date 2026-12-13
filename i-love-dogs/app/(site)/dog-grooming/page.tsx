@@ -9,6 +9,7 @@ import { ProcessSteps } from "@/components/ProcessSteps";
 import { FaqBlock } from "@/components/FaqBlock";
 import { Eyebrow } from "@/components/Eyebrow";
 import { PackageCards } from "@/components/PackageCards";
+import { PriceBars } from "@/components/BarChart";
 import { BottomCta } from "@/components/BottomCta";
 import { CheckIcon } from "@/components/icons";
 import { Photo } from "@/components/Photo";
@@ -65,24 +66,25 @@ export default function DogGroomingPage() {
 
       <section className="bg-white border-y border-border">
         <div className="mx-auto max-w-6xl px-4 py-12">
-          <h2 id="pricing" className="font-display text-2xl font-bold text-ink sm:text-3xl">
+          <h2 id="pricing" className="reveal font-display text-2xl font-bold text-ink sm:text-3xl">
             Grooming Packages and Prices
           </h2>
           <div className="mt-6">
             <PackageCards />
           </div>
+          <PriceBars className="mt-6 max-w-2xl" />
         </div>
       </section>
 
       <section className="mx-auto max-w-6xl px-4 pt-12">
-        <h2 className="font-display text-2xl font-bold text-ink sm:text-3xl">Our Grooming Services</h2>
+        <h2 className="reveal font-display text-2xl font-bold text-ink sm:text-3xl">Our Grooming Services</h2>
         <p className="mt-2 text-ink-soft">Each service is part of the packages above. See what each one involves:</p>
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="stagger mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {servicePages.map((svc) => (
             <Link
               key={svc.slug}
               href={servicePath(svc.slug)}
-              className="flex flex-col rounded-2xl border border-border bg-white p-5 shadow-sm transition-shadow hover:shadow-md"
+              className="reveal flex flex-col rounded-2xl border border-border bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
             >
               <h3 className="font-display text-lg font-bold text-ink">{svc.name}</h3>
               <p className="mt-1 text-sm font-semibold text-brand">{`From $${serviceFromPrice(svc)}`}</p>
@@ -93,7 +95,7 @@ export default function DogGroomingPage() {
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-12 grid gap-8 md:grid-cols-2">
-        <div>
+        <div className="reveal">
           <h2 className="font-display text-2xl font-bold text-ink">How We Wash</h2>
           <ul className="mt-4 space-y-3">
             <li className="flex items-start gap-2 text-ink-soft">
@@ -106,7 +108,7 @@ export default function DogGroomingPage() {
             </li>
           </ul>
         </div>
-        <div>
+        <div className="reveal">
           <h2 className="font-display text-2xl font-bold text-ink">Booking</h2>
           <p className="mt-4 text-ink-soft">Call 610-525-7387 to book and to get a quote for your dog.</p>
           <p className="mt-2 text-ink-soft">

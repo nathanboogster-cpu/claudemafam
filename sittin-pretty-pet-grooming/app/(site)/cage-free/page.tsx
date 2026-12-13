@@ -74,7 +74,7 @@ export default function CageFreePage() {
 
       <section className="bg-sp-cream-deep">
         <div className="mx-auto max-w-6xl px-4 py-14">
-          <h2 className="font-sp-display text-2xl font-bold text-sp-ink sm:text-3xl">Why Cage-Free Matters</h2>
+          <h2 className="reveal font-sp-display text-2xl font-bold text-sp-ink sm:text-3xl">Why Cage-Free Matters</h2>
           <ul className="mt-6 grid gap-x-8 gap-y-3 sm:grid-cols-2">
             {[
               "Pets stay out with our groomers instead of being kenneled between steps",
@@ -82,7 +82,7 @@ export default function CageFreePage() {
               "The same personal, one-on-one attention Sittin' Pretty has offered for 40+ years",
               "Available for both dog grooming and cat grooming",
             ].map((f) => (
-              <li key={f} className="flex items-center gap-2 text-sm text-sp-ink-soft">
+              <li key={f} className="reveal flex items-center gap-2 text-sm text-sp-ink-soft">
                 <CheckIcon className="h-4 w-4 shrink-0 text-sp-purple-dark" />
                 {f}
               </li>
@@ -95,8 +95,8 @@ export default function CageFreePage() {
         <FaqBlock items={faqs} />
       </section>
 
-      <section className="bg-sp-ink text-white">
-        <div className="mx-auto flex max-w-3xl flex-col items-center gap-4 px-4 py-14 text-center">
+      <section className="sp-paw-texture bg-sp-ink text-white">
+        <div className="reveal mx-auto flex max-w-3xl flex-col items-center gap-4 px-4 py-14 text-center">
           <h2 className="font-sp-display text-3xl font-bold">Experience Cage-Free Grooming</h2>
           <p className="text-white/80">Call {business.phoneDisplay} to schedule your pet&apos;s appointment.</p>
           <CallButton location="cage_free_cta" variant="primary" className="mt-2" />

@@ -59,12 +59,12 @@ export default function AboutPage() {
 
       <section className="bg-sp-cream-deep">
         <div className="mx-auto max-w-6xl px-4 py-14">
-          <h2 className="font-sp-display text-2xl font-bold text-sp-ink sm:text-3xl">
+          <h2 className="reveal font-sp-display text-2xl font-bold text-sp-ink sm:text-3xl">
             What Makes Sittin&apos; Pretty Different
           </h2>
           <div className="mt-6 grid gap-6 sm:grid-cols-2">
             {differentiators.map((d) => (
-              <div key={d.title} className="rounded-2xl border border-sp-border bg-white p-6">
+              <div key={d.title} className="reveal rounded-2xl border border-sp-border bg-white p-6 transition duration-300 hover:-translate-y-1 hover:border-sp-purple/60 hover:shadow-lg hover:shadow-sp-purple/15 motion-reduce:hover:translate-y-0">
                 <p className="font-semibold text-sp-ink">{d.title}</p>
                 <p className="mt-1 text-sm text-sp-ink-soft">{d.body}</p>
               </div>
@@ -74,23 +74,23 @@ export default function AboutPage() {
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-14">
-        <h2 className="font-sp-display text-2xl font-bold text-sp-ink sm:text-3xl">Our Services</h2>
+        <h2 className="reveal font-sp-display text-2xl font-bold text-sp-ink sm:text-3xl">Our Services</h2>
         <ul className="mt-6 grid gap-x-8 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
           {services.map((s) => (
-            <li key={s.slug} className="flex items-center gap-2 text-sm text-sp-ink-soft">
+            <li key={s.slug} className="reveal flex items-center gap-2 text-sm text-sp-ink-soft">
               <CheckIcon className="h-4 w-4 shrink-0 text-sp-purple-dark" />
               {s.name}
             </li>
           ))}
-          <li className="flex items-center gap-2 text-sm text-sp-ink-soft">
+          <li className="reveal flex items-center gap-2 text-sm text-sp-ink-soft">
             <CheckIcon className="h-4 w-4 shrink-0 text-sp-purple-dark" />
             Personalized, one-on-one attention
           </li>
         </ul>
       </section>
 
-      <section className="bg-sp-ink text-white">
-        <div className="mx-auto flex max-w-3xl flex-col items-center gap-4 px-4 py-14 text-center">
+      <section className="sp-paw-texture bg-sp-ink text-white">
+        <div className="reveal mx-auto flex max-w-3xl flex-col items-center gap-4 px-4 py-14 text-center">
           <h2 className="font-sp-display text-3xl font-bold">Ready to Meet Sittin&apos; Pretty?</h2>
           <p className="text-white/80">Call {business.phoneDisplay} to schedule your pet&apos;s grooming appointment.</p>
           <CallButton location="about_cta" variant="primary" className="mt-2" />

@@ -115,12 +115,12 @@ export default async function ServiceAreaPage({
 
       <section className="bg-sp-cream-deep">
         <div className="mx-auto max-w-6xl px-4 py-14">
-          <h2 className="font-sp-display text-2xl font-bold text-sp-ink sm:text-3xl">
+          <h2 className="reveal font-sp-display text-2xl font-bold text-sp-ink sm:text-3xl">
             Why {area.city} Pet Owners Choose Sittin&apos; Pretty
           </h2>
           <ul className="mt-6 grid gap-x-8 gap-y-3 sm:grid-cols-2">
             {content.whyChoose.map((f) => (
-              <li key={f} className="flex items-center gap-2 text-sm text-sp-ink-soft">
+              <li key={f} className="reveal flex items-center gap-2 text-sm text-sp-ink-soft">
                 <CheckIcon className="h-4 w-4 shrink-0 text-sp-purple-dark" />
                 {f}
               </li>
@@ -130,13 +130,13 @@ export default async function ServiceAreaPage({
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-14">
-        <h2 className="font-sp-display text-2xl font-bold text-sp-ink sm:text-3xl">Services Available in {area.city}</h2>
+        <h2 className="reveal font-sp-display text-2xl font-bold text-sp-ink sm:text-3xl">Services Available in {area.city}</h2>
         <div className="mt-5 flex flex-wrap gap-3">
           {services.map((s) => (
             <Link
               key={s.slug}
               href={servicePath(s.slug)}
-              className="rounded-full border border-sp-border bg-white px-4 py-2 text-sm font-medium text-sp-ink hover:border-sp-purple-dark"
+              className="rounded-full border border-sp-border bg-white px-4 py-2 text-sm font-medium text-sp-ink transition duration-200 hover:-translate-y-0.5 hover:border-sp-purple-dark hover:shadow-sm motion-reduce:hover:translate-y-0"
             >
               {s.shortName}
             </Link>
@@ -148,8 +148,8 @@ export default async function ServiceAreaPage({
         <FaqBlock items={content.faqs} />
       </section>
 
-      <section className="bg-sp-ink text-white">
-        <div className="mx-auto flex max-w-3xl flex-col items-center gap-4 px-4 py-14 text-center">
+      <section className="sp-paw-texture bg-sp-ink text-white">
+        <div className="reveal mx-auto flex max-w-3xl flex-col items-center gap-4 px-4 py-14 text-center">
           <h2 className="font-sp-display text-3xl font-bold">Book Grooming From {area.city}</h2>
           <p className="text-white/80">Call {business.phoneDisplay} to schedule.</p>
           <CallButton location={`area_${area.slug}_cta`} variant="primary" className="mt-2" />

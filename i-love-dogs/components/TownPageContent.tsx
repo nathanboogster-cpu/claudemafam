@@ -78,8 +78,8 @@ export function TownPageContent({ town }: { town: TownPage }) {
       </section>
 
       <section className="mx-auto max-w-4xl px-4 pt-12">
-        <h2 className="font-display text-2xl font-bold text-ink sm:text-3xl">Getting to Our Salon From {town.city}</h2>
-        <div className="mt-4 space-y-4 text-ink-soft leading-relaxed">
+        <h2 className="reveal font-display text-2xl font-bold text-ink sm:text-3xl">Getting to Our Salon From {town.city}</h2>
+        <div className="reveal mt-4 space-y-4 text-ink-soft leading-relaxed">
           {town.gettingHere.map((p) => (
             <p key={p}>{p}</p>
           ))}
@@ -88,7 +88,7 @@ export function TownPageContent({ town }: { town: TownPage }) {
 
       <section className="mx-auto max-w-6xl px-4 py-12">
         <Eyebrow>Packages</Eyebrow>
-        <h2 className="mt-1 font-display text-2xl font-bold text-ink sm:text-3xl">Grooming Packages and Prices</h2>
+        <h2 className="reveal mt-1 font-display text-2xl font-bold text-ink sm:text-3xl">Grooming Packages and Prices</h2>
         <div className="mt-6">
           <PackageCards />
         </div>

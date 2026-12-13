@@ -133,12 +133,12 @@ export default async function ServicePage({ params }: { params: Promise<{ servic
         <h2 className="font-display text-2xl font-bold text-ink">
           {including.length === packages.length ? "Included in Every Package" : "Packages That Include It"}
         </h2>
-        <div className="mt-6 grid gap-4 sm:grid-cols-3">
+        <div className="stagger mt-6 grid gap-4 sm:grid-cols-3">
           {including.map((p) => (
             <Link
               key={p.name}
               href={`${PATHS.dogGrooming}#pricing`}
-              className="rounded-2xl border border-border bg-white p-5 shadow-sm transition-shadow hover:shadow-md"
+              className="reveal rounded-2xl border border-border bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
             >
               <h3 className="font-display text-lg font-bold text-ink">{p.name}</h3>
               <p className="mt-1 font-display text-xl font-bold text-brand">{`From $${p.price}`}</p>

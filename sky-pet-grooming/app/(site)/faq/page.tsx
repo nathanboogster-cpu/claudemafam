@@ -48,7 +48,7 @@ export default function FaqPage() {
 
         <dl className="mt-10 space-y-4">
           {faqs.map((item) => (
-            <div key={item.question} className="rounded-3xl border border-border bg-white p-6 shadow-sm">
+            <div key={item.question} className="reveal rounded-3xl border border-border bg-white p-6 shadow-sm">
               <dt className="font-display text-lg font-extrabold text-ink">{item.question}</dt>
               <dd className="mt-2 leading-relaxed text-ink-soft">{item.answer}</dd>
             </div>

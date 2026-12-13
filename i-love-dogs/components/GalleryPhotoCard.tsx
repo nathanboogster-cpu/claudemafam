@@ -17,7 +17,7 @@ export function GalleryPhotoCard({
 }) {
   const aspectClass = { square: "aspect-square", portrait: "aspect-[3/4]" }[aspect];
   return (
-    <figure className={`${aspectClass} relative overflow-hidden rounded-2xl border border-border bg-cream-deep`}>
+    <figure className={`${aspectClass} reveal relative overflow-hidden rounded-2xl border border-border bg-cream-deep`}>
       <Image src={photo.src} alt={photo.alt} fill sizes={sizes} className="object-cover" />
       <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/85 to-transparent p-3 pt-8 text-sm font-bold text-white">
         {label}

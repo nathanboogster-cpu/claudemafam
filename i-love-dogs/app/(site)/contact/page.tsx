@@ -34,8 +34,8 @@ export default function ContactPage() {
           </div>
         </div>
 
-        <div className="mx-auto mt-10 grid max-w-5xl gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="rounded-2xl border border-border bg-white p-6 shadow-sm">
+        <div className="stagger mx-auto mt-10 grid max-w-5xl gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="reveal rounded-2xl border border-border bg-white p-6 shadow-sm">
             <h2 className="font-display text-lg font-bold text-ink">Address</h2>
             <address className="mt-3 not-italic text-ink-soft">
               {business.addressLine1}
@@ -44,16 +44,16 @@ export default function ContactPage() {
             </address>
             <DirectionsLink location="contact_address" className="mt-1 inline-flex min-h-[44px] items-center" />
           </div>
-          <div className="rounded-2xl border border-border bg-white p-6 shadow-sm">
+          <div className="reveal rounded-2xl border border-border bg-white p-6 shadow-sm">
             <h2 className="font-display text-lg font-bold text-ink">Hours</h2>
             <p className="mt-3 text-ink-soft">{business.hoursNote}</p>
           </div>
-          <div className="rounded-2xl border border-border bg-white p-6 shadow-sm">
+          <div className="reveal rounded-2xl border border-border bg-white p-6 shadow-sm">
             <h2 className="font-display text-lg font-bold text-ink">Phone</h2>
             <PhoneLink location="contact_phone" className="mt-2 inline-flex min-h-[44px] items-center" />
             <p className="mt-1 text-sm text-ink-soft">The fastest way to book.</p>
           </div>
-          <div className="rounded-2xl border border-border bg-white p-6 shadow-sm">
+          <div className="reveal rounded-2xl border border-border bg-white p-6 shadow-sm">
             <h2 className="font-display text-lg font-bold text-ink">Email</h2>
             <EmailLink location="contact_email" className="mt-2 inline-flex min-h-[44px] items-center" />
           </div>

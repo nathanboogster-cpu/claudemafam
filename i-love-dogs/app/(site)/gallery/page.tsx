@@ -41,7 +41,7 @@ export default function GalleryPage() {
       </section>
 
       <section className="mx-auto max-w-6xl px-4 pb-12">
-        <h2 className="font-display text-2xl font-bold text-ink">Before &amp; After</h2>
+        <h2 className="reveal font-display text-2xl font-bold text-ink">Before &amp; After</h2>
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {beforeAfterPhotos.map((p) => (
             <GalleryPhotoCard
@@ -57,7 +57,7 @@ export default function GalleryPage() {
       <StatBand />
 
       <section className="mx-auto max-w-6xl px-4 py-12">
-        <h2 className="font-display text-2xl font-bold text-ink">Freshly Groomed</h2>
+        <h2 className="reveal font-display text-2xl font-bold text-ink">Freshly Groomed</h2>
         <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3">
           {groomedPhotos.map((p) => (
             <GalleryPhotoCard key={p.src} photo={p} label="Groomed at I Love Dogs" aspect="portrait" />

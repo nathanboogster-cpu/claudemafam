@@ -81,7 +81,7 @@ export default function DesheddingTreatmentPage() {
 
       <section className="bg-sp-cream-deep">
         <div className="mx-auto max-w-6xl px-4 py-14">
-          <h2 className="font-sp-display text-2xl font-bold text-sp-ink sm:text-3xl">What to Expect</h2>
+          <h2 className="reveal font-sp-display text-2xl font-bold text-sp-ink sm:text-3xl">What to Expect</h2>
           <ul className="mt-6 grid gap-x-8 gap-y-3 sm:grid-cols-2">
             {[
               "A deeper bath and brush-out focused on loose undercoat",
@@ -89,7 +89,7 @@ export default function DesheddingTreatmentPage() {
               "Available for dogs and cats",
               "Can be added to a full groom or a bath & brush visit",
             ].map((f) => (
-              <li key={f} className="flex items-center gap-2 text-sm text-sp-ink-soft">
+              <li key={f} className="reveal flex items-center gap-2 text-sm text-sp-ink-soft">
                 <CheckIcon className="h-4 w-4 shrink-0 text-sp-purple-dark" />
                 {f}
               </li>
@@ -99,15 +99,15 @@ export default function DesheddingTreatmentPage() {
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-14">
-        <h2 className="font-sp-display text-2xl font-bold text-sp-ink sm:text-3xl">Related Services & Areas</h2>
+        <h2 className="reveal font-sp-display text-2xl font-bold text-sp-ink sm:text-3xl">Related Services & Areas</h2>
         <div className="mt-5 flex flex-wrap gap-3">
-          <Link href={servicePath("dog-bath-and-brush")} className="rounded-full border border-sp-border bg-white px-4 py-2 text-sm font-medium text-sp-ink hover:border-sp-purple-dark">
+          <Link href={servicePath("dog-bath-and-brush")} className="rounded-full border border-sp-border bg-white px-4 py-2 text-sm font-medium text-sp-ink transition duration-200 hover:-translate-y-0.5 hover:border-sp-purple-dark hover:shadow-sm motion-reduce:hover:translate-y-0">
             Dog Bath & Brush
           </Link>
-          <Link href={servicePath("dog-grooming")} className="rounded-full border border-sp-border bg-white px-4 py-2 text-sm font-medium text-sp-ink hover:border-sp-purple-dark">
+          <Link href={servicePath("dog-grooming")} className="rounded-full border border-sp-border bg-white px-4 py-2 text-sm font-medium text-sp-ink transition duration-200 hover:-translate-y-0.5 hover:border-sp-purple-dark hover:shadow-sm motion-reduce:hover:translate-y-0">
             Dog Grooming
           </Link>
-          <Link href={areaPath("funkstown-md")} className="rounded-full border border-sp-border bg-white px-4 py-2 text-sm font-medium text-sp-ink hover:border-sp-purple-dark">
+          <Link href={areaPath("funkstown-md")} className="rounded-full border border-sp-border bg-white px-4 py-2 text-sm font-medium text-sp-ink transition duration-200 hover:-translate-y-0.5 hover:border-sp-purple-dark hover:shadow-sm motion-reduce:hover:translate-y-0">
             Serving Funkstown, MD
           </Link>
         </div>
@@ -119,8 +119,8 @@ export default function DesheddingTreatmentPage() {
         <FaqBlock items={faqs} />
       </section>
 
-      <section className="bg-sp-ink text-white">
-        <div className="mx-auto flex max-w-3xl flex-col items-center gap-4 px-4 py-14 text-center">
+      <section className="sp-paw-texture bg-sp-ink text-white">
+        <div className="reveal mx-auto flex max-w-3xl flex-col items-center gap-4 px-4 py-14 text-center">
           <h2 className="font-sp-display text-3xl font-bold">Book a Deshedding Treatment</h2>
           <p className="text-white/80">Call {business.phoneDisplay} to schedule.</p>
           <CallButton location="service_deshedding_cta" variant="primary" className="mt-2" />

@@ -78,12 +78,12 @@ export default function ReviewsPage() {
         </p>
 
         <div className="mt-14 border-t border-sp-border pt-10 text-left">
-          <h2 className="text-center font-sp-display text-2xl font-bold text-sp-ink">
+          <h2 className="reveal text-center font-sp-display text-2xl font-bold text-sp-ink">
             What Pet Owners Consistently Mention
           </h2>
           <ul className="mx-auto mt-6 max-w-xl space-y-4">
             {reviewThemes.map((t) => (
-              <li key={t.title} className="flex gap-3">
+              <li key={t.title} className="reveal flex gap-3">
                 <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-sp-purple/15 text-sp-purple-dark">
                   <ShieldCheckIcon className="h-4 w-4" />
                 </span>

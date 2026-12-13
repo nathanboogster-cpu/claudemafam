@@ -13,7 +13,7 @@ export function FaqBlock({
 }) {
   return (
     <section className={className}>
-      <div className="text-center">
+      <div className="reveal text-center">
         <Eyebrow>{eyebrow}</Eyebrow>
         <h2 className="mt-1 font-display text-2xl font-bold text-ink sm:text-3xl">
           {title}
@@ -23,11 +23,11 @@ export function FaqBlock({
         {items.map((item) => (
           <details
             key={item.question}
-            className="group rounded-2xl border border-border bg-white p-5 shadow-sm"
+            className="reveal group rounded-2xl border border-border bg-white p-5 shadow-sm transition-shadow hover:shadow-md"
           >
             <summary className="flex cursor-pointer list-none items-center justify-between gap-3 font-semibold text-ink">
               {item.question}
-              <span className="shrink-0 text-brand transition-transform group-open:rotate-45" aria-hidden="true">
+              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-light leading-none text-brand transition-transform group-open:rotate-45" aria-hidden="true">
                 +
               </span>
             </summary>

@@ -22,7 +22,7 @@ export function Photo({
 }) {
   const aspectClass = { square: "aspect-square", portrait: "aspect-[4/5]", tall: "aspect-[3/4]" }[aspect];
   return (
-    <figure className={className}>
+    <figure className={`${preload ? "" : "reveal "}${className}`}>
       <div className={`${aspectClass} relative overflow-hidden rounded-2xl border border-border bg-cream-deep`}>
         <Image
           src={photo.src}

@@ -43,8 +43,8 @@ export default function ServiceAreaPage() {
 
       <section className="bg-white border-y border-border">
         <div className="mx-auto max-w-6xl px-4 py-12">
-          <h2 className="font-display text-2xl font-bold text-ink">Towns We Serve</h2>
-          <ul className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+          <h2 className="reveal font-display text-2xl font-bold text-ink">Towns We Serve</h2>
+          <ul className="reveal mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {towns.map((t) => (
               <li key={t} className="flex items-center gap-2 text-ink-soft">
                 <CheckIcon className="h-4 w-4 shrink-0 text-brand" />

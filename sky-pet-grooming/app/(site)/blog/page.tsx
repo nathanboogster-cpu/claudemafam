@@ -45,7 +45,7 @@ export default function BlogIndexPage() {
         <h2 className="font-display text-2xl font-extrabold text-ink sm:text-3xl">Service Guides</h2>
         <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {serviceGuides.map((p) => (
-            <li key={p.slug}>
+            <li key={p.slug} className="reveal">
               <PostCard post={p} />
             </li>
           ))}
@@ -57,7 +57,7 @@ export default function BlogIndexPage() {
           <h2 className="font-display text-2xl font-extrabold text-ink sm:text-3xl">Around Our Service Areas</h2>
           <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {areaPosts.map((p) => (
-              <li key={p.slug}>
+              <li key={p.slug} className="reveal">
                 <PostCard post={p} />
               </li>
             ))}

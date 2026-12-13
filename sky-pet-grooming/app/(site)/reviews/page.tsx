@@ -63,7 +63,7 @@ export default function ReviewsPage() {
       <section className="mx-auto max-w-6xl px-4 py-10">
         <ul className="columns-1 gap-5 sm:columns-2 lg:columns-3">
           {reviews.map((r) => (
-            <li key={r.fullName} className="mb-5 break-inside-avoid">
+            <li key={r.fullName} className="reveal mb-5 break-inside-avoid">
               <figure className="rounded-3xl border border-border bg-white p-6 shadow-sm">
                 <div className="flex items-center justify-between gap-3">
                   <Stars />

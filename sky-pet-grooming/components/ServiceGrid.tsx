@@ -9,13 +9,13 @@ export function ServiceGrid({ headingLevel = 3 }: { headingLevel?: 2 | 3 }) {
   return (
     <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {mainServices.map((s) => (
-        <li key={s.key}>
+        <li key={s.key} className="reveal">
           <Link
             href={servicePath(s.key)}
-            className="group flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-white shadow-sm transition hover:border-accent hover:shadow-md"
+            className="group flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-white shadow-sm transition duration-300 hover:border-accent hover:shadow-lg motion-safe:hover:-translate-y-1"
           >
-            <div className="relative aspect-[4/3] bg-sky-deep">
-              <Pic slug={s.photo} fill sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw" className="object-cover object-[50%_25%]" />
+            <div className="relative aspect-[4/3] overflow-hidden bg-sky-deep">
+              <Pic slug={s.photo} fill sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw" className="object-cover object-[50%_25%] transition-transform duration-500 motion-safe:group-hover:scale-105" />
             </div>
             <div className="flex flex-1 flex-col p-5">
               <Heading className="font-display text-lg font-extrabold text-ink group-hover:text-accent-dark">{s.title}</Heading>
@@ -25,7 +25,7 @@ export function ServiceGrid({ headingLevel = 3 }: { headingLevel?: 2 | 3 }) {
           </Link>
         </li>
       ))}
-      <li className="flex flex-col rounded-3xl border border-border bg-white p-5 shadow-sm">
+      <li className="reveal flex flex-col rounded-3xl border border-border bg-white p-5 shadow-sm">
         <Heading className="font-display text-lg font-extrabold text-ink">Add-ons</Heading>
         <p className="mt-1 text-sm text-ink-soft">Add these to a bath or grooming package when you book.</p>
         <ul className="mt-3 divide-y divide-border">

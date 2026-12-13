@@ -7,6 +7,7 @@ import { JsonLd, breadcrumbSchema } from "@/lib/schema";
 import { Eyebrow } from "@/components/Eyebrow";
 import { BottomCta } from "@/components/BottomCta";
 import { PinIcon } from "@/components/icons";
+import { DistanceBars } from "@/components/DistanceBars";
 
 export const metadata = pageMetadata({
   title: "Service Areas | Sky Pet Grooming Mobile Grooming",
@@ -42,10 +43,10 @@ export default function ServiceAreaPage() {
       <section className="mx-auto max-w-6xl px-4 py-10">
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {serviceAreas.map((a) => (
-            <li key={a.slug}>
+            <li key={a.slug} className="reveal">
               <Link
                 href={a.slug}
-                className="group flex h-full flex-col rounded-3xl border border-border bg-white p-6 shadow-sm transition hover:border-accent hover:shadow-md"
+                className="group flex h-full flex-col rounded-3xl border border-border bg-white p-6 shadow-sm transition duration-300 hover:border-accent hover:shadow-lg motion-safe:hover:-translate-y-1"
               >
                 <span className="flex items-center gap-2 font-display text-xl font-extrabold text-ink group-hover:text-accent-dark">
                   <PinIcon className="h-5 w-5 text-accent" />
@@ -57,6 +58,7 @@ export default function ServiceAreaPage() {
             </li>
           ))}
         </ul>
+        <DistanceBars className="mx-auto mt-12 max-w-3xl" />
         <p className="mt-10 text-center text-ink-soft">
           Not sure we reach your street? Call <PhoneLink location="area_hub" className="inline-flex min-h-6 items-center" /> or
           ask when you book online.

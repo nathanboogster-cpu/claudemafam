@@ -129,7 +129,7 @@ export default async function AreaPage({ params }: { params: Promise<{ area: str
           <h2 className="mt-1 font-display text-3xl font-extrabold text-ink">A Salon on Wheels</h2>
           <ul className="mt-5 space-y-3">
             {vanFeatures.map((f) => (
-              <li key={f} className="flex items-start gap-3 text-ink-soft">
+              <li key={f} className="reveal flex items-start gap-3 text-ink-soft">
                 <CheckIcon className="mt-0.5 h-5 w-5 shrink-0 text-accent" />
                 {f}
               </li>
@@ -140,7 +140,7 @@ export default async function AreaPage({ params }: { params: Promise<{ area: str
 
       <section className="bg-sky">
         <div className="mx-auto max-w-6xl px-4 py-14">
-          <div className="text-center">
+          <div className="reveal text-center">
             <Eyebrow>Services</Eyebrow>
             <h2 className="mt-1 font-display text-3xl font-extrabold text-ink sm:text-4xl">Grooming Services in {a.city}</h2>
           </div>
@@ -151,7 +151,7 @@ export default async function AreaPage({ params }: { params: Promise<{ area: str
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-14">
-        <div className="flex flex-wrap items-end justify-between gap-4">
+        <div className="reveal flex flex-wrap items-end justify-between gap-4">
           <div>
             <Eyebrow>Our Work</Eyebrow>
             <h2 className="mt-1 font-display text-3xl font-extrabold text-ink">Fresh From the Van</h2>
@@ -176,7 +176,7 @@ export default async function AreaPage({ params }: { params: Promise<{ area: str
 
       {post && (
         <section className="mx-auto max-w-3xl px-4 pb-4 pt-14">
-          <div className="text-center">
+          <div className="reveal text-center">
             <Eyebrow>From Our Blog</Eyebrow>
             <h2 className="mt-1 font-display text-3xl font-extrabold text-ink">Tips for {a.city} Pet Owners</h2>
           </div>

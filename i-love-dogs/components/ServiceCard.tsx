@@ -19,7 +19,7 @@ export function ServiceCard({
   return (
     <Link
       href={href}
-      className="group relative flex flex-col gap-3 rounded-2xl border border-border bg-white p-6 shadow-sm transition-shadow hover:shadow-md"
+      className="reveal group relative flex flex-col gap-3 rounded-2xl border border-border bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md"
     >
       {badge && (
         <span className="absolute -top-2.5 right-4 rounded-full bg-accent px-2.5 py-1 text-xs font-semibold text-ink shadow-sm">

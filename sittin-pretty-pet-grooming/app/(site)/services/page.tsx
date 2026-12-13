@@ -46,7 +46,7 @@ export default function ServicesHub() {
 
         <StatBand className="mt-10" />
 
-        <h2 className="mt-14 font-sp-display text-2xl font-bold text-sp-ink sm:text-3xl">Choose a Service</h2>
+        <h2 className="reveal mt-14 font-sp-display text-2xl font-bold text-sp-ink sm:text-3xl">Choose a Service</h2>
         <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {services.map((s) => (
             <ServiceCard
@@ -59,7 +59,7 @@ export default function ServicesHub() {
           ))}
         </div>
 
-        <div className="mt-16 rounded-3xl border border-sp-border bg-sp-cream-deep p-8 sm:p-10 text-center">
+        <div className="reveal mt-16 rounded-3xl border border-sp-border bg-sp-cream-deep p-8 sm:p-10 text-center">
           <h2 className="font-sp-display text-2xl font-bold text-sp-ink">Not Sure Which Service Is Right?</h2>
           <p className="mx-auto mt-3 max-w-xl text-sp-ink-soft">
             Call us and we&apos;ll help you figure out the right groom for your pet&apos;s breed, coat, and age.

@@ -7,8 +7,11 @@ import { ServiceCard } from "@/components/ServiceCard";
 import { ServiceAreaCard } from "@/components/ServiceAreaCard";
 import { PhotoPlaceholder } from "@/components/PhotoPlaceholder";
 import { FaqBlock } from "@/components/FaqBlock";
+import { PhotoMarquee } from "@/components/PhotoMarquee";
+import { HoursWeek } from "@/components/HoursWeek";
+import { PawIcon } from "@/components/PawIcon";
 import { JsonLd, faqSchema } from "@/lib/schema";
-import { DogIcon, CatIcon, ScissorsIcon, NailIcon, BrushIcon, PuppyIcon, CheckIcon, ShieldCheckIcon } from "@/components/icons";
+import { DogIcon, CatIcon, ScissorsIcon, NailIcon, BrushIcon, PuppyIcon, CheckIcon, ShieldCheckIcon, HeartIcon } from "@/components/icons";
 import { business, services, differentiators, serviceAreas, servicePath, areaPath, photos, PATHS } from "@/lib/site-data";
 
 const serviceIcons: Record<string, React.ReactNode> = {
@@ -19,6 +22,32 @@ const serviceIcons: Record<string, React.ReactNode> = {
   "deshedding-treatment": <BrushIcon className="h-6 w-6" />,
   "puppy-first-groom": <PuppyIcon className="h-6 w-6" />,
 };
+
+// The moving photo strip under the hero: real client photos that aren't
+// already used elsewhere on this page (hero, "Why" section, results teaser).
+const marqueePhotos = [
+  photos.tanTerrierMix,
+  photos.grayWhiteShihTzu,
+  photos.seniorBlackDog,
+  photos.creamFluffyDog,
+  photos.whiteFluffyPuppy,
+  photos.blackLabPinkBandana,
+  photos.triColorLonghairBandana,
+  photos.tanPugMixBowtie,
+  photos.oldEnglishSheepdogBlue,
+  photos.grayWhiteShihTzuBlackCollar,
+  photos.creamMalteseBlueBandana,
+  photos.whiteFluffyYellowBandana,
+];
+
+// The small floating chip on the hero photo repeats one verified
+// differentiator from lib/site-data.ts, word for word.
+const heroChip = differentiators[1].title;
+
+// Short accent rule under a section heading; it grows in as it scrolls into view.
+function HeadingRule({ center = false }: { center?: boolean }) {
+  return <span className={`sp-rule grow-x mt-4 ${center ? "grow-x-center mx-auto" : ""}`} aria-hidden="true" />;
+}
 
 const homeFaqs = [
   {
@@ -46,8 +75,11 @@ export default function HomePage() {
     <>
       <JsonLd data={faqSchema(homeFaqs)} />
       {/* Hero */}
-      <section className="bg-sp-cream">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-12 lg:grid-cols-2 lg:py-20">
+      <section className="relative overflow-clip bg-sp-cream">
+        {/* Faint, decorative paw watermarks behind the hero. */}
+        <PawIcon className="pointer-events-none absolute -left-16 top-10 h-64 w-64 -rotate-12 text-sp-purple/[0.07]" />
+        <PawIcon className="pointer-events-none absolute left-[44%] top-4 hidden h-28 w-28 rotate-12 text-sp-purple/[0.09] lg:block" />
+        <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 py-12 lg:grid-cols-2 lg:py-20">
           <div>
             <Eyebrow>Funkstown • Hagerstown • Pet Grooming</Eyebrow>
             <h1 className="mt-3 font-sp-display text-4xl font-bold leading-[1.05] text-sp-ink sm:text-5xl lg:text-6xl">
@@ -65,26 +97,41 @@ export default function HomePage() {
             <TrustBar className="mt-8" />
           </div>
 
-          <PhotoPlaceholder
-            caption={photos.blackLabSmiling.alt}
-            src={photos.blackLabSmiling.src}
-            aspect="portrait"
-            className="w-full"
-            priority
-          />
+          <div className="relative isolate">
+            <div className="absolute -inset-3 -z-10 rounded-[2.5rem] bg-sp-purple/25 blur-3xl" aria-hidden="true" />
+            <PhotoPlaceholder
+              caption={photos.blackLabSmiling.alt}
+              src={photos.blackLabSmiling.src}
+              aspect="portrait"
+              className="w-full shadow-xl shadow-sp-purple/20"
+              priority
+            />
+            <p className="sp-float absolute bottom-4 left-3 flex max-w-[15rem] items-center gap-3 rounded-2xl border border-sp-border bg-white px-4 py-3 shadow-lg shadow-sp-purple/25 [--tilt:-2deg] sm:bottom-8 lg:-left-8">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-sp-purple-dark text-white" aria-hidden="true">
+                <HeartIcon className="h-5 w-5" />
+              </span>
+              <span className="text-sm font-semibold leading-snug text-sp-ink">{heroChip}</span>
+            </p>
+          </div>
         </div>
-        <div className="mx-auto max-w-6xl px-4 pb-12 lg:pb-20">
+        <div className="relative mx-auto max-w-6xl px-4 pb-12 lg:pb-20">
           <StatBand />
         </div>
       </section>
 
+      {/* Photo strip: a slow marquee of real client grooms */}
+      <div className="bg-sp-cream">
+        <PhotoMarquee items={marqueePhotos} />
+      </div>
+
       {/* Services */}
       <section className="mx-auto max-w-6xl px-4 py-16">
-        <div className="text-center">
+        <div className="reveal text-center">
           <Eyebrow>Grooming Services</Eyebrow>
           <h2 className="mt-1 font-sp-display text-3xl font-bold text-sp-ink sm:text-4xl">
             Full-Service Dog & Cat Grooming
           </h2>
+          <HeadingRule center />
           <p className="mx-auto mt-3 max-w-2xl text-sp-ink-soft">
             From a full groom to a simple bath and brush, Sittin&apos; Pretty handles dogs and cats of all
             kinds at our Funkstown salon.
@@ -105,7 +152,7 @@ export default function HomePage() {
 
       {/* Cage-free callout */}
       <section className="mx-auto max-w-6xl px-4 pb-16">
-        <div className="flex flex-col items-center gap-5 rounded-3xl border-2 border-sp-purple/30 bg-white p-8 text-center shadow-sm sm:flex-row sm:text-left">
+        <div className="reveal flex flex-col items-center gap-5 rounded-3xl border-2 border-sp-purple/30 bg-white p-8 text-center shadow-sm transition-shadow duration-300 hover:shadow-lg hover:shadow-sp-purple/15 sm:flex-row sm:text-left">
           <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-sp-purple-dark text-sp-cream">
             <ShieldCheckIcon className="h-7 w-7" />
           </div>
@@ -129,13 +176,16 @@ export default function HomePage() {
             className="w-full lg:order-2"
           />
           <div className="lg:order-1">
-            <Eyebrow>Why Sittin&apos; Pretty</Eyebrow>
-            <h2 className="mt-1 font-sp-display text-3xl font-bold text-sp-ink sm:text-4xl">
-              A Local, Personal Alternative to Chain Grooming
-            </h2>
+            <div className="reveal">
+              <Eyebrow>Why Sittin&apos; Pretty</Eyebrow>
+              <h2 className="mt-1 font-sp-display text-3xl font-bold text-sp-ink sm:text-4xl">
+                A Local, Personal Alternative to Chain Grooming
+              </h2>
+              <HeadingRule />
+            </div>
             <ul className="mt-6 space-y-4">
               {differentiators.map((d) => (
-                <li key={d.title} className="flex gap-3">
+                <li key={d.title} className="reveal flex gap-3">
                   <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-sp-purple/15 text-sp-purple-dark">
                     <CheckIcon className="h-4 w-4" />
                   </span>
@@ -155,9 +205,10 @@ export default function HomePage() {
 
       {/* Real grooming results teaser */}
       <section className="mx-auto max-w-6xl px-4 py-16">
-        <div className="text-center">
+        <div className="reveal text-center">
           <Eyebrow>Our Work</Eyebrow>
           <h2 className="mt-1 font-sp-display text-3xl font-bold text-sp-ink sm:text-4xl">Real Grooming Results</h2>
+          <HeadingRule center />
           <p className="mx-auto mt-3 max-w-2xl text-sp-ink-soft">
             A few recent grooms from our Funkstown salon — visit our Gallery page to see more.
           </p>
@@ -175,15 +226,16 @@ export default function HomePage() {
       {/* Location map */}
       <section className="bg-sp-cream-deep">
         <div className="mx-auto max-w-6xl px-4 py-16">
-          <div className="text-center">
+          <div className="reveal text-center">
             <Eyebrow>Our Location</Eyebrow>
             <h2 className="mt-1 font-sp-display text-3xl font-bold text-sp-ink sm:text-4xl">{business.addressFull}</h2>
+            <HeadingRule center />
             <p className="mx-auto mt-3 max-w-2xl text-sp-ink-soft">
               Located in Funkstown, just a few minutes from downtown Hagerstown — easy to reach from Halfway
               and the surrounding Washington County area.
             </p>
           </div>
-          <div className="mx-auto mt-8 max-w-4xl overflow-hidden rounded-2xl border border-sp-border shadow-sm">
+          <div className="reveal mx-auto mt-8 max-w-4xl overflow-hidden rounded-2xl border border-sp-border shadow-sm">
             <iframe
               title={`Map showing ${business.name}'s location in ${business.addressCity}, ${business.addressState}`}
               src={business.mapsEmbedUrl}
@@ -199,16 +251,19 @@ export default function HomePage() {
               Get Directions →
             </a>
           </div>
+          {/* The week's opening hours as a strip, with today marked */}
+          <HoursWeek className="reveal mx-auto mt-8 max-w-2xl" />
         </div>
       </section>
 
       {/* Service areas teaser */}
       <section className="mx-auto max-w-6xl px-4 py-16">
-        <div className="text-center">
+        <div className="reveal text-center">
           <Eyebrow>Service Area</Eyebrow>
           <h2 className="mt-1 font-sp-display text-3xl font-bold text-sp-ink sm:text-4xl">
             Serving Funkstown, Hagerstown & Halfway
           </h2>
+          <HeadingRule center />
         </div>
         <div className="mt-8 grid gap-4 sm:grid-cols-3">
           {serviceAreas.map((a) => (
@@ -218,8 +273,8 @@ export default function HomePage() {
       </section>
 
       {/* Reviews teaser */}
-      <section className="bg-sp-ink text-white">
-        <div className="mx-auto max-w-3xl px-4 py-16 text-center">
+      <section className="sp-paw-texture bg-sp-ink text-white">
+        <div className="reveal mx-auto max-w-3xl px-4 py-16 text-center">
           <Eyebrow tone="onDark">Local Reputation</Eyebrow>
           <h2 className="mt-1 font-sp-display text-3xl font-bold sm:text-4xl">
             A Longtime Favorite for Local Pet Owners
@@ -247,12 +302,14 @@ export default function HomePage() {
 
       {/* FAQ */}
       <section className="mx-auto max-w-6xl px-4 py-16">
-        <FaqBlock items={homeFaqs} />
+        <FaqBlock items={homeFaqs} rule />
       </section>
 
       {/* Final CTA */}
-      <section className="bg-sp-cream-deep">
-        <div className="mx-auto flex max-w-3xl flex-col items-center gap-4 px-4 py-16 text-center">
+      <section className="relative overflow-clip bg-sp-cream-deep">
+        <PawIcon className="pointer-events-none absolute -right-10 -top-8 h-56 w-56 rotate-12 text-sp-purple/[0.12]" />
+        <PawIcon className="pointer-events-none absolute -bottom-12 -left-8 h-48 w-48 -rotate-12 text-sp-purple/[0.12]" />
+        <div className="reveal relative mx-auto flex max-w-3xl flex-col items-center gap-4 px-4 py-16 text-center">
           <h2 className="font-sp-display text-3xl font-bold text-sp-ink sm:text-4xl">Ready to Schedule Your Pet&apos;s Groom?</h2>
           <p className="max-w-xl text-sp-ink-soft">
             Call Sittin&apos; Pretty today to schedule dog or cat grooming at our Funkstown salon.

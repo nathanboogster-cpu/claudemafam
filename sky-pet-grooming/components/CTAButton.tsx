@@ -16,7 +16,7 @@ const variantClasses: Record<Variant, string> = {
 };
 
 const baseClasses =
-  "inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-base font-bold transition-colors min-h-[48px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2";
+  "inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-base font-bold transition duration-200 motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0 min-h-[48px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2";
 
 // Book Online opens the owner's MoeGo page in a new tab. It is the primary
 // action everywhere; Call sits beside it as the secondary one.

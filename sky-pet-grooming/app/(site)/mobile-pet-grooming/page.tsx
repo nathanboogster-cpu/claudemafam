@@ -59,7 +59,7 @@ export default function MobileGroomingPage() {
 
       <section className="bg-sky">
         <div className="mx-auto max-w-6xl px-4 py-16">
-          <div className="text-center">
+          <div className="reveal text-center">
             <Eyebrow>What We Offer</Eyebrow>
             <h2 className="mt-1 font-display text-3xl font-extrabold text-ink sm:text-4xl">Our Grooming Services</h2>
             <p className="mx-auto mt-3 max-w-2xl text-ink-soft">Pick any of these on our booking page.</p>
@@ -71,7 +71,7 @@ export default function MobileGroomingPage() {
       </section>
 
       <section className="mx-auto max-w-3xl px-4 py-16">
-        <div className="text-center">
+        <div className="reveal text-center">
           <Eyebrow>Prices</Eyebrow>
           <h2 className="mt-1 font-display text-3xl font-extrabold text-ink sm:text-4xl">Prices at a Glance</h2>
           <p className="mx-auto mt-3 max-w-2xl text-ink-soft">
@@ -91,7 +91,7 @@ export default function MobileGroomingPage() {
           <h2 className="mt-1 font-display text-3xl font-extrabold text-ink">A Salon on Wheels</h2>
           <ul className="mt-5 space-y-3">
             {vanFeatures.map((f) => (
-              <li key={f} className="flex items-start gap-3 text-ink-soft">
+              <li key={f} className="reveal flex items-start gap-3 text-ink-soft">
                 <CheckIcon className="mt-0.5 h-5 w-5 shrink-0 text-accent" />
                 {f}
               </li>
@@ -110,7 +110,7 @@ export default function MobileGroomingPage() {
           <p className="mt-4 text-ink-soft">The more we know, the better we can plan your pet&rsquo;s groom:</p>
           <ul className="mt-3 space-y-3">
             {bookingChecklist.map((item) => (
-              <li key={item} className="flex items-start gap-3 text-ink-soft">
+              <li key={item} className="reveal flex items-start gap-3 text-ink-soft">
                 <CheckIcon className="mt-0.5 h-5 w-5 shrink-0 text-accent" />
                 {item}
               </li>
@@ -126,7 +126,7 @@ export default function MobileGroomingPage() {
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-16">
-        <div className="text-center">
+        <div className="reveal text-center">
           <Eyebrow>Cats Too</Eyebrow>
           <h2 className="mt-1 font-display text-3xl font-extrabold text-ink sm:text-4xl">Mobile Cat Grooming</h2>
           <p className="mx-auto mt-3 max-w-2xl text-ink-soft">

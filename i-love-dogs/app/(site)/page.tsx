@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { business, faqs, people, PATHS, SITE_URL, teamPhotos } from "@/lib/site-data";
+import { business, faqs, groomedPhotos, people, PATHS, SITE_URL, teamPhotos } from "@/lib/site-data";
 import { pageMetadata } from "@/lib/metadata";
 import { CallButton } from "@/components/CTAButton";
 import { TrustBar } from "@/components/TrustBar";
 import { ServiceCard } from "@/components/ServiceCard";
-import { DogIcon, TruckIcon, HeartIcon, CheckIcon } from "@/components/icons";
+import { DogIcon, TruckIcon, HeartIcon, CheckIcon, PawIcon } from "@/components/icons";
 import { JsonLd, breadcrumbSchema } from "@/lib/schema";
 import { ServiceAreaSection } from "@/components/ServiceAreaSection";
 import { FaqBlock } from "@/components/FaqBlock";
@@ -15,6 +15,8 @@ import { WhyChooseUs } from "@/components/WhyChooseUs";
 import { BottomCta } from "@/components/BottomCta";
 import { Photo } from "@/components/Photo";
 import { RecentWork } from "@/components/RecentWork";
+import { PhotoMarquee } from "@/components/PhotoMarquee";
+import { PlayClip } from "@/components/PlayClip";
 
 export const metadata = pageMetadata({
   title: "Dog Grooming in Bryn Mawr, PA | I Love Dogs Pet Grooming",
@@ -32,8 +34,10 @@ export default function HomePage() {
   return (
     <div>
       <JsonLd data={breadcrumbSchema([{ name: "Home", url: `${SITE_URL}/` }])} />
-      <section className="bg-gradient-to-b from-cream-deep to-cream">
-        <div className="mx-auto grid max-w-6xl gap-10 px-4 py-10 md:grid-cols-2 md:items-center md:py-20">
+      <section className="relative overflow-hidden bg-gradient-to-b from-cream-deep to-cream">
+        <PawIcon className="pointer-events-none absolute -left-12 bottom-6 h-56 w-56 -rotate-12 text-brand/[0.06]" />
+        <PawIcon className="pointer-events-none absolute left-[44%] top-8 hidden h-20 w-20 rotate-12 text-brand/[0.07] md:block" />
+        <div className="relative mx-auto grid max-w-6xl gap-10 px-4 py-10 md:grid-cols-2 md:items-center md:py-20">
           <div>
             <Eyebrow>Family-owned on the Main Line</Eyebrow>
             <h1 className="mt-2 font-display text-3xl font-bold leading-tight text-ink sm:text-4xl md:text-5xl">
@@ -59,13 +63,19 @@ export default function HomePage() {
             <TrustBar className="mt-6" />
           </div>
           <div className="space-y-4">
-            <Photo
-              photo={teamPhotos.theresaHug}
-              aspect="square"
-              position="top"
-              preload
-              caption="Theresa Pelletier has over 50 years of experience caring for dogs."
-            />
+            <div className="relative">
+              <Photo
+                photo={teamPhotos.theresaHug}
+                aspect="square"
+                position="top"
+                preload
+                caption="Theresa Pelletier has over 50 years of experience caring for dogs."
+              />
+              <p className="float absolute -left-2 -top-3 rounded-2xl border border-border bg-white px-4 py-2 shadow-lg md:-left-5">
+                <span className="block text-[11px] font-semibold uppercase tracking-wider text-ink-soft">Packages from</span>
+                <span className="block font-display text-2xl font-bold leading-tight text-brand">$75</span>
+              </p>
+            </div>
             <div className="rounded-2xl border border-border bg-white p-5 shadow-sm">
               <Eyebrow>Starting Prices</Eyebrow>
               <ul className="mt-2 divide-y divide-border">
@@ -90,17 +100,19 @@ export default function HomePage() {
         </div>
       </section>
 
+      <PhotoMarquee photos={groomedPhotos} className="pb-10 md:pb-14" />
+
       <StatBand />
 
       <section className="mx-auto max-w-6xl px-4 py-14">
-        <div className="text-center">
+        <div className="reveal text-center">
           <Eyebrow>Services</Eyebrow>
           <h2 className="mt-1 font-display text-2xl font-bold text-ink sm:text-3xl">Our Services</h2>
         </div>
-        <p className="mx-auto mt-3 max-w-2xl text-center text-ink-soft">
+        <p className="reveal mx-auto mt-3 max-w-2xl text-center text-ink-soft">
           Three grooming packages with starting prices up front, and pickup and delivery when you can&rsquo;t drop off.
         </p>
-        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="stagger mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           <ServiceCard
             title="Dog Grooming Packages"
             description="Bath & Pamper, The Works and Full Spa Day: from a gentle bath and nail trim to a full haircut and skin and coat treatment."
@@ -130,7 +142,7 @@ export default function HomePage() {
 
       <section className="bg-white border-y border-border">
         <div className="mx-auto max-w-6xl px-4 py-14 grid gap-10 md:grid-cols-2 md:items-center">
-          <div>
+          <div className="reveal">
             <Eyebrow>Meet the Family</Eyebrow>
             <h2 className="mt-1 font-display text-2xl font-bold text-ink sm:text-3xl">
               Family-Owned, With Decades of Experience
@@ -166,7 +178,7 @@ export default function HomePage() {
 
       <section className="bg-white border-y border-border">
         <div className="mx-auto max-w-6xl px-4 py-14">
-          <WhyChooseUs />
+          <WhyChooseUs media={<PlayClip />} />
         </div>
       </section>
 

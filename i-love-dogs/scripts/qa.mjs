@@ -86,6 +86,16 @@ async function loadAllImages(page) {
   await page.waitForFunction(() => [...document.images].every((i) => i.complete && i.naturalWidth > 0), null, { timeout: 15000 });
 }
 
+// Full-page screenshots don't scroll, so anything that fades in as it enters
+// the viewport (.reveal in globals.css) would be saved blank. Take them with
+// "reduce motion" on, where everything is simply visible, then switch motion
+// back on so every check still runs against the animated page.
+async function fullPageShot(page, path) {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.screenshot({ path, fullPage: true });
+  await page.emulateMedia({ reducedMotion: null });
+}
+
 // Mobile emulation widens the layout viewport (innerWidth) to fit over-wide
 // content, which would hide the overflow being tested. Width checks below use
 // documentElement.clientWidth, the real screen width.
@@ -153,7 +163,7 @@ for (const p of ALL) {
   await loadAllImages(page);
   if (p === "/") homeJs = jsBytes;
   const name = p === "/" ? "home" : p.replace(/\//g, "").replace(".html", "");
-  await page.screenshot({ path: `qa/mobile-${name}.png`, fullPage: true });
+  await fullPageShot(page, `qa/mobile-${name}.png`);
 
   const info = await page.evaluate(() => {
     const vis = (el) => {
@@ -342,7 +352,7 @@ for (const p of ALL) {
       check("5-mobile", d.headerCall, `${p} header call button missing on desktop`);
       if (p === "/") {
         await loadAllImages(pg);
-        await pg.screenshot({ path: "qa/desktop-home.png", fullPage: true });
+        await fullPageShot(pg, "qa/desktop-home.png");
       }
     }
     await pg.close();

@@ -11,7 +11,7 @@ export function PriceList({ service, className = "" }: { service?: ServiceKey; c
     { label: "Travel fee", amount: fees.travel },
   ];
   return (
-    <dl className={`divide-y divide-border rounded-2xl border border-border bg-white ${className}`}>
+    <dl className={`reveal divide-y divide-border rounded-2xl border border-border bg-white ${className}`}>
       {all.map((r) => (
         <div key={r.label} className="flex items-baseline justify-between gap-4 px-4 py-3">
           <dt className="text-ink-soft">{r.label}</dt>
