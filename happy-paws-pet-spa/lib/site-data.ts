@@ -48,8 +48,11 @@ export const business = {
   phoneDisplay: "(863) 644-4223",
   phoneE164: "+18636444223",
   phoneHref: "tel:+18636444223",
-  // Laura books by call or text, so "Text us" opens a text to the same number.
-  smsHref: "sms:+18636444223",
+  // The main line is a landline and cannot receive texts, so every "Text us"
+  // link and button opens a text to the salon's text number instead.
+  textDisplay: "(863) 393-6530",
+  textE164: "+18633936530",
+  smsHref: "sms:+18633936530",
   email: "info@happypawsspa.com",
   emailHref: "mailto:info@happypawsspa.com",
   addressLine1: "5131 Florida Ave S #6",
@@ -130,7 +133,7 @@ export const dogPriceGroups: PriceGroup[] = [
     includes:
       "Bath and brush-out, full-body haircut and styling, ear cleaning, nail trim, gland expression and paw pad trim.",
     rows: [
-      { label: "Small", examples: "Shih Tzu, Maltese, Yorkie", price: "$70+", from: 70 },
+      { label: "Small", examples: "Shih Tzu, Maltese, Yorkie", price: "$80+", from: 80 },
       { label: "Medium", examples: "Cocker Spaniel, Border Collie", price: "$80–90", from: 80 },
       { label: "Large", examples: "Labrador Retriever, hounds", price: "$100+", from: 100 },
       { label: "Extra large", examples: "Husky, German Shepherd", price: "$120+", from: 120, note: "depending on coat length" },
@@ -239,23 +242,23 @@ export const services: Service[] = [
     h1: "Dog Grooming in Lakeland, FL",
     metaTitle: "Dog Grooming in Lakeland, FL",
     metaDescription:
-      "Full dog grooming in Lakeland, FL: bath, haircut, nails, ears and glands in one visit. Small dogs from $70. 4.6 stars on Google. Call (863) 644-4223.",
+      "Full dog grooming in Lakeland, FL: bath, haircut, nails, ears and glands in one visit. Small dogs from $80. 4.6 stars on Google. Call (863) 644-4223.",
     heroSub: "One visit, everything done: bath, haircut, nails, ears and glands. Call or text to book.",
     quickQuestion: "How much is a full dog groom in Lakeland?",
     quickAnswer:
-      "At Happy Paws Pet Spa a full groom starts at $70 for small dogs, $80–90 for medium dogs, $100 for large dogs and $120 for extra large dogs. It covers the bath, haircut, ear cleaning, nail trim, gland expression and paw pad trim. The final price is confirmed when we see your dog.",
+      "At Happy Paws Pet Spa a full groom starts at $80 for small dogs, $80–90 for medium dogs, $100 for large dogs and $120 for extra large dogs. It covers the bath, haircut, ear cleaning, nail trim, gland expression and paw pad trim. The final price is confirmed when we see your dog.",
     card: {
       title: "Full Dog Groom",
       text: "Bath, brush, haircut and styling, ear cleaning, nail trim, gland expression and paw pad trim.",
       linkLabel: "See dog grooming details",
-      from: "From $70",
+      from: "From $80",
     },
     heroPhoto: "yorkie-cut-pink-bow",
     sidePhotos: ["shih-tzu-daisy-bandana", "groomer-golden-retriever", "westie-smiling-bandana"],
     reviewTopic: "dog",
     schemaDescription:
       "Full dog grooming at a salon in south Lakeland, FL: bath and brush-out, breed haircut and styling, ear cleaning, nail trim, gland expression and paw pad trim in one visit.",
-    offerFrom: 70,
+    offerFrom: 80,
     sections: [
       {
         kind: "includes",
@@ -276,7 +279,7 @@ export const services: Service[] = [
         kind: "prices",
         h2: "Prices for dog grooming",
         rows: [
-          { label: "Small dogs", examples: "Shih Tzu, Maltese, Yorkie", price: "$70+", from: 70 },
+          { label: "Small dogs", examples: "Shih Tzu, Maltese, Yorkie", price: "$80+", from: 80 },
           { label: "Medium dogs", examples: "Cocker Spaniel, Border Collie", price: "$80–90", from: 80 },
           { label: "Large dogs", examples: "Labrador Retriever, hounds", price: "$100+", from: 100 },
           { label: "Extra large dogs", examples: "Husky, German Shepherd", price: "$120+", from: 120, note: "depending on coat length" },
@@ -347,7 +350,7 @@ export const services: Service[] = [
       "Plenty of groomers won't take cats. We do: baths, lion cuts and full haircuts for long and short-haired cats.",
     quickQuestion: "Who grooms cats in Lakeland, FL?",
     quickAnswer:
-      "Happy Paws Pet Spa on South Florida Avenue grooms cats as well as dogs. A cat bath is $60 for any breed, a full haircut such as a lion cut starts at $110, and nail caps are $25. Haircut prices depend on matting and temperament. Call or text (863) 644-4223 to book.",
+      "Happy Paws Pet Spa on South Florida Avenue grooms cats as well as dogs. A cat bath is $60 for any breed, a full haircut such as a lion cut starts at $110, and nail caps are $25. Haircut prices depend on matting and temperament. Call (863) 644-4223 or text (863) 393-6530 to book.",
     card: {
       title: "Cat Grooming",
       text: "Baths, lion cuts and full haircuts for long and short-haired cats.",
@@ -516,7 +519,7 @@ export const services: Service[] = [
       },
       {
         question: "How much does a puppy groom cost?",
-        answer: "It depends on your puppy's breed and size. Call or text (863) 644-4223 and we'll give you a quote.",
+        answer: "It depends on your puppy's breed and size. Call (863) 644-4223 or text (863) 393-6530 and we'll give you a quote.",
       },
     ],
   },
@@ -568,7 +571,7 @@ export const serviceAreas: ServiceArea[] = [
     h1: "Dog Grooming Near Bartow, FL",
     metaTitle: "Dog Grooming Near Bartow, FL",
     metaDescription:
-      "Bartow dog and cat grooming at our south Lakeland salon on South Florida Ave. Full grooms from $70, 4.6 stars on Google. Call (863) 644-4223.",
+      "Bartow dog and cat grooming at our south Lakeland salon on South Florida Ave. Full grooms from $80, 4.6 stars on Google. Call (863) 644-4223.",
     intro:
       "Bartow doesn't have to mean a long drive for a good groom. Our salon is on South Florida Avenue in south Lakeland, the side of town that faces Bartow, so you don't have to cross the city to reach us.",
     gettingHere: [
@@ -578,7 +581,7 @@ export const serviceAreas: ServiceArea[] = [
     focus: {
       h2: "What Bartow owners book",
       paragraphs: [
-        "A full dog groom covers the bath, haircut, nails, ears and glands in one visit, from $70 for small dogs. We also groom cats, and doodles and poodles that need extra brushing time.",
+        "A full dog groom covers the bath, haircut, nails, ears and glands in one visit, from $80 for small dogs. We also groom cats, and doodles and poodles that need extra brushing time.",
       ],
       links: [
         { label: "Full dog grooming", href: servicePath("dog-grooming") },
@@ -594,7 +597,7 @@ export const serviceAreas: ServiceArea[] = [
       },
       {
         question: "Can I drop off on my way to work in Bartow?",
-        answer: "We open at 8am Tuesday to Saturday. Call or text (863) 644-4223 to set a drop-off time.",
+        answer: "We open at 8am Tuesday to Saturday. Call (863) 644-4223 or text (863) 393-6530 to set a drop-off time.",
       },
     ],
     nearby: ["mulberry-fl", "winter-haven-fl", "auburndale-fl"],
@@ -634,7 +637,7 @@ export const serviceAreas: ServiceArea[] = [
       },
       {
         question: "How do I book from Auburndale?",
-        answer: "Call or text (863) 644-4223. We're open Tuesday to Saturday, 8am–5pm.",
+        answer: "Call (863) 644-4223 or text (863) 393-6530. We're open Tuesday to Saturday, 8am–5pm.",
       },
     ],
     nearby: ["winter-haven-fl", "bartow-fl"],
@@ -650,7 +653,7 @@ export const serviceAreas: ServiceArea[] = [
     h1: "Dog Grooming Near Mulberry, FL",
     metaTitle: "Dog Grooming Near Mulberry, FL",
     metaDescription:
-      "Mulberry dog grooming at our south Lakeland salon, straight up South Florida Ave (SR 37). Full grooms from $70. 4.6 stars. Call (863) 644-4223.",
+      "Mulberry dog grooming at our south Lakeland salon, straight up South Florida Ave (SR 37). Full grooms from $80. 4.6 stars. Call (863) 644-4223.",
     intro:
       "Our salon sits on South Florida Avenue in south Lakeland. That's State Road 37, the same road that runs through Mulberry, so the drive is one road north.",
     gettingHere: [
@@ -710,7 +713,7 @@ export const serviceAreas: ServiceArea[] = [
     faqs: [
       {
         question: "How do I book from Winter Haven?",
-        answer: "Call or text (863) 644-4223 with your pet's breed, size and what you'd like done.",
+        answer: "Call (863) 644-4223 or text (863) 393-6530 with your pet's breed, size and what you'd like done.",
       },
       {
         question: "How often should I bring my doodle in?",
@@ -730,7 +733,7 @@ export const serviceAreas: ServiceArea[] = [
     h1: "Dog Grooming Near Plant City, FL",
     metaTitle: "Dog Grooming Near Plant City, FL",
     metaDescription:
-      "Plant City dog and cat grooming at our south Lakeland salon on South Florida Ave. Full grooms from $70. 4.6 stars on Google. Call (863) 644-4223.",
+      "Plant City dog and cat grooming at our south Lakeland salon on South Florida Ave. Full grooms from $80. 4.6 stars on Google. Call (863) 644-4223.",
     intro:
       "From Plant City, our salon is east of you, across the Polk County line in south Lakeland.",
     gettingHere: [
@@ -740,7 +743,7 @@ export const serviceAreas: ServiceArea[] = [
     focus: {
       h2: "Small-breed cuts and tidy-ups",
       paragraphs: [
-        "We groom a lot of small breeds: Shih Tzus, Yorkies, Maltese and more. A full groom for a small dog starts at $70. If the body coat is fine and you only want the face, feet and tail tidied, that trim starts at $75 for small dogs and includes the bath and brush.",
+        "We groom a lot of small breeds: Shih Tzus, Yorkies, Maltese and more. A full groom for a small dog starts at $80. If the body coat is fine and you only want the face, feet and tail tidied, that trim starts at $75 for small dogs and includes the bath and brush.",
       ],
       links: [
         { label: "Dog grooming", href: servicePath("dog-grooming") },
@@ -772,7 +775,7 @@ export const homeFaqs: Faq[] = [
   {
     question: "How much does a dog groom cost?",
     answer:
-      "A full groom starts at $70 for small dogs, $80–90 for medium dogs, $100 and up for large dogs and $130 and up for doodles and poodles. The final price depends on breed, coat and behavior, and we confirm it when we see your dog.",
+      "A full groom starts at $80 for small dogs, $80–90 for medium dogs, $100 and up for large dogs and $130 and up for doodles and poodles. The final price depends on breed, coat and behavior, and we confirm it when we see your dog.",
   },
   {
     question: "Do you groom cats?",
@@ -786,7 +789,7 @@ export const homeFaqs: Faq[] = [
   },
   {
     question: "How do I book?",
-    answer: "Call or text (863) 644-4223. We're open Tuesday to Saturday, 8am–5pm.",
+    answer: "Call (863) 644-4223 or text (863) 393-6530. We're open Tuesday to Saturday, 8am–5pm.",
   },
 ];
 
@@ -819,7 +822,7 @@ export const faqGroups = [
 export const bookingSteps = [
   {
     title: "Call or text",
-    text: "Call or text (863) 644-4223. Tell us your pet's breed, size and what they need.",
+    text: "Call (863) 644-4223 or text (863) 393-6530. Tell us your pet's breed, size and what they need.",
   },
   { title: "Drop off", text: "Drop off at 5131 Florida Ave S, Suite 6, in south Lakeland." },
   { title: "Pick up", text: "We'll let you know when your pet is ready. Pick up a clean, comfortable pet." },

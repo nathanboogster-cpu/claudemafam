@@ -23,7 +23,7 @@ export const metadata = pageMetadata({
   title: "Dog & Cat Grooming in Lakeland, FL | Happy Paws Pet Spa",
   exactTitle: true,
   description:
-    "Dog and cat grooming salon on South Florida Ave in Lakeland, FL. Full grooms from $70, cat lion cuts, doodles and puppies. Call or text (863) 644-4223.",
+    "Dog and cat grooming salon on South Florida Ave in Lakeland, FL. Full grooms from $80, cat lion cuts, doodles and puppies. Call (863) 644-4223.",
   path: PATHS.home,
 });
 
@@ -34,7 +34,7 @@ const reasons = [
   { title: "Everything in one visit", text: "Bath, haircut, nails, ears, glands and paw pads are all part of a full groom. No separate trips." },
   { title: "Dogs and cats", text: "Small dogs, big dogs, doodles, poodles, puppies, and cats, including lion cuts and nail caps." },
   { title: "Prices you can see first", text: "Starting prices for every size are on this site. We confirm the exact price when we see your pet." },
-  { title: "Easy to book", text: "Call or text one number. Tell us the breed, the size and what they need." },
+  { title: "Easy to book", text: "Call the salon or send us a text. Tell us the breed, the size and what they need." },
 ];
 
 export default function HomePage() {
@@ -69,7 +69,7 @@ export default function HomePage() {
           <div className="relative mx-auto w-full max-w-md lg:max-w-none">
             <div className="grid grid-cols-5 gap-3 sm:gap-4">
               <div className="col-span-3">
-                <Pic slug="white-doodle-teddy-bear-cut" aspect="tall" eager sizes="(max-width: 1024px) 60vw, 30vw" className="shadow-xl shadow-navy/15" />
+                <Pic slug="westie-smiling-bandana" aspect="tall" eager sizes="(max-width: 1024px) 60vw, 30vw" className="shadow-xl shadow-navy/15" />
               </div>
               <div className="col-span-2 flex flex-col gap-3 pt-8 sm:gap-4">
                 <Pic slug="yorkie-cut-pink-bow" aspect="square" sizes="(max-width: 1024px) 40vw, 20vw" className="shadow-lg shadow-navy/10" />
@@ -78,7 +78,7 @@ export default function HomePage() {
             </div>
             <div className="animate-float absolute -bottom-4 left-3 rounded-2xl bg-paper px-4 py-3 shadow-xl shadow-navy/15 [--tilt:-3deg] sm:left-6">
               <p className="text-xs font-bold uppercase tracking-wider text-ink-soft">Full groom from</p>
-              <p className="font-display text-3xl font-bold text-denim">$70</p>
+              <p className="font-display text-3xl font-bold text-denim">$80</p>
             </div>
           </div>
         </div>
@@ -86,7 +86,7 @@ export default function HomePage() {
 
       <PhotoMarquee
         slugs={[
-          "westie-smiling-bandana",
+          "white-doodle-teddy-bear-cut",
           "apricot-doodle-round-face",
           "long-haired-cat-after-groom",
           "pomeranian-teddy-bear-trim",
@@ -103,7 +103,7 @@ export default function HomePage() {
       <section className={`${container} py-14 sm:py-16`}>
         <QuickAnswer
           question="Where can I get my dog or cat groomed in Lakeland, FL?"
-          answer={`${business.name} is a grooming salon at ${business.addressSpoken}, on South Florida Avenue in south Lakeland. We groom dogs of every size, doodles, puppies and cats. A full dog groom starts at $70, and we're open ${business.hoursLong}. To book, call or text ${business.phoneDisplay}.`}
+          answer={`${business.name} is a grooming salon at ${business.addressSpoken}, on South Florida Avenue in south Lakeland. We groom dogs of every size, doodles, puppies and cats. A full dog groom starts at $80, and we're open ${business.hoursLong}. To book, call ${business.phoneDisplay} or text ${business.textDisplay}.`}
         />
       </section>
 
@@ -216,11 +216,11 @@ export default function HomePage() {
             <SectionHeading
               eyebrow="Prices at a glance"
               title="What a full dog groom costs"
-              intro="A full groom is the bath, the haircut and all the small jobs in one price. It starts at $70 for small dogs and goes up with size and coat."
+              intro="A full groom is the bath, the haircut and all the small jobs in one price. It starts at $80 for small dogs and goes up with size and coat."
             />
             <ul className="mt-6 space-y-2 text-ink-soft">
               <li>
-                <Link href={servicePath("dog-grooming")} className={link}>Dog grooming</Link>: small dogs from $70, large dogs from $100.
+                <Link href={servicePath("dog-grooming")} className={link}>Dog grooming</Link>: small dogs from $80, large dogs from $100.
               </li>
               <li>
                 <Link href={servicePath("doodle-poodle-grooming")} className={link}>Doodle and poodle grooming</Link>: from $130.

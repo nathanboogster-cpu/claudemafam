@@ -13,7 +13,7 @@ export const metadata = pageMetadata({
   title: "Contact Happy Paws Pet Spa | Lakeland, FL Groomer",
   exactTitle: true,
   description:
-    "Call or text (863) 644-4223 to book dog or cat grooming. Happy Paws Pet Spa, 5131 Florida Ave S #6, Lakeland, FL 33813. Open Tue–Sat 8am–5pm.",
+    "Call (863) 644-4223 or text (863) 393-6530 to book dog or cat grooming. Happy Paws Pet Spa, 5131 Florida Ave S #6, Lakeland, FL 33813. Open Tue–Sat 8am–5pm.",
   path: PATHS.contact,
 });
 
@@ -56,7 +56,8 @@ export default function ContactPage() {
               <span className={icon}><ChatIcon /></span>
               <div>
                 <h3 className="font-sans text-base font-bold text-ink">Text</h3>
-                <TextLink location="contact_details" className={`${link} text-lg`}>Text {business.phoneDisplay}</TextLink>
+                <TextLink location="contact_details" className={`${link} text-lg`}>Text {business.textDisplay}</TextLink>
+                <p className="mt-1 text-sm text-ink-soft">Our main line is a landline and can&apos;t receive texts, so please text this number.</p>
               </div>
             </li>
             <li className={row}>

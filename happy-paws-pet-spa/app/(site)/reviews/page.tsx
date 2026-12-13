@@ -87,7 +87,7 @@ export default function ReviewsPage() {
 
       <PhotoMarquee slugs={["yorkie-cut-pink-bow", "white-persian-cat-groomed", "tuxedo-cat-dragon-cut", "white-doodle-teddy-bear-cut", "westie-smiling-bandana", "long-haired-cat-after-groom", "pomeranian-mix-flag-bandana", "apricot-poodle-mix-bow-tie"]} />
 
-      <ClosingBand title="See for yourself" text={`Book a groom and judge the result. Call or text ${business.phoneDisplay}.`} location="reviews_closing" />
+      <ClosingBand title="See for yourself" text={`Book a groom and judge the result. Call ${business.phoneDisplay} or text ${business.textDisplay}.`} location="reviews_closing" />
     </>
   );
 }

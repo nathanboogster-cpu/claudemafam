@@ -68,7 +68,7 @@ export default async function AreaPage({ params }: Props) {
             question={`Is there a dog and cat groomer near ${area.city}, FL?`}
             answer={`${business.name} is at ${business.addressSpoken} in south Lakeland; ${area.city} is ${area.direction}. ${
               area.driveMinutes ? `It is about ${area.driveMinutes} minutes by car. ` : ""
-            }It is a salon, not a mobile groomer, so owners from ${area.city} drop their pet off and pick up the same day. Full dog grooms start at $70 and cat baths are $60. Call or text ${business.phoneDisplay}.`}
+            }It is a salon, not a mobile groomer, so owners from ${area.city} drop their pet off and pick up the same day. Full dog grooms start at $80 and cat baths are $60. Call ${business.phoneDisplay} or text ${business.textDisplay}.`}
           />
 
           <section>

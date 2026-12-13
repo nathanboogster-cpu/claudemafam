@@ -62,7 +62,7 @@ export default function FaqPage() {
         </p>
       </div>
 
-      <ClosingBand title="Still have a question?" text={`Call or text ${business.phoneDisplay}. We answer ${business.hoursLong}.`} location="faq_closing" />
+      <ClosingBand title="Still have a question?" text={`Call ${business.phoneDisplay} or text ${business.textDisplay}. We answer ${business.hoursLong}.`} location="faq_closing" />
     </>
   );
 }

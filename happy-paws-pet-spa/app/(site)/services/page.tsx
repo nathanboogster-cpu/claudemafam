@@ -46,7 +46,7 @@ export default function ServicesPage() {
       <section className={`${container} py-14 sm:py-16`}>
         <QuickAnswer
           question="What grooming does Happy Paws Pet Spa offer?"
-          answer={`${business.name} in Lakeland, FL grooms dogs and cats. For dogs: full grooms from $70, face, feet and tail trims from $75, and baths from $35, with separate care for doodles, poodles and puppies. For cats: baths at $60 and haircuts, including lion cuts, from $110. Add-ons include nail trims, teeth brushing, de-shedding and a NAGAYU CO2 spa bath.`}
+          answer={`${business.name} in Lakeland, FL grooms dogs and cats. For dogs: full grooms from $80, face, feet and tail trims from $75, and baths from $35, with separate care for doodles, poodles and puppies. For cats: baths at $60 and haircuts, including lion cuts, from $110. Add-ons include nail trims, teeth brushing, de-shedding and a NAGAYU CO2 spa bath.`}
         />
       </section>
 

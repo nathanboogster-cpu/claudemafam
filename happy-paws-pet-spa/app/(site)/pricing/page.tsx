@@ -3,6 +3,7 @@ import { pageMetadata } from "@/lib/metadata";
 import { JsonLd, pricingSchema } from "@/lib/schema";
 import { PATHS, business, catPrices, dogPriceGroups, extras, generalFaqs, homeFaqs, priceNote, servicePath } from "@/lib/site-data";
 import { ClosingBand } from "@/components/ClosingBand";
+import { TextLink } from "@/components/Cta";
 import { FaqBlock } from "@/components/FaqBlock";
 import { MatScale } from "@/components/MatScale";
 import { PageHero } from "@/components/PageHero";
@@ -16,7 +17,7 @@ import { SectionHeading } from "@/components/SectionHeading";
 export const metadata = pageMetadata({
   title: "Dog & Cat Grooming Prices in Lakeland, FL",
   description:
-    "Grooming prices at Happy Paws Pet Spa in Lakeland, FL: full dog grooms from $70, baths from $35, doodles from $130, cat baths $60. Call (863) 644-4223.",
+    "Grooming prices at Happy Paws Pet Spa in Lakeland, FL: full dog grooms from $80, baths from $35, doodles from $130, cat baths $60. Call (863) 644-4223.",
   path: PATHS.pricing,
 });
 
@@ -52,7 +53,7 @@ export default function PricingPage() {
       <section className={`${container} py-12 sm:py-14`}>
         <QuickAnswer
           question="How much does grooming cost at Happy Paws Pet Spa?"
-          answer="A full dog groom starts at $70 for small dogs, $80–90 for medium dogs, $100 for large dogs, $120 for extra large dogs and $130 for doodles. A bath without a haircut starts at $35. Cat baths are $60 and cat haircuts start at $110. Prices depend on breed, behavior and coat condition."
+          answer="A full dog groom starts at $80 for small dogs, $80–90 for medium dogs, $100 for large dogs, $120 for extra large dogs and $130 for doodles. A bath without a haircut starts at $35. Cat baths are $60 and cat haircuts start at $110. Prices depend on breed, behavior and coat condition."
         />
       </section>
 
@@ -117,10 +118,12 @@ export default function PricingPage() {
           </div>
         </div>
         <p className="reveal mt-10 rounded-3xl border-2 border-dashed border-denim/30 bg-sky p-6 text-lg text-ink">
-          <strong>How to read these prices.</strong> {priceNote} Call or text{" "}
+          <strong>How to read these prices.</strong> {priceNote} Call{" "}
           <a href={business.phoneHref} data-track="hp_call_click" data-loc="pricing_note" className={link}>
             {business.phoneDisplay}
           </a>{" "}
+          or text{" "}
+          <TextLink location="pricing_note" className={link}>{business.textDisplay}</TextLink>{" "}
           with the breed and size and we&apos;ll tell you where your pet is likely to land.
         </p>
       </section>
