@@ -47,7 +47,7 @@ const driftPhotos = [
   "apricot-doodle-bandana",
   "black-and-white-shih-tzu",
   "white-dog-puppy-cut",
-  "apricot-doodle-standing",
+  "smiling-pit-bull-mix",
   "fluffy-pomeranian",
   "gray-and-white-shaggy-dog",
   "white-fluffy-dog-in-van",
