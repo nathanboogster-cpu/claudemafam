@@ -10,9 +10,12 @@
 
 // Production domain is owner-supplied and served on www. Canonicals, og:url,
 // schema, the sitemap and robots.txt must all name that host, so a bare
-// ilovedogsgrooming.si value is normalized to www here.
-const RAW_SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.ilovedogsgrooming.si").replace(/\/+$/, "");
-export const SITE_URL = RAW_SITE_URL.replace(/^https?:\/\/ilovedogsgrooming\.si$/i, "https://www.ilovedogsgrooming.si");
+// ilovedogsgrooming.com value is normalized to www here.
+// 2026-12-13: moved from www.ilovedogsgrooming.si to the client's established
+// domain www.ilovedogsgrooming.com (owner-approved). The .si domains redirect
+// to the same path on .com at the Vercel domain level.
+const RAW_SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.ilovedogsgrooming.com").replace(/\/+$/, "");
+export const SITE_URL = RAW_SITE_URL.replace(/^https?:\/\/ilovedogsgrooming\.com$/i, "https://www.ilovedogsgrooming.com");
 
 export const business = {
   name: "I Love Dogs Pet Grooming",

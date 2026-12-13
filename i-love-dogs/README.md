@@ -11,10 +11,12 @@ standalone app** with its own Vercel project and domain.
 
 1. In Vercel (Tongfluence team), create a **new project** from this repository.
 2. Set **Root Directory** to `i-love-dogs`. Framework preset: Next.js.
-3. Attach `www.ilovedogsgrooming.si`, with the bare domain redirecting to www
-   (done 2026-12-01; DNS at Hostinger: A `@` and CNAME `www` per Vercel).
+3. Production domain: `www.ilovedogsgrooming.com`, bare domain redirecting to www
+   (moved 2026-12-13 from `www.ilovedogsgrooming.si`; DNS for the .com is at
+   Squarespace Domains / Google Cloud DNS: A `@` 216.198.79.1, CNAME `www`
+   per Vercel). Both .si hosts redirect to the same path on the .com.
 4. `NEXT_PUBLIC_SITE_URL` is optional: canonicals, schema, the sitemap and
-   robots.txt already default to `https://www.ilovedogsgrooming.si`.
+   robots.txt already default to `https://www.ilovedogsgrooming.com`.
 5. Optional, for the click report: add the Upstash for Redis integration
    (Storage tab) and set `ANALYTICS_REPORT_SECRET`, then open
    `/analytics-report?key=<secret>`. Without them, tracking is a no-op.
@@ -121,6 +123,6 @@ preventing mats at home is fine. `npm run qa` fails on that wording.
 4. Reviews the owner is happy to quote, for a Reviews page.
 5. The old domain `ilovedogspetgrooming.com`: recommended 301 of the whole
    domain to the new site at launch.
-6. Production domain is `www.ilovedogsgrooming.si` (bought at Hostinger,
-   attached 2026-12-01). The client's Squarespace site stays on
-   `ilovedogsgrooming.com`.
+6. Production domain is `www.ilovedogsgrooming.com` since 2026-12-13 (it
+   replaced the client's old one-page Squarespace site). The interim domain
+   `www.ilovedogsgrooming.si` (Hostinger, 2026-12-01) now only redirects.
