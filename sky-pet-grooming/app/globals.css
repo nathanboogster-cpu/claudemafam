@@ -54,21 +54,6 @@ body {
   background: var(--color-white);
   color: var(--color-ink);
   font-family: var(--font-sans);
-  /* Playfair's default figures are old-style (a "0" the height of an "o"),
-     which reads badly in step numbers and distances. Use lining figures. */
-  font-variant-numeric: lining-nums;
-}
-
-/* Tailwind's tabular-nums sets font-variant-numeric on its own, which would
-   drop the lining figures again, so keep both wherever it is used. */
-.tabular-nums {
-  font-variant-numeric: lining-nums tabular-nums;
-}
-
-/* Text selection in the van's pink (white on it passes AA). */
-::selection {
-  background: var(--color-accent);
-  color: var(--color-on-accent);
 }
 
 .font-display {
@@ -84,11 +69,6 @@ body {
   background-image: linear-gradient(120deg, #12307a 0%, #1a6fc4 45%, #c40f68 100%);
 }
 
-/* Pink dots in a row: the trail between the numbered steps. */
-.dot-trail {
-  background: radial-gradient(circle, var(--color-accent) 1.5px, transparent 2px) 0 0 / 12px 4px repeat-x;
-}
-
 /* Keep anchored headings clear of the sticky header. */
 [id] {
   scroll-margin-top: 6rem;
@@ -101,115 +81,69 @@ body {
   }
 }
 
+/* Text selection in the van's pink (white on it passes AA). */
+::selection {
+  background: var(--color-accent);
+  color: #fff;
+}
+
 /* ---------------------------------------------------------------------------
-   Motion. Everything below is progressive enhancement: with no support, or
-   with "reduce motion" on, the content is simply there. Nothing is hidden
-   until script runs, so crawlers and screen readers always get the full page.
-   Only opacity and transform are animated, so nothing shifts layout.
+   Motion. All of it is progressive enhancement: with no support, or with
+   "reduce motion" on, the content is simply there. Nothing is hidden until
+   script runs, and only opacity and transforms are animated, so nothing
+   shifts layout. Kept short on purpose: this stylesheet is inlined in every
+   page and scripts/qa.mjs caps it at 40 KB, so one-off sizes and positions
+   for the new blocks are set with inline styles in their components.
    --------------------------------------------------------------------------- */
-
-/* The slogan chip on the hero collage keeps its tilt with or without motion. */
-.float-chip {
-  transform: rotate(var(--tilt, 0deg));
-}
-
-@keyframes float {
-  0%,
-  100% {
-    transform: translateY(0) rotate(var(--tilt, 0deg));
-  }
-  50% {
-    transform: translateY(-10px) rotate(var(--tilt, 0deg));
-  }
-}
-
-/* The photo strip drifts to its far end and back, so it needs no second,
-   hidden copy of the photos to loop. */
-@keyframes drift {
-  to {
-    transform: translateX(min(0px, 100vw - 100%));
-  }
-}
-
 @media (prefers-reduced-motion: no-preference) {
+  /* The slogan chip on the hero collage bobs gently. */
+  @keyframes float {
+    to {
+      translate: 0 -10px;
+    }
+  }
   .float-chip {
-    animation: float 7s ease-in-out infinite;
+    animation: float 3.5s ease-in-out infinite alternate;
+  }
+
+  /* The photo strip drifts to its far end and back, so it needs no second,
+     hidden copy of the photos to loop. It pauses under the pointer. */
+  @keyframes drift {
+    to {
+      translate: min(0px, 100vw - 100%);
+    }
   }
   .photo-drift {
-    animation: drift 80s ease-in-out infinite alternate;
+    animation: drift 60s ease-in-out infinite alternate;
   }
-  /* The strip pauses while someone is looking at it. */
-  .photo-drift:hover,
-  .photo-drift:focus-within {
+  .photo-drift:hover {
     animation-play-state: paused;
   }
 
   @supports (animation-timeline: view()) {
-    @keyframes reveal-up {
-      from {
-        opacity: 0;
-        transform: translateY(28px);
-      }
-      to {
-        opacity: 1;
-        transform: none;
-      }
-    }
-    @keyframes grow-x {
-      from {
-        transform: scaleX(0);
-      }
-      to {
-        transform: scaleX(1);
-      }
-    }
-    @keyframes slide-in-x {
-      from {
-        transform: translateX(-101%);
-      }
-      to {
-        transform: none;
-      }
-    }
-    @keyframes pop {
-      from {
-        opacity: 0;
-        transform: scale(0.6);
-      }
-      to {
-        opacity: 1;
-        transform: none;
-      }
-    }
     /* Headings, cards and list rows rise and fade in as they enter. */
+    @keyframes reveal {
+      from {
+        opacity: 0;
+        translate: 0 28px;
+      }
+    }
     .reveal {
-      animation: reveal-up linear both;
+      animation: reveal linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 55%;
     }
     /* Chart bars grow from the left. */
+    @keyframes grow {
+      from {
+        scale: 0 1;
+      }
+    }
     .grow-x {
-      transform-origin: left center;
-      animation: grow-x linear both;
+      transform-origin: 0;
+      animation: grow linear both;
       animation-timeline: view();
       animation-range: entry 10% cover 32%;
     }
-    /* The dotted trail between the steps rolls out from the first step. */
-    .trail {
-      animation: slide-in-x linear both;
-      animation-timeline: view();
-      animation-range: entry 20% cover 45%;
-    }
-    .pop {
-      animation: pop linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 30%;
-    }
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
   }
 }

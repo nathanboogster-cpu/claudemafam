@@ -77,7 +77,7 @@ export default function HomePage() {
       {/* Hero */}
       <section className="relative overflow-clip bg-sp-cream">
         {/* Faint, decorative paw watermarks behind the hero. */}
-        <PawIcon className="pointer-events-none absolute -left-16 top-10 h-64 w-64 -rotate-12 text-sp-purple/[0.07]" />
+        <PawIcon className="pointer-events-none absolute -left-12 top-6 h-40 w-40 -rotate-12 text-sp-purple/[0.07] sm:-left-16 sm:top-10 sm:h-64 sm:w-64" />
         <PawIcon className="pointer-events-none absolute left-[44%] top-4 hidden h-28 w-28 rotate-12 text-sp-purple/[0.09] lg:block" />
         <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 py-12 lg:grid-cols-2 lg:py-20">
           <div>
@@ -106,7 +106,7 @@ export default function HomePage() {
               className="w-full shadow-xl shadow-sp-purple/20"
               priority
             />
-            <p className="sp-float absolute bottom-4 left-3 flex max-w-[15rem] items-center gap-3 rounded-2xl border border-sp-border bg-white px-4 py-3 shadow-lg shadow-sp-purple/25 [--tilt:-2deg] sm:bottom-8 lg:-left-8">
+            <p className="sp-float absolute bottom-4 left-3 flex max-w-[min(19rem,calc(100%-1.5rem))] items-center gap-3 rounded-2xl border border-sp-border bg-white px-4 py-3 shadow-lg shadow-sp-purple/25 [--tilt:-2deg] sm:bottom-8 lg:-left-8">
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-sp-purple-dark text-white" aria-hidden="true">
                 <HeartIcon className="h-5 w-5" />
               </span>

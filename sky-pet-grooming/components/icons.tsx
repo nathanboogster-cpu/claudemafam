@@ -55,10 +55,11 @@ export function PawIcon({ className = "h-6 w-6" }: { className?: string }) {
   );
 }
 
-// The paw from the logo, filled: only ever a faint, decorative watermark.
-export function PawMark({ className = "h-24 w-24" }: { className?: string }) {
+// The paw from the logo, filled. Decorative only: a faint watermark, or the
+// mark on the slogan chip.
+export function PawMark({ className, style }: { className?: string; style?: React.CSSProperties }) {
   return (
-    <svg viewBox="0 0 64 64" fill="currentColor" className={className} aria-hidden="true" focusable="false">
+    <svg viewBox="0 0 64 64" fill="currentColor" className={className} style={style} aria-hidden="true" focusable="false">
       <ellipse cx="13" cy="27" rx="6.5" ry="9" transform="rotate(-18 13 27)" />
       <ellipse cx="26" cy="15" rx="6.8" ry="9.5" transform="rotate(-6 26 15)" />
       <ellipse cx="40" cy="15" rx="6.8" ry="9.5" transform="rotate(6 40 15)" />

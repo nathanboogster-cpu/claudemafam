@@ -8,10 +8,10 @@ export function PostCard({ post, headingLevel = 3 }: { post: BlogPost; headingLe
   return (
     <Link
       href={blogPostPath(post.slug)}
-      className="group flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-white shadow-sm transition duration-300 hover:border-accent hover:shadow-lg motion-safe:hover:-translate-y-1"
+      className="group flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-white shadow-sm transition hover:border-accent hover:shadow-md"
     >
-      <div className="relative aspect-[16/10] overflow-hidden bg-sky-deep">
-        <Pic slug={post.photo} fill sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-105" />
+      <div className="relative aspect-[16/10] bg-sky-deep">
+        <Pic slug={post.photo} fill sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw" className="object-cover" />
       </div>
       <div className="flex flex-1 flex-col p-5">
         <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-accent-dark">{post.eyebrow}</p>

@@ -45,18 +45,21 @@ export function PlayClip({ className = "" }: { className?: string }) {
     }
   }
 
+  // Sizes and positions are inline styles so this home-page-only block adds
+  // nothing to the stylesheet every page inlines.
   return (
     <figure className={`reveal ${className}`}>
-      <div className="overflow-hidden rounded-3xl border-4 border-white bg-white shadow-xl shadow-brand/15 sm:-rotate-2">
+      <div className="overflow-hidden rounded-3xl bg-white shadow-xl" style={{ border: "4px solid #fff", rotate: "-1.5deg" }}>
         <div className="flex items-center gap-1.5 bg-brand px-4 py-2.5" aria-hidden="true">
           <span className="h-2.5 w-2.5 rounded-full bg-accent" />
-          <span className="h-2.5 w-2.5 rounded-full bg-white/70" />
-          <span className="h-2.5 w-2.5 rounded-full bg-white/40" />
+          <span className="h-2.5 w-2.5 rounded-full bg-white" style={{ opacity: 0.7 }} />
+          <span className="h-2.5 w-2.5 rounded-full bg-white" style={{ opacity: 0.4 }} />
         </div>
-        <div className="relative aspect-video bg-sky-deep">
+        <div className="relative bg-sky-deep" style={{ aspectRatio: "16 / 9" }}>
           <video
             ref={ref}
-            className="absolute inset-0 h-full w-full object-cover"
+            className="absolute h-full w-full object-cover"
+            style={{ inset: 0 }}
             poster={`/videos/${FILE}.webp`}
             preload="none"
             muted
@@ -73,7 +76,8 @@ export function PlayClip({ className = "" }: { className?: string }) {
             type="button"
             onClick={toggle}
             aria-label={playing ? "Pause video" : "Play video"}
-            className="absolute bottom-3 right-3 inline-flex h-11 w-11 items-center justify-center rounded-full bg-brand-dark/75 text-white hover:bg-brand-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            className="absolute inline-flex h-11 w-11 items-center justify-center rounded-full bg-brand-dark text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            style={{ right: 12, bottom: 12 }}
           >
             {playing ? (
               <svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor" aria-hidden="true">

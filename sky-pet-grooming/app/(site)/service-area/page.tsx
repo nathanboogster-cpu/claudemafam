@@ -46,7 +46,7 @@ export default function ServiceAreaPage() {
             <li key={a.slug} className="reveal">
               <Link
                 href={a.slug}
-                className="group flex h-full flex-col rounded-3xl border border-border bg-white p-6 shadow-sm transition duration-300 hover:border-accent hover:shadow-lg motion-safe:hover:-translate-y-1"
+                className="group flex h-full flex-col rounded-3xl border border-border bg-white p-6 shadow-sm transition hover:border-accent hover:shadow-md"
               >
                 <span className="flex items-center gap-2 font-display text-xl font-extrabold text-ink group-hover:text-accent-dark">
                   <PinIcon className="h-5 w-5 text-accent" />
