@@ -30,7 +30,7 @@ export function Footer() {
             <p className="flex gap-3">
               <PhoneIcon className="mt-0.5 h-5 w-5 shrink-0 text-amber" />
               <span>
-                <PhoneLink location="footer" className={`font-bold text-white ${linkClass}`} /> · <TextLink location="footer" className={linkClass}>text us</TextLink>
+                <PhoneLink location="footer" className={`font-bold text-white ${linkClass}`} /> · <TextLink location="footer" className={linkClass}>text {business.textDisplay}</TextLink>
               </span>
             </p>
             <p className="flex gap-3">

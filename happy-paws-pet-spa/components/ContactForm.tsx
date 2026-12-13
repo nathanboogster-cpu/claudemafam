@@ -123,8 +123,8 @@ export function ContactForm() {
       </button>
 
       <p role="status" aria-live="polite" className="text-sm text-ink-soft">
-        {state === "email" && `Your email app should have opened with your message ready to send. If it didn't, call or text ${business.phoneDisplay}.`}
-        {state === "error" && `That didn't go through. Please call or text ${business.phoneDisplay} and we'll help you right away.`}
+        {state === "email" && `Your email app should have opened with your message ready to send. If it didn't, call ${business.phoneDisplay} or text ${business.textDisplay}.`}
+        {state === "error" && `That didn't go through. Please call ${business.phoneDisplay} or text ${business.textDisplay} and we'll help you right away.`}
       </p>
     </form>
   );

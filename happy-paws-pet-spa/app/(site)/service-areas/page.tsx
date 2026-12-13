@@ -95,7 +95,7 @@ export default function ServiceAreasPage() {
         </div>
       </section>
 
-      <ClosingBand title="Wherever you're driving from, booking is the same" text={`Call or text ${business.phoneDisplay}, then drop off at ${business.addressSpoken}, Lakeland.`} location="service_areas_closing" />
+      <ClosingBand title="Wherever you're driving from, booking is the same" text={`Call ${business.phoneDisplay} or text ${business.textDisplay}, then drop off at ${business.addressSpoken}, Lakeland.`} location="service_areas_closing" />
     </>
   );
 }

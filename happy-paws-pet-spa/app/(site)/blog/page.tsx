@@ -45,7 +45,7 @@ export default function BlogPage() {
           ))}
         </ul>
       </section>
-      <ClosingBand title="Have a question we haven't covered?" text={`Call or text ${business.phoneDisplay} and ask. If it comes up a lot, we'll write it up here.`} location="blog_closing" />
+      <ClosingBand title="Have a question we haven't covered?" text={`Call ${business.phoneDisplay} or text ${business.textDisplay} and ask. If it comes up a lot, we'll write it up here.`} location="blog_closing" />
     </>
   );
 }

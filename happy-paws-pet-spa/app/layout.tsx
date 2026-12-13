@@ -22,7 +22,7 @@ const inter = Inter({
 
 const defaultTitle = "Dog & Cat Grooming in Lakeland, FL | Happy Paws Pet Spa";
 const defaultDescription =
-  "Dog and cat grooming salon on South Florida Ave in Lakeland, FL. Full grooms from $70, cat lion cuts, doodles and puppies. Call or text (863) 644-4223.";
+  "Dog and cat grooming salon on South Florida Ave in Lakeland, FL. Full grooms from $80, cat lion cuts, doodles and puppies. Call (863) 644-4223.";
 const ogImage = { url: business.ogImage, width: 1200, height: 630, alt: "Happy Paws Pet Spa, dog and cat grooming in Lakeland, FL" };
 
 // Fallbacks only: every page sets its own title, description, canonical and

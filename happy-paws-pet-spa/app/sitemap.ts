@@ -35,7 +35,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   };
 
   const pageImages: Record<string, string[]> = {
-    [PATHS.home]: ["white-doodle-teddy-bear-cut", "yorkie-cut-pink-bow", "white-persian-cat-groomed"].map(img),
+    [PATHS.home]: ["westie-smiling-bandana", "yorkie-cut-pink-bow", "white-persian-cat-groomed"].map(img),
     [PATHS.gallery]: photoList.map((p) => `${SITE_URL}${p.src}`),
     [PATHS.about]: ["groomer-golden-retriever", "groomer-scissoring-poodle-mix"].map(img),
   };

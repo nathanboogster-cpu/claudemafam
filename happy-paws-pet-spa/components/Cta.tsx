@@ -26,7 +26,8 @@ export function CallButton({ location, variant = "amber", label, className = "" 
   );
 }
 
-// Laura books by call or text, so the second button opens a text message.
+// Laura books by call or text. The second button opens a text to the salon's
+// text number, because the main line is a landline.
 export function TextButton({ location, variant = "outline", label = "Text Us to Book", className = "" }: { location: string; variant?: Variant; label?: string; className?: string }) {
   return (
     <a href={business.smsHref} {...trackAttrs("text", location)} className={`${baseClasses} ${variants[variant]} ${className}`}>

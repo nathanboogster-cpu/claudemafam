@@ -36,12 +36,12 @@ export const blogPosts: BlogPost[] = [
     title: "How Much Does Dog Grooming Cost in Lakeland, FL?",
     seoTitle: "Dog Grooming Cost in Lakeland, FL: Prices by Size",
     description:
-      "What a dog groom costs at our Lakeland salon by size and coat: baths from $35, full grooms from $70, doodles from $130, and what changes the price.",
+      "What a dog groom costs at our Lakeland salon by size and coat: baths from $35, full grooms from $80, doodles from $130, and what changes the price.",
     publishedAt: "2026-12-11",
     photo: "shih-tzu-daisy-bandana",
     question: "How much does dog grooming cost in Lakeland, FL?",
     shortAnswer:
-      "At Happy Paws Pet Spa in south Lakeland, a bath for a short-haired dog starts at $35 and a full groom with a haircut starts at $70 for small dogs, $80–90 for medium dogs, $100 for large dogs and $130 for doodles and poodles. Size, coat and behavior set the final price, which we quote when we see your dog.",
+      "At Happy Paws Pet Spa in south Lakeland, a bath for a short-haired dog starts at $35 and a full groom with a haircut starts at $80 for small dogs, $80–90 for medium dogs, $100 for large dogs and $130 for doodles and poodles. Size, coat and behavior set the final price, which we quote when we see your dog.",
     relatedServiceSlugs: ["dog-grooming", "doodle-poodle-grooming"],
     blocks: [
       { type: "p", text: "Grooming prices look confusing until you see what they're built from: how big the dog is, how much coat there is, and how much of it needs cutting. Here is how our own price list works, so you can estimate before you call." },
@@ -49,7 +49,7 @@ export const blogPosts: BlogPost[] = [
       { type: "list", items: [
         "Bath only, for short-haired breeds: $35 small, $45 medium, $55–60 large, $80–90 and up for extra large, $90 and up for giant breeds.",
         "Face, feet and tail, for medium and long-haired breeds: a bath and brush plus a trim of the face, feet and tail. $75 and up small, $90 and up medium, $110 and up large, $130 and up extra large to giant.",
-        "Full grooming: the bath and brush-out plus a full-body haircut and styling, ear cleaning, nail trim, gland expression and paw pad trim. $70 and up small, $80–90 medium, $100 and up large, $120 and up extra large.",
+        "Full grooming: the bath and brush-out plus a full-body haircut and styling, ear cleaning, nail trim, gland expression and paw pad trim. $80 and up small, $80–90 medium, $100 and up large, $120 and up extra large.",
       ] },
       { type: "h2", text: "Why doodles and poodles cost more" },
       { type: "p", text: "Curly coats take longer at every step: brushing out, drying and scissoring. Doodles and poodle mixes start at $130 and standard poodles at $135." },
@@ -62,7 +62,7 @@ export const blogPosts: BlogPost[] = [
       ] },
       { type: "h2", text: "Small jobs" },
       { type: "p", text: "Walk-in nail trims are $20 for small dogs and $25 for large dogs. Added to a bath or a groom, a nail trim is $5." },
-      { type: "callout", text: "These prices are a guide. Call or text (863) 644-4223 with your dog's breed and size and we'll tell you where your dog is likely to land, then confirm when we see the coat." },
+      { type: "callout", text: "These prices are a guide. Call (863) 644-4223 or text (863) 393-6530 with your dog's breed and size and we'll tell you where your dog is likely to land, then confirm when we see the coat." },
     ],
   },
   {
@@ -91,7 +91,7 @@ export const blogPosts: BlogPost[] = [
       { type: "p", text: "Cat haircuts start at $110 for long or short-haired cats. Two things move the price: how matted the coat is and your cat's temperament. We confirm the price when we see your cat, before we start." },
       { type: "h2", text: "After the cut" },
       { type: "p", text: "The coat grows back. Until it does, a clipped cat has less protection from sun and cold, so keeping a freshly cut cat indoors is the simple answer. If your cat has a skin condition or other health issue, ask your vet before booking a full clip." },
-      { type: "callout", text: "Not sure whether your cat needs a lion cut or just a bath? Call or text (863) 644-4223 and describe the coat. We'll tell you honestly." },
+      { type: "callout", text: "Not sure whether your cat needs a lion cut or just a bath? Call (863) 644-4223 or text (863) 393-6530 and describe the coat. We'll tell you honestly." },
     ],
   },
   {
@@ -186,7 +186,7 @@ export const blogPosts: BlogPost[] = [
         "Brush before and after baths and swims. Water tightens tangles.",
         "Keep a regular grooming schedule. Longer coats that keep growing do best every 4 to 8 weeks.",
       ] },
-      { type: "callout", text: "If you think your dog is matted, call or text (863) 644-4223. We'd rather see it early, when brushing out is still an option." },
+      { type: "callout", text: "If you think your dog is matted, call (863) 644-4223 or text (863) 393-6530. We'd rather see it early, when brushing out is still an option." },
     ],
   },
 ];

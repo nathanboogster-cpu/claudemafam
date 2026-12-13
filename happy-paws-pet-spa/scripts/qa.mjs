@@ -14,6 +14,8 @@ import { chromium } from "playwright";
 const BASE = (process.env.QA_BASE ?? "http://localhost:3460").replace(/\/$/, "");
 const SITE = "https://www.happypawsspa.com";
 const TEL = "tel:+18636444223";
+// The main line is a landline. Texts go to the salon's text number only.
+const SMS = "sms:+18633936530";
 // Vercel Analytics serves its script at /_vercel/insights/* on Vercel only.
 const VERCEL_ONLY = /\/_vercel\//;
 // Claims the site must never make until Laura confirms them in writing.
@@ -85,6 +87,8 @@ for (const path of PAGES) {
         return r.width > 0 && r.top >= 0 && r.bottom <= window.innerHeight;
       }),
       tels: [...document.querySelectorAll('a[href^="tel:"]')].map((a) => ({ href: a.getAttribute("href"), track: a.getAttribute("data-track"), loc: a.getAttribute("data-loc") })),
+      smsLinks: [...document.querySelectorAll('a[href^="sms:"]')].map((a) => a.getAttribute("href")),
+      bodyText: document.body.innerText,
       eagerImages: document.querySelectorAll('img[loading="eager"]').length,
     };
   });
@@ -113,6 +117,10 @@ for (const path of PAGES) {
     if (t.href !== TEL) fail(path, `wrong tel link ${t.href}`);
     if (t.track !== "hp_call_click" || !t.loc) fail(path, `untracked tel link (${t.loc})`);
   }
+  if (!d.smsLinks.length) fail(path, "no text link");
+  for (const href of d.smsLinks) if (href !== SMS) fail(path, `wrong sms link ${href}`);
+  if (/text(ing)?( us)?( at| to)? \(863\) 644-4223/i.test(d.bodyText)) fail(path, "tells people to text the landline");
+  if (/\$70\b/.test(d.bodyText)) fail(path, "still shows the old $70 small groom price");
   for (const re of BANNED) if (re.test(d.mainText)) fail(path, `banned claim: ${re}`);
 
   // Structured data

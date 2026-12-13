@@ -27,7 +27,7 @@ const approach = [
   { title: "We tell you before we start", text: "If the coat is matted or the price will be above the starting figure, you hear it at drop-off, not at pick-up." },
   { title: "Comfort comes first", text: "A badly matted coat gets shaved short instead of pulled at for hours. It grows back clean." },
   { title: "Your cut, your call", text: "A classic breed cut, or short and easy for the Florida heat. Bring a photo if you have one." },
-  { title: "One number to book", text: "You book by calling or texting the salon directly. No app to download and no account to set up." },
+  { title: "Book by call or text", text: "You book by calling or texting the salon directly. No app to download and no account to set up." },
 ];
 
 export default function AboutPage() {
@@ -47,7 +47,7 @@ export default function AboutPage() {
       <section className={`${container} py-12 sm:py-14`}>
         <QuickAnswer
           question="Who is Happy Paws Pet Spa?"
-          answer={`${business.name} is a locally owned grooming salon at ${business.addressSpoken}, Lakeland, FL ${business.addressZip}. Owner ${business.owner} and her groomers bathe and groom dogs of every size, doodles, puppies and cats. The salon is open ${business.hoursLong}, holds a ${googleRating.rating}-star rating from ${googleRating.count} Google reviews, and books by call or text at ${business.phoneDisplay}.`}
+          answer={`${business.name} is a locally owned grooming salon at ${business.addressSpoken}, Lakeland, FL ${business.addressZip}. Owner ${business.owner} and her groomers bathe and groom dogs of every size, doodles, puppies and cats. The salon is open ${business.hoursLong}, holds a ${googleRating.rating}-star rating from ${googleRating.count} Google reviews, and books by call at ${business.phoneDisplay} or by text at ${business.textDisplay}.`}
         />
       </section>
 
