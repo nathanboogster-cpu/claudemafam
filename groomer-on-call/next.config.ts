@@ -13,6 +13,16 @@ const nextConfig: NextConfig = {
   experimental: {
     optimizeCss: true,
   },
+  // The looping clip never changes under the same name, so browsers can keep
+  // it for a year.
+  async headers() {
+    return [
+      {
+        source: "/videos/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
+    ];
+  },
 };
 
 export default nextConfig;

@@ -8,6 +8,7 @@ import { CtaBand } from "@/components/CtaBand";
 import { FaqBlock } from "@/components/FaqBlock";
 import { BrandArt } from "@/components/BrandArt";
 import { StepRoute } from "@/components/StepRoute";
+import { PlayClip } from "@/components/PlayClip";
 import { JsonLd, webSiteSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/metadata";
 import {
@@ -165,8 +166,11 @@ export default function HomePage() {
           ------------------------------------------------------------------ */}
       <Section tone="white">
         <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
-          <div className="order-2 lg:order-1">
+          <div className="relative order-2 pb-16 lg:order-1 lg:pb-0">
             <BrandArt scene="bath" aspect="wide" />
+            {/* A short looping clip in a little window frame, tucked over the
+                corner of the picture. Loads only when scrolled to. */}
+            <PlayClip className="absolute -bottom-2 right-2 w-52 sm:w-64 lg:-bottom-16 lg:-right-4 lg:w-72" />
           </div>
           <div className="order-1 lg:order-2">
             <SectionHeading

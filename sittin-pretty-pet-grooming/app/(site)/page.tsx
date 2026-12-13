@@ -9,6 +9,7 @@ import { PhotoPlaceholder } from "@/components/PhotoPlaceholder";
 import { FaqBlock } from "@/components/FaqBlock";
 import { PhotoMarquee } from "@/components/PhotoMarquee";
 import { HoursWeek } from "@/components/HoursWeek";
+import { PlayClip } from "@/components/PlayClip";
 import { PawIcon } from "@/components/PawIcon";
 import { JsonLd, faqSchema } from "@/lib/schema";
 import { DogIcon, CatIcon, ScissorsIcon, NailIcon, BrushIcon, PuppyIcon, CheckIcon, ShieldCheckIcon, HeartIcon } from "@/components/icons";
@@ -169,12 +170,17 @@ export default function HomePage() {
       {/* Why Sittin' Pretty */}
       <section className="bg-sp-cream-deep">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 lg:grid-cols-2">
-          <PhotoPlaceholder
-            caption={photos.sheepdogBandana.alt}
-            src={photos.sheepdogBandana.src}
-            aspect="portrait"
-            className="w-full lg:order-2"
-          />
+          <div className="relative mb-12 lg:order-2 lg:mb-0">
+            <PhotoPlaceholder
+              caption={photos.sheepdogBandana.alt}
+              src={photos.sheepdogBandana.src}
+              aspect="portrait"
+              className="w-full"
+            />
+            {/* A short looping clip in a little window frame, tucked over the
+                corner of the photo. Loads only when scrolled to. */}
+            <PlayClip className="absolute -bottom-10 -left-2 w-52 sm:-left-6 sm:w-64 lg:-left-10 lg:w-72" />
+          </div>
           <div className="lg:order-1">
             <div className="reveal">
               <Eyebrow>Why Sittin&apos; Pretty</Eyebrow>
