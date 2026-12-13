@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { pillars } from "@/lib/site-data";
 import { pillarIcons } from "./icons";
 import { Eyebrow } from "./Eyebrow";
@@ -6,15 +7,14 @@ import { Eyebrow } from "./Eyebrow";
 export function Pillars({
   eyebrow = "Why Sky Pet",
   title = "Grooming Made Easy",
-  split = false,
   className = "",
+  children,
 }: {
   eyebrow?: string;
   title?: string;
-  // Beside another block (the home page clip): the cards stay two by two on
-  // wide screens instead of four in a row.
-  split?: boolean;
   className?: string;
+  // Optional block shown between the heading and the cards (the home page clip).
+  children?: ReactNode;
 }) {
   return (
     <section className={className}>
@@ -22,7 +22,8 @@ export function Pillars({
         <Eyebrow>{eyebrow}</Eyebrow>
         <h2 className="mt-1 font-display text-3xl font-extrabold text-ink sm:text-4xl">{title}</h2>
       </div>
-      <div className={`mt-10 grid gap-4 sm:grid-cols-2 ${split ? "" : "lg:grid-cols-4"}`}>
+      {children}
+      <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {pillars.map((pillar, i) => {
           const Icon = pillarIcons[i];
           return (

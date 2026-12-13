@@ -60,11 +60,8 @@ export function PawIcon({ className = "h-6 w-6" }: { className?: string }) {
 export function PawMark({ className, style }: { className?: string; style?: React.CSSProperties }) {
   return (
     <svg viewBox="0 0 64 64" fill="currentColor" className={className} style={style} aria-hidden="true" focusable="false">
-      <ellipse cx="13" cy="27" rx="6.5" ry="9" transform="rotate(-18 13 27)" />
-      <ellipse cx="26" cy="15" rx="6.8" ry="9.5" transform="rotate(-6 26 15)" />
-      <ellipse cx="40" cy="15" rx="6.8" ry="9.5" transform="rotate(6 40 15)" />
-      <ellipse cx="52" cy="27" rx="6.5" ry="9" transform="rotate(18 52 27)" />
-      <path d="M32 29c9 0 18 9.5 18 18.5 0 6.5-5 9.5-9.5 9.5-3.5 0-5.5-1.5-8.5-1.5s-5 1.5-8.5 1.5C19 57 14 54 14 47.5 14 38.5 23 29 32 29z" />
+      {/* Four toes (tilted ellipses, drawn as arcs) and the pad. */}
+      <path d="M10.2 18.4A6.5 9 -18 1 0 15.8 35.6A6.5 9 -18 1 0 10.2 18.4zM25 5.6A6.8 9.5 -6 1 0 27 24.4A6.8 9.5 -6 1 0 25 5.6zM41 5.6A6.8 9.5 6 1 0 39 24.4A6.8 9.5 6 1 0 41 5.6zM54.8 18.4A6.5 9 18 1 0 49.2 35.6A6.5 9 18 1 0 54.8 18.4zM32 29c9 0 18 9.5 18 18.5 0 6.5-5 9.5-9.5 9.5-3.5 0-5.5-1.5-8.5-1.5s-5 1.5-8.5 1.5C19 57 14 54 14 47.5 14 38.5 23 29 32 29z" />
     </svg>
   );
 }

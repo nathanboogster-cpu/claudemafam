@@ -47,7 +47,7 @@ const driftPhotos = [
   "apricot-doodle-bandana",
   "black-and-white-shih-tzu",
   "white-dog-puppy-cut",
-  "cream-doodle-smiling",
+  "apricot-doodle-standing",
   "fluffy-pomeranian",
   "gray-and-white-shaggy-dog",
   "white-fluffy-dog-in-van",
@@ -182,11 +182,12 @@ export default function HomePage() {
         <ProcessSteps headingId="how-it-works" />
       </section>
 
-      {/* Why Sky Pet, with a short looping clip beside the four trust cards. */}
+      {/* Why Sky Pet, with a short looping clip between the heading and the four trust cards. */}
       <section className="bg-sky">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 lg:grid-cols-2">
-          <PlayClip className="mx-auto w-full max-w-xl" />
-          <Pillars split />
+        <div className="mx-auto max-w-6xl px-4 py-16">
+          <Pillars>
+            <PlayClip className="mx-auto mt-10 w-full max-w-xl" />
+          </Pillars>
         </div>
       </section>
 
