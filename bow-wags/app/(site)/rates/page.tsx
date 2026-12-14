@@ -9,9 +9,9 @@ import { pageMetadata } from "@/lib/metadata";
 import { business, PATHS, SITE_URL } from "@/lib/site-data";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Rates — Daycare, Boarding & Grooming",
+  title: "Dog Daycare & Boarding Prices in Marietta, GA",
   description:
-    "Current published rates for Bow Wags dog daycare, boarding, and grooming in Marietta, GA — temperament test, half/full day daycare, boarding tiers, and fees.",
+    "Bow Wags prices in Marietta, GA: daycare $26 half day or $39 full day, day packages, boarding $50 a night (down to $39 for 11+ nights) and the $30 temperament test.",
   path: PATHS.rates,
 });
 

@@ -17,7 +17,7 @@ import {
 } from "@/lib/site-data";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Frequently Asked Questions",
+  title: "Daycare, Boarding & Grooming FAQ — Marietta, GA",
   description:
     "Answers to common questions about Bow Wags dog daycare, boarding, and grooming in Marietta, GA: requirements, pricing, hours, and how to book.",
   path: PATHS.faq,
