@@ -73,6 +73,8 @@ export function localBusinessSchema(pageUrl: string) {
     "@type": "PetGroomer",
     "@id": `${SITE_URL}/#business`,
     name: business.name,
+    // People search both spellings ("sittin pretty" and "sitting pretty").
+    alternateName: [business.shortName, "Sitting Pretty Pet Grooming"],
     url: pageUrl,
     telephone: business.phoneDisplay,
     address: addressSchema(),
