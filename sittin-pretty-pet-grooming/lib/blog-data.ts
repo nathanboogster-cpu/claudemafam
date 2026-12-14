@@ -1213,6 +1213,85 @@ export const blogPosts: BlogPost[] = [
     ],
     relatedServiceSlugs: ["puppy-first-groom", "dog-grooming", "deshedding-treatment"],
   },
+  {
+    slug: "doodle-grooming-guide",
+    title: "Doodle Grooming Guide: Keeping a Goldendoodle or Labradoodle Coat Mat-Free",
+    metaDescription:
+      "Goldendoodles and Labradoodles are among the hardest coats to keep mat-free. How often to groom, how to brush at home, and what to ask for at the groomer.",
+    excerpt:
+      "Doodle coats are soft, fluffy, and famously easy to mat. Here's how often to book, how to brush between visits, and how to pick a cut you can keep up with.",
+    eyebrow: "Breed Grooming Guides",
+    publishedAt: "2026-12-14",
+    heroPhotoKey: "tanTerrierMix",
+    body: [
+      {
+        type: "p",
+        text: "Goldendoodles, Labradoodles, Bernedoodles, and the rest of the doodle family have become some of the most popular dogs around Funkstown, Hagerstown, and Halfway, and it's easy to see why. But that soft, teddy-bear coat is also one of the most demanding coats a dog can have. Doodles don't shed much, so the loose hair that would normally fall out stays trapped in the coat, and that's exactly how mats form.",
+      },
+      { type: "h2", text: "Know Which Doodle Coat You Have" },
+      {
+        type: "p",
+        text: "Because doodles are a mix, coats vary a lot, even within the same litter. Knowing which one your dog has helps you set expectations:",
+      },
+      {
+        type: "list",
+        items: [
+          "Curly coats lean toward the Poodle side. They shed the least but mat the fastest, and need the most frequent brushing and grooming.",
+          "Wavy or fleece coats are the classic shaggy doodle look. They're a little more forgiving than tight curls but still tangle easily, especially where the coat rubs.",
+          "Straight or flat coats lean toward the Golden or Lab side. They mat less but tend to shed more, so the \"non-shedding\" label doesn't always hold.",
+        ],
+      },
+      {
+        type: "p",
+        text: "One more thing worth knowing: no dog is truly hypoallergenic. Lower-shedding doodles can be easier for some allergy sufferers, but regular bathing and brushing does more to keep dander down than the breed label does.",
+      },
+      { type: "h2", text: "How Often Should a Doodle Be Groomed?" },
+      {
+        type: "p",
+        text: "Most doodles do best with a full groom every 4 to 8 weeks. Curlier coats and dogs kept in a longer, fluffier style sit at the more frequent end of that range; dogs kept in a short, easy-care cut can usually stretch a little longer. Waiting until the coat looks overgrown usually means mats have already started close to the skin, where you can't see them.",
+      },
+      { type: "h2", text: "Brushing Between Grooms" },
+      {
+        type: "p",
+        text: "A quick brush across the top of the coat isn't enough for a doodle. The tangles start underneath, near the skin, so the goal is to reach all the way down:",
+      },
+      {
+        type: "list",
+        items: [
+          "Line brush: part the coat with one hand and brush a small section at a time with a slicker brush, working from the skin outward.",
+          "Follow with a metal comb. If the comb can't glide from skin to tip, that spot isn't finished yet.",
+          "Focus on the friction spots: behind the ears, under the collar or harness, the armpits, the belly, and the backs of the legs.",
+          "Aim for a few minutes most days rather than one long session a week. Small tangles brush out easily; mats don't.",
+          "Brush out tangles before a bath, never after. Water tightens tangles into mats, and a doodle coat that air-dries tangled is hard to save.",
+        ],
+      },
+      { type: "h2", text: "Choosing a Cut You Can Keep Up With" },
+      {
+        type: "p",
+        text: "There's no single \"doodle cut.\" The right length depends on how much brushing you can realistically do at home. A longer, fluffier teddy-bear style looks great but needs daily brushing to stay mat-free. A shorter all-over cut is far easier to live with between visits, and many owners go shorter during busy stretches or muddy, snowy Washington County winters, then let the coat grow back when they have more time. When you book, describe how often you actually brush, not how often you'd like to, so the cut matches your routine.",
+      },
+      {
+        type: "p",
+        text: "If a doodle's coat does become heavily matted, it often has to be clipped short. Brushing out mats that are tight to the skin is painful for the dog, and clipping underneath them is the kinder option. The coat grows back, and starting fresh with a regular schedule is the easiest way to keep it from happening again.",
+      },
+      { type: "h2", text: "Don't Forget Ears, Eyes, and Paws" },
+      {
+        type: "list",
+        items: [
+          "Ears: doodles often have floppy ears with hair growing into the ear canal, which can trap moisture. Check and gently clean them regularly, and talk to your veterinarian if you notice redness, odor, or head shaking.",
+          "Eyes: hair around the eyes can poke and irritate them. A tidy trim around the face keeps their vision clear.",
+          "Paws: hair between the paw pads collects mud, burrs, and winter ice. Keeping it trimmed helps with traction and cleanup.",
+          "Nails: like any dog, doodles need regular nail trims so walking stays comfortable.",
+        ],
+      },
+      { type: "h2", text: "Doodle Grooming in Funkstown" },
+      {
+        type: "p",
+        text: "Sittin' Pretty Pet Grooming has been grooming dogs in the Funkstown area for over 40 years, and our salon is cage-free, so pets aren't kenneled between steps. That's a real comfort for energetic or nervous doodles. Our full-service Dog Grooming includes a bath, brush-out, and a breed-appropriate haircut or trim, and a Dog Bath & Brush is a good refresh between full grooms. Call (301) 790-0466 to schedule. We're open Tuesday through Friday 8 AM to 4 PM and Saturday 8 AM to 2 PM.",
+      },
+    ],
+    relatedServiceSlugs: ["dog-grooming", "dog-bath-and-brush", "nail-trim-ear-cleaning"],
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
