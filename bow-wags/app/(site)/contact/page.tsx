@@ -9,7 +9,7 @@ import { business, hours, PATHS, SITE_URL } from "@/lib/site-data";
 import { TrackedPhoneLink } from "@/components/TrackedPhoneLink";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Contact Us",
+  title: "Contact & Directions — Marietta, GA",
   description:
     "Contact Bow Wags in Marietta, GA — call (678) 744-9247, email dave@bowwags.com, or get directions to 1691 Powder Springs Rd SW.",
   path: PATHS.contact,

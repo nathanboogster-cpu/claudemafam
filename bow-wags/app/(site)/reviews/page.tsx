@@ -8,8 +8,9 @@ import { pageMetadata } from "@/lib/metadata";
 import { business, reviews, PATHS, SITE_URL } from "@/lib/site-data";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Reviews",
-  description: "Real reviews from Bow Wags dog daycare, boarding, and grooming customers in Marietta, GA.",
+  title: "Reviews — Dog Daycare & Grooming in Marietta, GA",
+  description:
+    "Read real reviews from Bow Wags dog daycare, boarding, and grooming customers in Marietta, GA, then book a visit or leave your own review on Google.",
   path: PATHS.reviews,
 });
 
@@ -45,6 +46,14 @@ export default function ReviewsPage() {
           ))}
         </div>
         <div className="mt-10 flex flex-wrap justify-center gap-3">
+          <a
+            href={business.googleReviewUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center rounded-full border-2 border-bw-ink px-6 py-3 text-base font-semibold text-bw-ink transition-colors hover:bg-bw-ink hover:text-white"
+          >
+            Review Us on Google
+          </a>
           <a
             href={business.yelpUrl}
             target="_blank"

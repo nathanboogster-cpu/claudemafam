@@ -46,6 +46,8 @@ export const business = {
   regionLabel: "West Cobb / West Marietta",
   county: "Cobb County, Georgia",
   yelpUrl: "https://www.yelp.com/biz/bow-wags-marietta-2",
+  // Google review link from Bow Wags' own Business Profile ("Get more reviews"), 2026-12-14.
+  googleReviewUrl: "https://g.page/r/Ca0CAxTaJVWjEAE/review",
   // Legacy site being replaced by this build.
   legacySiteUrl: "https://www.bowwags.com/",
   // Public review presence is real and strong, but the exact aggregate count
