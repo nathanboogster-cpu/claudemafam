@@ -545,6 +545,43 @@ export const blogPosts: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: "holiday-grooming-touches-safe-festive-flair",
+    title: "Holiday Grooming Touches: Safe Ways to Add Festive Flair",
+    description:
+      "How to add temporary color, bandanas, or other festive touches to a holiday grooming appointment safely, and what to skip.",
+    date: "2026-12-14",
+    category: "Grooming Tips",
+    excerpt:
+      "The holidays are a popular time to add a little extra flair to a grooming appointment — done the right way, it doesn't have to come at your pet's expense.",
+    relatedPath: PATHS.dog,
+    relatedLabel: "See our Dog Grooming services",
+    content: [
+      {
+        type: "paragraph",
+        text: "The holidays are a popular time to add a little extra flair to a grooming appointment — a festive accent color, a bandana for photos, something a bit more fun than the usual trim. Done the right way, it doesn't have to come at your pet's expense.",
+      },
+      { type: "heading", text: "What's genuinely safe to add" },
+      {
+        type: "list",
+        items: [
+          "Temporary or semi-permanent color formulated specifically for pets, never human hair dye",
+          "A small accent — chest, tail, or ear tips — rather than color applied all over",
+          "A bandana or bow for photos, removed before your pet is left alone or unsupervised",
+          "The same options are available for cats as well as dogs, not just dogs",
+        ],
+      },
+      { type: "heading", text: "What to skip or check first" },
+      {
+        type: "paragraph",
+        text: "Anything applied near the eyes, nose, or mouth is worth skipping altogether. Any accessory — a bandana, a bow, a bell — should come off before your pet is left alone, since it's a choking or ingestion risk unsupervised. And it's worth checking your pet's temperament honestly: a pet who's already stressed by grooming doesn't need an extra step added to an already long appointment, however festive it is.",
+      },
+      {
+        type: "paragraph",
+        text: "If you're interested in adding something festive to your pet's next visit, just ask your groomer what's available — it's a nice extra, not something every appointment needs.",
+      },
+    ],
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
