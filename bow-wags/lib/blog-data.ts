@@ -220,6 +220,63 @@ export const blogPosts: BlogPost[] = [
     ],
     relatedServiceSlugs: ["dog-daycare"],
   },
+  {
+    slug: "deshedding-double-coated-dogs",
+    title: "Deshedding a Double-Coated Dog: What Actually Helps (and What Doesn't)",
+    metaDescription:
+      "Huskies, shepherds, goldens and other double-coated dogs shed heavily. How a deshedding groom works at Bow Wags in Marietta, GA, and how to keep up at home.",
+    excerpt:
+      "If your dog leaves tumbleweeds of fur on the floor, the undercoat is the culprit. Here's how deshedding works and why shaving isn't the fix.",
+    eyebrow: "Dog Grooming",
+    publishedAt: "2026-12-15",
+    heroImage: { src: "/images/happy-dog-lobby-aussie.jpg", alt: "A happy dog inside the Bow Wags facility" },
+    body: [
+      {
+        type: "p",
+        text: "If you share your home with a Husky, German Shepherd, Golden Retriever, Aussie, Corgi, or any other double-coated dog, you already know the routine: you vacuum, and an hour later there's fur on the floor again. That fur is mostly undercoat, and the good news is that a lot of it can be removed on purpose, in one sitting, instead of a little at a time all over your couch.",
+      },
+      { type: "h2", text: "Why Double-Coated Dogs Shed So Much" },
+      {
+        type: "p",
+        text: "A double coat has two layers. The outer guard hairs are longer and coarser and help shed water and dirt. Underneath is a dense, soft undercoat that insulates. That undercoat is the part that sheds in volume, usually with a big \"blow\" once or twice a year as the seasons change, plus a steady trickle in between. When dead undercoat isn't removed, it packs down against the skin, traps moisture, and can start to mat.",
+      },
+      { type: "h2", text: "What a Deshedding Treatment Does" },
+      {
+        type: "p",
+        text: "A regular brush-out takes care of the surface. A deshedding treatment goes deeper and works through the undercoat itself so the loose fur comes out at the salon rather than at home. At Bow Wags, that work pairs with cool-air and force-air drying: the force of the air lifts and loosens dead undercoat after the bath, which makes it much easier to brush out completely without overheating your dog.",
+      },
+      {
+        type: "p",
+        text: `Deshedding is one of the jobs ${groomer.name} enjoys most, and she has completed skin and coat coursework, which helps when a heavy shedder also has dry or sensitive skin. Her rule of "${groomer.philosophy}" applies here too: a thick undercoat is worked out patiently, not yanked out in a rush.`,
+      },
+      { type: "h2", text: "Why Shaving Isn't the Shortcut It Seems" },
+      {
+        type: "p",
+        text: "It's tempting to shave a heavy shedder short, especially before a Georgia summer. Most groomers advise against it for true double coats. The undercoat and guard hairs work together to insulate against heat as well as cold and to protect the skin from sun, and on some dogs the coat grows back patchy or with a different texture after a close shave. Removing the dead undercoat usually does far more for comfort and shedding than taking the whole coat down.",
+      },
+      { type: "h2", text: "Keeping Up Between Grooms" },
+      {
+        type: "list",
+        items: [
+          "Brush two or three times a week, and daily during a seasonal blow. Short sessions are better than one long battle.",
+          "Use an undercoat rake or slicker brush and work in sections, all the way down to the skin, not just across the top.",
+          "Pay extra attention behind the ears, the \"pants\" on the back legs, and the base of the tail, where undercoat packs in fastest.",
+          "Make sure your dog dries fully after a bath or a soaking in the rain. Damp undercoat is where mats and hot spots start.",
+          "Plan a professional deshedding groom at the start of each heavy shedding season so you're not fighting it alone.",
+        ],
+      },
+      { type: "h2", text: "When Shedding Isn't Just Shedding" },
+      {
+        type: "p",
+        text: "Normal seasonal shedding leaves the coat thinner but even. If you notice bald patches, flaky or red skin, constant scratching, a strong odor, or shedding that seems far heavier than usual for your dog, check in with your vet. Coat changes can sometimes point to allergies, skin infections, or other health issues that grooming alone can't fix.",
+      },
+      {
+        type: "p",
+        text: `Grooming at Bow Wags is full-service for all breeds and booked by phone, with no temperament test needed. Because pricing depends on breed, size, and coat condition, call ${business.phoneDisplay} for current rates and to schedule your dog's deshedding groom.`,
+      },
+    ],
+    relatedServiceSlugs: ["dog-grooming"],
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
