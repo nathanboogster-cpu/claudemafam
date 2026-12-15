@@ -8,7 +8,7 @@
 // blocks so app/(site)/blog/[slug]/page.tsx renders them all the same way
 // (the Bow Wags pattern).
 
-import { business, type ServiceKey } from "./site-data";
+import { business, formatPrice, type ServiceKey } from "./site-data";
 
 export type BlogBlock = { type: "p"; text: string } | { type: "h2"; text: string } | { type: "list"; items: string[] };
 
@@ -365,6 +365,67 @@ const servicePosts: BlogPost[] = [
       {
         type: "p",
         text: `Skunk-Off is one of Sky Pet Grooming's main services: a bath-only treatment for dogs of every size and for cats. The van parks at your home in San Bruno, South San Francisco, Millbrae, Burlingame, San Mateo and across the northern Peninsula, plus southern and western San Francisco, so a skunked dog never has to ride in your car. Book a Skunk-Off treatment online, or call ${PHONE}.`,
+      },
+    ],
+  },
+  {
+    slug: "dog-bath-or-full-groom-which-to-book",
+    service: "dog-bath",
+    title: "Bath Only or Full Groom? How to Choose the Right Appointment",
+    metaDescription:
+      "Not every visit needs a haircut. When a bath-only appointment is enough for your dog, when a full groom makes more sense, and how to mix the two.",
+    excerpt: "Short coat, or just a few weeks since the last haircut? A bath-only visit may be all your dog needs. Here is how to tell.",
+    eyebrow: "Dog Bath",
+    publishedAt: "2026-12-15",
+    photo: "smiling-pit-bull-mix",
+    body: [
+      {
+        type: "p",
+        text: "When you book, the first choice is usually the simplest one to get wrong: does your dog need a full groom, or just a bath? The answer depends mostly on the coat, and partly on how long it has been since the last haircut.",
+      },
+      { type: "h2", text: "What Each Appointment Covers" },
+      {
+        type: "p",
+        text: "At Sky Pet Grooming, a full dog groom includes a bath, a haircut, ear cleaning and a nail trim. A dog bath is a bath-only appointment for dogs who need a wash, not a haircut. Both come in sizes from small to extra-extra-large, so the booking page matches the visit to your dog.",
+      },
+      { type: "h2", text: "When a Bath Is Enough" },
+      {
+        type: "list",
+        items: [
+          "Short, smooth coats like Labs, pit bulls, Beagles, Boxers and French Bulldogs, which never need a haircut.",
+          "Dogs who just smell like a dog: after a muddy hike, a roll in something on the beach, or a few weeks of normal life.",
+          "Long or curly coats that are only a few weeks past their last full groom, where the shape is still holding but the coat needs a wash.",
+          "Dogs who find a long appointment tiring, like some seniors, and do better with a shorter visit.",
+        ],
+      },
+      { type: "h2", text: "When to Book the Full Groom" },
+      {
+        type: "list",
+        items: [
+          "Coats that keep growing, like Poodles, doodles, Shih Tzus, Yorkies and Maltese. These need a haircut every so often or they grow into the eyes and tangle.",
+          "Hair growing over the eyes, a shaggy outline, or fur long enough to collect burrs and debris.",
+          "Ears that look waxy or nails you can hear clicking on the floor, since a full groom covers both.",
+        ],
+      },
+      { type: "h2", text: "A Middle Option: Bath Plus a Face Trim" },
+      {
+        type: "p",
+        text: `Many curly and silky coats grow fastest around the eyes and muzzle. A face trim is a ${formatPrice(20)} add-on with a bath that tidies up around the eyes, muzzle and ears, so your dog can see clearly and look neat between full grooms. With a bath or groom you can also add de-shedding, detangling, teeth brushing or anal gland expression.`,
+      },
+      { type: "h2", text: "Mixing the Two" },
+      {
+        type: "p",
+        text: "For a lot of dogs with long or curly coats, a simple rhythm works well: a full groom, then a bath (with or without a face trim) halfway to the next one. The coat stays clean and easier to brush, and the haircut lasts longer because the hair is not getting dirty and tangled in between.",
+      },
+      { type: "h2", text: "Check the Skin While You're At It" },
+      {
+        type: "p",
+        text: "Bath time is a good chance to notice changes. If you see red or flaky patches, a strong odor that comes back right after a wash, hair loss, or constant scratching, check with your vet. Those can be signs of allergies or a skin problem that needs more than shampoo.",
+      },
+      { type: "h2", text: "Book It at Your Door" },
+      {
+        type: "p",
+        text: `Sky Pet Grooming's van comes to your home in San Bruno, South San Francisco, Millbrae, Burlingame, San Mateo and across the northern Peninsula, plus southern and western San Francisco, with a full bathtub and professional dryers on board. Choose a dog bath or a full grooming package when you book online, or call ${PHONE} if you're not sure which one fits.`,
       },
     ],
   },

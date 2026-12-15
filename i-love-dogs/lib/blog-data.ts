@@ -1,4 +1,4 @@
-import { PATHS, serviceAreas, townPages } from "./site-data";
+import { PATHS, serviceAreas, servicePath, townPages } from "./site-data";
 
 // One post per service area and one per service (agency request). Town posts
 // each take a different grooming topic; service posts are plain overviews of
@@ -822,6 +822,65 @@ export const blogPosts: BlogPost[] = [
       {
         type: "paragraph",
         text: "Call 610-525-7387 to book a winter groom at 723 County Line Rd, or ask about pickup and delivery from your address. We'll confirm whether we cover it.",
+      },
+    ],
+  },
+  {
+    slug: "how-to-brush-your-dog-at-home",
+    title: "How to Brush Your Dog at Home: The Right Brush for Every Coat",
+    seoTitle: "How to Brush Your Dog at Home | Bryn Mawr, PA",
+    description:
+      "Which brush suits your dog's coat, how often to use it, and the spots owners tend to miss. Plain advice from I Love Dogs Pet Grooming in Bryn Mawr, PA.",
+    date: "2026-12-15",
+    category: "Coat Care",
+    kind: "service",
+    tag: "Bath & Pamper",
+    excerpt: "A few minutes with the right brush does more between grooms than an hour with the wrong one.",
+    relatedPath: servicePath("dog-bath"),
+    relatedLabel: "Dog Bath & Blow Dry",
+    content: [
+      {
+        type: "paragraph",
+        text: "Every package at our salon, starting with Bath & Pamper (from $75), includes brushing after the warm bath and blow dry. What happens between visits matters just as much. Brushing at home spreads the coat's natural oils, lifts out loose hair before it lands on your floor, and keeps small tangles from turning into big ones. The trick is using a brush that suits your dog's coat.",
+      },
+      { type: "heading", text: "Match the brush to the coat" },
+      {
+        type: "list",
+        items: [
+          "Short, smooth coats, like a Beagle or a Lab: a rubber curry brush or a bristle brush. Use it in circles to loosen dead hair, then finish with long strokes in the direction the hair grows.",
+          "Double coats, like a Golden, a Husky or a German Shepherd: an undercoat rake to reach the soft layer underneath, then a slicker brush over the top.",
+          "Curly and wavy coats, like poodles and doodles: a slicker brush, followed by a metal comb run all the way down to the skin. If the comb snags, the brush missed that spot.",
+          "Long, silky coats, like a Shih Tzu, Maltese or Yorkie: a pin brush for the length and a fine-toothed comb for the face, ears and feet.",
+        ],
+      },
+      { type: "heading", text: "Brush down to the skin" },
+      {
+        type: "paragraph",
+        text: "The most common mistake is brushing only the top of the coat. It looks smooth, but the hair underneath is still knotted. Lift a section of coat with one hand and brush the hair underneath it, working out from the skin a little at a time. A metal comb is the easiest way to check your work: it should glide through from root to tip.",
+      },
+      { type: "heading", text: "The spots owners miss" },
+      {
+        type: "list",
+        items: [
+          "Behind the ears and under the collar, where hair rubs all day.",
+          "The armpits and the inside of the back legs.",
+          "The chest and belly, especially on dogs who lie down a lot.",
+          "Around the tail and the feet, which pick up debris on walks.",
+        ],
+      },
+      { type: "heading", text: "How often" },
+      {
+        type: "paragraph",
+        text: "Short coats are usually fine with a quick brush once a week. Double coats need more during shedding season, when a few minutes every day or two keeps the fur under control. Curly, wavy and long coats do best with a short session most days. Several short sessions beat one long one, and finishing with a treat helps your dog look forward to the next time.",
+      },
+      { type: "heading", text: "Keep an eye on the skin" },
+      {
+        type: "paragraph",
+        text: "Brushing is a good chance to notice anything new. Redness, flaky patches, bumps, sores, or a spot your dog keeps scratching or licking are worth showing your vet, since grooming can't fix a skin problem.",
+      },
+      {
+        type: "paragraph",
+        text: "Call 610-525-7387 to book a groom at 723 County Line Rd, or ask about pickup and delivery from your address. Not sure which brush suits your dog's coat? Ask us when you call.",
       },
     ],
   },
