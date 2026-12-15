@@ -8,9 +8,9 @@ import { pageMetadata } from "@/lib/metadata";
 import { business, PATHS, SITE_URL } from "@/lib/site-data";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Reviews",
+  title: "Sittin' Pretty Reviews — Funkstown, MD Pet Groomer",
   description:
-    "See what pet owners say about Sittin' Pretty Pet Grooming in Funkstown, MD. Read current reviews directly on Google.",
+    "Read what dog and cat owners say about Sittin' Pretty Pet Grooming, the cage-free grooming salon in Funkstown, MD near Hagerstown. See current reviews directly on Google.",
   path: PATHS.reviews,
 });
 
