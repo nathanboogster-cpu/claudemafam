@@ -10,9 +10,9 @@ import { CheckIcon } from "@/components/icons";
 import { business, differentiators, services, photos, PATHS, SITE_URL } from "@/lib/site-data";
 
 export const metadata: Metadata = pageMetadata({
-  title: "About Us",
+  title: "About Our Funkstown, MD Grooming Salon",
   description:
-    "Sittin' Pretty Pet Grooming is an established local pet grooming salon in Funkstown, MD, serving Hagerstown and Halfway-area pet owners for decades.",
+    "Sittin' Pretty Pet Grooming is an established, cage-free dog and cat grooming salon at 6 N Westside Ave in Funkstown, MD, serving Hagerstown and Halfway pet owners for decades.",
   path: PATHS.about,
 });
 
