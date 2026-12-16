@@ -327,7 +327,7 @@ export const blogPosts: BlogPost[] = [
     slug: "flea-and-tick-prevention-what-grooming-can-and-cant-do",
     title: "Flea and Tick Prevention: What Grooming Can (and Can't) Do",
     description:
-      "How professional grooming helps catch and remove fleas and ticks, and why it's not a substitute for ongoing veterinary prevention between visits.",
+      "Do groomers remove ticks and get rid of fleas? Yes, during the bath and brush-out. Here's what a groom can handle, what it can't, and when to call your vet.",
     date: "2026-11-23",
     category: "Pet Care",
     excerpt:
@@ -338,6 +338,16 @@ export const blogPosts: BlogPost[] = [
       {
         type: "paragraph",
         text: "A professional groom is genuinely useful against fleas and ticks — but it's easy to overestimate what it can do on its own. Knowing the difference between what grooming handles well and what it can't replace helps keep your pet actually protected, not just freshly bathed.",
+      },
+      { type: "heading", text: "Do groomers remove ticks?" },
+      {
+        type: "paragraph",
+        text: "Yes. Tick removal is part of our regular service list for both dogs and cats at Pampered Puppies. A groom is one of the best chances to find ticks, because the groomer works through the whole coat by hand during the bath and brush-out, including the spots that are hard to check at home: inside and behind the ears, between the toes, under the collar, in the armpits and around the tail. The safe way to take a tick off is to grip it close to the skin with a tick tool or fine tweezers and pull it out with steady pressure, so the head doesn't stay behind. If the bite area looks red or swollen afterward, or part of the tick may still be in the skin, have your veterinarian take a look.",
+      },
+      { type: "heading", text: "Can a groomer get rid of fleas?" },
+      {
+        type: "paragraph",
+        text: "A groomer can get rid of the fleas that are on your pet that day. A bath with flea treatment followed by a thorough comb-out removes live fleas and flea dirt from the coat. Flea treatment and removal are on our service list for dogs, and flea removal for cats. What a groom can't do is clear fleas from your home and yard or stop new ones from jumping back on afterward. That takes a vet-recommended preventive used on every pet in the house. If you know your pet has fleas, mention it when you book so we can plan for it.",
       },
       { type: "heading", text: "What grooming can do" },
       {
@@ -375,6 +385,11 @@ export const blogPosts: BlogPost[] = [
       {
         type: "paragraph",
         text: "Most grooming routines focus on coat, nails, and ears — dental care is easy to overlook in the mix. But a dog's teeth and gums benefit from regular attention just as much as their coat does, and it's worth building into the same routine rather than treating it as a separate concern.",
+      },
+      { type: "heading", text: "Do groomers brush dogs' teeth?" },
+      {
+        type: "paragraph",
+        text: "Many do, and at Pampered Puppies teeth brushing is part of our regular dog grooming service list, so you can ask for it at any appointment. A brushing at the groomer's clears surface plaque and freshens breath, but it doesn't remove hardened tartar or clean below the gumline. That takes a dental cleaning at your vet. For the best results, pair it with brushing at home a few times a week.",
       },
       { type: "heading", text: "Why it matters beyond fresh breath" },
       {
