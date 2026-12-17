@@ -135,6 +135,16 @@ export function Footer() {
         <a href="https://www.tongfluence.com" className="whitespace-nowrap underline underline-offset-2 hover:opacity-80">
           Website by Tongfluence
         </a>
+        <p className="mt-2 px-4">
+          <Link href={PATHS.privacy} className="underline underline-offset-2 hover:text-bw-red-dark">
+            Privacy Policy
+          </Link>
+          {" | "}
+          <Link href={PATHS.terms} className="underline underline-offset-2 hover:text-bw-red-dark">
+            Terms
+          </Link>
+        </p>
+        <p className="mt-1 px-4">{business.operatorLine}</p>
       </div>
     </footer>
   );

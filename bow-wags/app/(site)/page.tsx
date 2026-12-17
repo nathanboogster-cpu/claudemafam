@@ -9,6 +9,7 @@ import { PhotoPlaceholder } from "@/components/PhotoPlaceholder";
 import { FaqBlock } from "@/components/FaqBlock";
 import { DaycarePricingTable } from "@/components/DaycarePricingTable";
 import { BoardingPricingTable } from "@/components/BoardingPricingTable";
+import { ContactForm } from "@/components/ContactForm";
 import { CheckIcon, StarIcon, SyringeIcon, ClipboardIcon, HouseIcon, ScissorsIcon } from "@/components/icons";
 import {
   business,
@@ -465,6 +466,15 @@ export default function HomePage() {
             <ReserveButton location="final_cta" variant="ghost" className="bg-white" />
             <CallButton location="final_cta" variant="secondary" className="border-white text-white hover:bg-white/10" />
           </div>
+        </div>
+      </section>
+
+      {/* Send Us a Message: the website's text message opt-in form. It lives on
+          the home page as well as /contact because the A2P registration names
+          the home page as the opt-in URL. */}
+      <section className="bg-bw-cream">
+        <div className="mx-auto max-w-3xl px-4 py-16">
+          <ContactForm location="home_form" />
         </div>
       </section>
     </>

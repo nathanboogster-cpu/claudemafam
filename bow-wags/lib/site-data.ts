@@ -22,6 +22,13 @@ export const SITE_URL = RAW_SITE_URL.replace(/^https?:\/\/bowwags\.com$/i, "http
 export const business = {
   name: "Bow Wags",
   legalName: "Bow Wags, LLC",
+  // A2P 10DLC (text message) registration values, exactly as registered:
+  // the legal name on the IRS letter, the consent name used in the opt-in
+  // checkboxes and the text program's name. Don't reword these.
+  legalEntity: "Bow Wags LLC",
+  smsConsentName: "Bow Wags (Bow Wags LLC)",
+  smsProgramName: "Bow Wags Text Messages",
+  operatorLine: "Bow Wags is operated by Bow Wags LLC.",
   tagline: "Dog Daycare, Boarding & Grooming in Marietta, GA",
   phoneDisplay: "(678) 744-9247",
   // The business also brands its number as (678) 744-WAGS — same digits.
@@ -545,6 +552,8 @@ export const PATHS = {
   faq: "/faq",
   contact: "/contact",
   blog: "/blog",
+  privacy: "/privacy-policy",
+  terms: "/terms",
 } as const;
 
 export const blogPostPath = (slug: string) => `/blog/${slug}`;
