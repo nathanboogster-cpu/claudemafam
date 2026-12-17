@@ -23,7 +23,7 @@ export default function TermsPage() {
       intro={
         <>
           These terms cover your use of this website and of the {business.name} text message program. By using the site or opting in to texts you
-          agree to them.
+          agree to them. {business.name} is a DBA of {business.legalEntity}
         </>
       }
       sections={[

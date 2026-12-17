@@ -23,7 +23,7 @@ export default function PrivacyPage() {
       intro={
         <>
           This policy explains what {business.name} (&quot;we&quot;, &quot;us&quot;) collects when you use this website, call or text us, or book
-          a grooming appointment, and what we do with it.
+          a grooming appointment, and what we do with it. {business.name} is a DBA of {business.legalEntity}
         </>
       }
       sections={[
