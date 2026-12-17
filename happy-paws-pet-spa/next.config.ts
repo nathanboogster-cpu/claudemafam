@@ -17,11 +17,11 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
   },
-  // The stylesheet is small, so inline it rather than make the first mobile
-  // visit wait on a render-blocking CSS request.
-  experimental: {
-    inlineCss: true,
-  },
+  // The stylesheet is served as a linked, cached file, not inlined. Inlined,
+  // it put ~67 KB of CSS ahead of the page content, which pushed the contact
+  // form's SMS consent checkboxes past the first 100,000 characters of HTML.
+  // Compliance checkers that read only the start of a page (GoHighLevel's A2P
+  // check reported "No checkboxes found") then miss the opt-in entirely.
   // One canonical host. The bare domain goes to www in a single 301.
   // At launch, once the domain points at Vercel, add the project's
   // "<project>.vercel.app" alias to this list so Google never indexes it as

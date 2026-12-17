@@ -49,18 +49,18 @@ export default function PrivacyPage() {
           h2: "Text messages",
           paragraphs: [
             <>
-              Our text message program is called <strong>{business.name} Text Messages</strong>. If you give us your mobile number and tick a consent
-              box, or text us first, we may text you about your appointment (reminders and grooming updates). If you tick the separate marketing
-              box, we may also text you offers and rebooking reminders, up to 4 messages per month.
+              Our text message program is called <strong>{business.name} Text Messages</strong>. If you give us your mobile number and tick the
+              non-marketing consent box, or text us first, we may text you about your appointments (appointment reminders, grooming updates and
+              service confirmations). If you tick the separate marketing box, we may also text you grooming tips, seasonal offers and rebooking
+              reminders.
             </>,
-            "Message frequency varies. Message and data rates may apply. Reply STOP at any time to opt out, or HELP for help. Consent to receive texts is not required to use our services.",
+            "Message frequency may vary, up to 4 messages per month. Message & data rates may apply. Text HELP for assistance, reply STOP to opt out. Consent to receive texts is not required to use our services.",
             <>
               <strong>
-                We do not sell, rent or share your mobile number or your text message consent with third parties or affiliates for marketing or
-                promotional purposes.
-              </strong>{" "}
-              Text messaging originator opt-in data and consent are never shared with any third party, apart from the service providers that
-              deliver our messages on our behalf.
+                No mobile information will be shared with third parties/affiliates for marketing/promotional purposes. Information sharing to
+                subcontractors in support services, such as customer service, is permitted. All other use case categories exclude text messaging
+                originator opt-in data and consent; this information will not be shared with any third parties.
+              </strong>
             </>,
           ],
         },

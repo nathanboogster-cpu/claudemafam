@@ -34,25 +34,25 @@ export default function TermsPage() {
               <strong>Program name:</strong> {business.name} Text Messages.
             </>,
             <>
-              <strong>What you&apos;ll receive:</strong> if you opt in, appointment reminders and grooming updates. If you separately opt in to
-              marketing, offers and rebooking reminders, up to 4 messages per month.
+              <strong>What you&apos;ll receive:</strong> if you opt in, non-marketing texts about your appointments: appointment reminders, grooming
+              updates and service confirmations. If you separately opt in to marketing, grooming tips, seasonal offers and rebooking reminders.
             </>,
             <>
-              <strong>Message frequency</strong> varies with your appointments.
+              <strong>Message frequency:</strong> Message frequency may vary, up to 4 messages per month.
             </>,
             <>
-              <strong>Cost:</strong> message and data rates may apply, depending on your mobile plan.
+              <strong>Cost:</strong> Message &amp; data rates may apply, depending on your mobile plan.
             </>,
             <>
-              <strong>To stop:</strong> reply STOP to any message. You&apos;ll get one confirmation and no further texts.
+              <strong>To stop:</strong> reply STOP to any message to opt out. You&apos;ll get one confirmation and no further texts.
             </>,
             <>
-              <strong>For help:</strong> reply HELP, call{" "}
+              <strong>For help:</strong> text HELP for assistance, or call{" "}
               <a href={business.phoneHref} data-track="hp_call_click" data-loc="terms" className={link}>{business.phoneDisplay}</a> or email{" "}
               <a href={business.emailHref} data-track="hp_email_click" data-loc="terms" className={link}>{business.email}</a>.
             </>,
             "Consent to receive texts is not required to use our services.",
-            "Mobile carriers are not liable for delayed or undelivered messages.",
+            "Carriers are not liable for delayed or undelivered messages.",
             <>
               How we handle your number is explained in our <Link href={PATHS.privacy} className={link}>Privacy Policy</Link>. We never sell or share
               mobile numbers or text consent for marketing.
