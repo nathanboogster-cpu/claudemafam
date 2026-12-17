@@ -14,6 +14,7 @@ import { Eyebrow } from "@/components/Eyebrow";
 import { StatBand } from "@/components/StatBand";
 import { GalleryPhotoCard } from "@/components/GalleryPhotoCard";
 import { ProcessSteps } from "@/components/ProcessSteps";
+import { ContactForm } from "@/components/ContactForm";
 
 export const metadata: Metadata = {
   title: "Dog & Cat Grooming in Victorville, CA | Pampered Puppies",
@@ -253,6 +254,12 @@ export default function HomePage() {
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <CallButton location="home_bottom" label={`Call Now — ${business.phoneDisplay}`} />
           <BookButton location="home_bottom" />
+        </div>
+      </section>
+
+      <section id="send-us-a-message" className="bg-white border-t border-border">
+        <div className="mx-auto max-w-3xl px-4 py-14">
+          <ContactForm />
         </div>
       </section>
     </div>
