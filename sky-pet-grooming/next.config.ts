@@ -12,11 +12,10 @@ const nextConfig: NextConfig = {
   // Every URL on this site ends in a slash (/mobile-pet-grooming/, /faq/ ...).
   trailingSlash: true,
   poweredByHeader: false,
-  // The stylesheet is a few KB, so inline it rather than make the first
-  // mobile visit wait on a render-blocking CSS request.
-  experimental: {
-    inlineCss: true,
-  },
+  // CSS is served as a normal stylesheet, not inlined. Inlining put ~40 KB of
+  // CSS in front of the page, which pushed the home page's text message
+  // consent form past the first 100,000 characters of HTML that A2P opt-in
+  // checkers read. Keep the form inside that window.
   // Owner photos live in public/photos/ as 1280px WebP sources; next/image
   // serves resized AVIF/WebP from them. Only those files and the logo may be
   // optimized, with no query strings.
