@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { smsConsentText } from "@/lib/sms-consent";
 
 // Receives the contact form and passes it to the CRM. Set LEAD_WEBHOOK_URL
 // (a GoHighLevel inbound webhook) in the Vercel project to switch it on.
@@ -25,7 +26,10 @@ export async function POST(request: Request) {
     message: clean(body.message, 2000),
     smsConsentService: body.smsConsentService === true,
     smsConsentMarketing: body.smsConsentMarketing === true,
+    smsConsentServiceText: smsConsentText.service,
+    smsConsentMarketingText: smsConsentText.marketing,
     page: clean(body.page, 300),
+    pageUrl: clean(body.pageUrl, 500),
     source: "pamperedpuppiespetgrooming.com contact form",
     submittedAt: new Date().toISOString(),
   };

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { business, PATHS } from "@/lib/site-data";
 import { trackEvent } from "@/lib/track";
+import { smsConsentText } from "@/lib/sms-consent";
 
 const input =
   "mt-1.5 block w-full rounded-xl border border-border bg-white px-4 py-3 text-base text-ink placeholder:text-ink-soft/60 focus:border-terracotta focus:outline-none";
@@ -29,6 +30,7 @@ export function ContactForm() {
       smsConsentService: form.get("smsConsentService") === "on",
       smsConsentMarketing: form.get("smsConsentMarketing") === "on",
       page: window.location.pathname,
+      pageUrl: window.location.href,
     };
     setState("sending");
     try {
@@ -39,7 +41,7 @@ export function ContactForm() {
       });
       const json = await res.json().catch(() => ({}));
       if (json.ok) {
-        trackEvent("lead_submit", { location: "contact_form" });
+        trackEvent("lead_submit", { location: data.page === "/" ? "home_form" : "contact_form" });
         setState("sent");
         return;
       }
@@ -102,19 +104,11 @@ export function ContactForm() {
         <legend className="sr-only">Text message consent (optional)</legend>
         <label className="flex gap-3">
           <input type="checkbox" name="smsConsentService" className="mt-1 h-5 w-5 shrink-0 accent-terracotta" />
-          <span>
-            I consent to receive non-marketing text messages from {business.dbaName} ({business.legalEntity}) about my appointments, such as
-            appointment reminders, grooming updates and service confirmations. Message frequency may vary, up to 4 messages per month. Message
-            &amp; data rates may apply. Text HELP for assistance, reply STOP to opt out.
-          </span>
+          <span>{smsConsentText.service}</span>
         </label>
         <label className="flex gap-3">
           <input type="checkbox" name="smsConsentMarketing" className="mt-1 h-5 w-5 shrink-0 accent-terracotta" />
-          <span>
-            I consent to receive marketing text messages from {business.dbaName} ({business.legalEntity}), such as grooming tips, seasonal offers
-            and rebooking reminders. Message frequency may vary, up to 4 messages per month. Message &amp; data rates may apply. Text HELP for
-            assistance, reply STOP to opt out.
-          </span>
+          <span>{smsConsentText.marketing}</span>
         </label>
         <p>
           <Link href={PATHS.privacy} className="font-semibold text-terracotta underline underline-offset-4">
