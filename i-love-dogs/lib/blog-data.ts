@@ -884,6 +884,61 @@ export const blogPosts: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: "dry-winter-skin-and-coat-in-dogs",
+    title: "Dry, Flaky, Staticky: Helping Your Dog's Skin and Coat Through Winter",
+    seoTitle: "Dry Winter Skin and Coat in Dogs | Bryn Mawr, PA",
+    description:
+      "Heated homes and cold walks dry out a dog's skin and coat. What helps, what to avoid, and how deep conditioning fits in. From I Love Dogs in Bryn Mawr, PA.",
+    date: "2026-12-17",
+    category: "Coat Care",
+    kind: "service",
+    tag: "Full Spa Day",
+    excerpt: "If your dog's coat looks dull, feels rough or crackles with static this time of year, dry winter air is usually the reason.",
+    relatedPath: `${PATHS.dogGrooming}#pricing`,
+    relatedLabel: "See all three packages and prices",
+    content: [
+      {
+        type: "paragraph",
+        text: "Around the Main Line, this is the time of year when owners start noticing it: a little white flaking on the back, a coat that looks dull instead of shiny, or a small zap of static when you pet your dog. Most of the time the cause is simple. The furnace is running, the air indoors is dry, and your dog's skin is losing moisture the same way ours does.",
+      },
+      { type: "heading", text: "What dries a dog's coat out in winter" },
+      {
+        type: "list",
+        items: [
+          "Dry indoor heat, which pulls moisture out of skin and hair.",
+          "Cold, windy walks, followed by a warm house, over and over.",
+          "Bathing too often at home with a harsh or human shampoo, which strips the coat's natural oils.",
+          "Leaving the coat damp after a bath or a wet walk, which can irritate the skin underneath.",
+        ],
+      },
+      { type: "heading", text: "Simple things that help at home" },
+      {
+        type: "list",
+        items: [
+          "Brush a few times a week. Brushing spreads the skin's natural oils down the coat and lifts out dead hair and flakes.",
+          "Don't over-bathe. Between grooms, wipe muddy paws and legs with a damp cloth instead of giving a full bath every time.",
+          "If you do bathe at home, use a shampoo made for dogs, rinse thoroughly, and dry your dog completely before they go back outside.",
+          "Keep fresh water out all day. Dogs drink less when it's cold, and hydration shows in the skin.",
+          "A room humidifier can help the whole household, dog included.",
+        ],
+      },
+      { type: "heading", text: "Where a salon groom helps" },
+      {
+        type: "paragraph",
+        text: "Every package at our salon starts with a warm bath from our tankless system, washed with chemical-free products, followed by a full blow dry and brushing, so your dog doesn't head back into the cold with a damp coat. For a coat that's looking dry or dull, our Full Spa Day (from $150) includes a skin and coat treatment, which can be deep conditioning, along with paw balm for pads that take a beating from cold sidewalks.",
+      },
+      { type: "heading", text: "When it's more than dry air" },
+      {
+        type: "paragraph",
+        text: "A little winter flaking is common. Constant scratching or licking, red or broken skin, bald patches, scabs, a greasy or smelly coat, or flaking that doesn't improve are worth showing your vet. Allergies, skin infections, parasites and other health problems can look like dry skin at first, and they need more than a bath. Ask your vet too before adding supplements or changing your dog's diet.",
+      },
+      {
+        type: "paragraph",
+        text: "Call 610-525-7387 to book a groom at 723 County Line Rd, or ask about pickup and delivery from your address. Prices are quoted when we meet your dog, based on size, coat length, coat type and condition.",
+      },
+    ],
+  },
 ];
 
 export function getBlogPost(slug: string) {
