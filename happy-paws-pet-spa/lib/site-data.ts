@@ -43,6 +43,8 @@ const MAPS_QUERY = "Happy+Paws+Pet+Spa%2C+5131+Florida+Ave+S+%236%2C+Lakeland%2C
 
 export const business = {
   name: "Happy Paws Pet Spa",
+  // The registered company that trades as Happy Paws Pet Spa (DBA disclosure).
+  legalEntity: "LLSSRS Enterprises, Inc.",
   shortName: "Happy Paws",
   owner: "Laura Schulhofer",
   phoneDisplay: "(863) 644-4223",

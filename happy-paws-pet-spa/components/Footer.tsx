@@ -111,6 +111,7 @@ export function Footer() {
           <p className="text-white/65">
             © {new Date().getFullYear()} {business.name}. Website by{" "}
             <a href="https://www.tongfluence.com/" target="_blank" rel="noopener" className={linkClass}>Tongfluence</a>.
+            <span className="mt-1 block">{business.name} is a DBA of {business.legalEntity}</span>
           </p>
         </div>
       </div>
