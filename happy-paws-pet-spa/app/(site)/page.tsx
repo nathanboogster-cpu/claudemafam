@@ -4,6 +4,7 @@ import { PATHS, areaPath, business, dogPriceGroups, googleRating, homeFaqs, serv
 import { blogPosts } from "@/lib/blog-data";
 import { AreaMap } from "@/components/AreaMap";
 import { ClosingBand } from "@/components/ClosingBand";
+import { ContactForm } from "@/components/ContactForm";
 import { CtaPair, DirectionsButton, LinkButton, PhoneLink } from "@/components/Cta";
 import { FaqBlock } from "@/components/FaqBlock";
 import { GoogleBadge, RatingPanel, ReviewTopics } from "@/components/GoogleRating";
@@ -282,6 +283,21 @@ export default function HomePage() {
       </section>
 
       <RelatedArticles posts={blogPosts.slice(0, 3)} title="Grooming guides for Lakeland pet owners" />
+
+      {/* Message form: the text message opt-in lives on the homepage too. */}
+      <section id="message" className="bg-paper">
+        <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6 sm:py-20">
+          <SectionHeading
+            center
+            eyebrow="Send a message"
+            title="Send Us a Message"
+            intro="Not urgent? Write to us and we'll reply during salon hours. For a same-week appointment, calling or texting is quicker."
+          />
+          <div className="mt-10">
+            <ContactForm showConsentHeading />
+          </div>
+        </div>
+      </section>
 
       <ClosingBand title="Ready to book your dog or cat?" location="home_closing" />
     </>

@@ -14,7 +14,13 @@ type State = "idle" | "sending" | "sent" | "email" | "error";
 // message consent boxes carriers require. The message goes to /api/lead; if
 // the CRM webhook isn't connected yet, the visitor's email app opens with the
 // message filled in, so nothing is lost.
-export function ContactForm() {
+// The consent wording is built as single strings so the server HTML carries
+// each label as one unbroken sentence, which is what carrier and CRM
+// compliance checkers read.
+const consentService = `I consent to receive non-marketing text messages from ${business.name} (${business.legalEntity}) about my appointments, such as appointment reminders, grooming updates and service confirmations. Message frequency may vary, up to 4 messages per month. Message & data rates may apply. Text HELP for assistance, reply STOP to opt out.`;
+const consentMarketing = `I consent to receive marketing text messages from ${business.name} (${business.legalEntity}), such as grooming tips, seasonal offers and rebooking reminders. Message frequency may vary, up to 4 messages per month. Message & data rates may apply. Text HELP for assistance, reply STOP to opt out.`;
+
+export function ContactForm({ showConsentHeading = false }: { showConsentHeading?: boolean }) {
   const [state, setState] = useState<State>("idle");
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -29,6 +35,9 @@ export function ContactForm() {
       smsConsentService: form.get("smsConsentService") === "on",
       smsConsentMarketing: form.get("smsConsentMarketing") === "on",
       page: window.location.pathname,
+      pageUrl: window.location.href,
+      consentTextService: consentService,
+      consentTextMarketing: consentMarketing,
     };
     setState("sending");
     try {
@@ -96,22 +105,14 @@ export function ContactForm() {
       <input name="company" tabIndex={-1} autoComplete="off" aria-hidden className="absolute -left-[9999px] h-0 w-0 opacity-0" />
 
       <fieldset className="space-y-3 text-sm text-ink-soft">
-        <legend className="sr-only">Text message consent (optional)</legend>
+        <legend className={showConsentHeading ? "mb-1 text-sm font-bold text-ink" : "sr-only"}>Text message consent (optional)</legend>
         <label className="flex gap-3">
           <input type="checkbox" name="smsConsentService" className="mt-1 h-5 w-5 shrink-0 accent-denim" />
-          <span>
-            I consent to receive non-marketing text messages from {business.name} ({business.legalEntity}) about my appointments, such as
-            appointment reminders, grooming updates and service confirmations. Message frequency may vary, up to 4 messages per month. Message
-            &amp; data rates may apply. Text HELP for assistance, reply STOP to opt out.
-          </span>
+          <span>{consentService}</span>
         </label>
         <label className="flex gap-3">
           <input type="checkbox" name="smsConsentMarketing" className="mt-1 h-5 w-5 shrink-0 accent-denim" />
-          <span>
-            I consent to receive marketing text messages from {business.name} ({business.legalEntity}), such as grooming tips, seasonal offers and
-            rebooking reminders. Message frequency may vary, up to 4 messages per month. Message &amp; data rates may apply. Text HELP for
-            assistance, reply STOP to opt out.
-          </span>
+          <span>{consentMarketing}</span>
         </label>
         <p>
           <Link href={PATHS.privacy} className="font-semibold text-denim underline underline-offset-4">Privacy Policy</Link>
