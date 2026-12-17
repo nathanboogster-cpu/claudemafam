@@ -597,6 +597,43 @@ export const blogPosts: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: "anal-gland-expression-what-it-is-and-why-it-matters",
+    title: "Anal Gland Expression: What It Is and Why It's Part of a Groom",
+    description:
+      "What anal glands do, why some dogs need help emptying them, and the signs that a dog is overdue for expression.",
+    date: "2026-12-17",
+    category: "Pet Care",
+    excerpt:
+      "It's not the most popular topic at a grooming appointment, but skipping it causes real discomfort when a dog's glands don't empty on their own.",
+    relatedPath: PATHS.dog,
+    relatedLabel: "See our Dog Grooming services",
+    content: [
+      {
+        type: "paragraph",
+        text: "Anal gland expression isn't the most popular topic to bring up at a grooming appointment, but skipping it causes real discomfort for a dog whose glands don't empty on their own. A quick look at what these glands actually do makes it easier to understand why it's part of a routine groom in the first place.",
+      },
+      { type: "heading", text: "What anal glands do" },
+      {
+        type: "paragraph",
+        text: "Dogs have two small glands near the rear that normally release a small amount of fluid on their own during a bowel movement. For most dogs that's the end of it — but some dogs, often smaller breeds or those with a certain body type, don't empty these glands fully on their own, and the fluid builds up over time instead.",
+      },
+      { type: "heading", text: "Signs a dog is overdue" },
+      {
+        type: "list",
+        items: [
+          "Scooting along the floor on their rear",
+          "Excessive licking or biting at the area under the tail",
+          "A strong, distinct odor that wasn't there before",
+          "Visible swelling or your dog seeming uncomfortable sitting down",
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "If the area looks red, swollen, or draining, or the glands seem impacted repeatedly despite regular expression, that goes beyond routine grooming — have a veterinarian take a look, since a true impaction sometimes needs medical treatment. Anal gland expression is part of our regular dog grooming service list, so it's an easy thing to have checked and handled at a routine appointment rather than something to manage on your own.",
+      },
+    ],
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
