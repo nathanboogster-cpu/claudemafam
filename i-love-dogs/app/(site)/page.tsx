@@ -15,6 +15,7 @@ import { WhyChooseUs } from "@/components/WhyChooseUs";
 import { BottomCta } from "@/components/BottomCta";
 import { Photo } from "@/components/Photo";
 import { RecentWork } from "@/components/RecentWork";
+import { ContactForm } from "@/components/ContactForm";
 
 export const metadata = pageMetadata({
   title: "Dog Grooming in Bryn Mawr, PA | I Love Dogs Pet Grooming",
@@ -186,6 +187,13 @@ export default function HomePage() {
       </section>
 
       <BottomCta title="Ready to book your dog's groom?" location="home_bottom" />
+
+      {/* Send Us a Message: the website's text message opt-in form. It lives on
+          the home page as well as /contact/ because the A2P registration names
+          the home page as the opt-in URL. */}
+      <section className="mx-auto max-w-3xl px-4 py-14">
+        <ContactForm location="home_form" />
+      </section>
     </div>
   );
 }

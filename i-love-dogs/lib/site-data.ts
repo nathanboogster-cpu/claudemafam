@@ -203,6 +203,8 @@ export const PATHS = {
   contact: "/contact/",
   gallery: "/gallery/",
   blog: "/blog/",
+  privacy: "/privacy-policy/",
+  terms: "/terms/",
 } as const;
 
 // Town pages. I Love Dogs has ONE salon (Bryn Mawr, see business.addressFull);

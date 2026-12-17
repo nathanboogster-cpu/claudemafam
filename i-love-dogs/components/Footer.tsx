@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { business, companyNav, serviceNav, areaNavLinks, serviceAreaGeneral } from "@/lib/site-data";
+import { business, companyNav, serviceNav, areaNavLinks, serviceAreaGeneral, PATHS } from "@/lib/site-data";
 import { DirectionsLink, EmailLink, PhoneLink } from "./CTAButton";
+import { DISCLOSURE_LINE } from "@/lib/sms-consent";
 
 export function Footer() {
   return (
@@ -68,6 +69,16 @@ export function Footer() {
         <a href="https://www.tongfluence.com" className="inline-flex min-h-6 items-center whitespace-nowrap underline underline-offset-2 hover:opacity-80">
           Website by Tongfluence
         </a>
+        <p className="mt-1 px-4">
+          <Link href={PATHS.privacy} className="inline-flex min-h-6 items-center underline underline-offset-2 hover:text-brand">
+            Privacy Policy
+          </Link>
+          {" | "}
+          <Link href={PATHS.terms} className="inline-flex min-h-6 items-center underline underline-offset-2 hover:text-brand">
+            Terms
+          </Link>
+        </p>
+        {DISCLOSURE_LINE && <p className="mt-1 px-4">{DISCLOSURE_LINE}</p>}
       </div>
     </footer>
   );
