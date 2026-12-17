@@ -5,6 +5,7 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd, breadcrumbSchema } from "@/lib/schema";
 import { PhotoPlaceholder } from "@/components/PhotoPlaceholder";
 import { TrackedPhoneLink } from "@/components/TrackedPhoneLink";
+import { ContactForm } from "@/components/ContactForm";
 
 const pageUrl = `${SITE_URL}${PATHS.contact}`;
 
@@ -104,6 +105,9 @@ export default function ContactPage() {
                 <BookButton location="contact_main" />
                 <CallButton location="contact_main" variant="secondary" />
               </div>
+            </div>
+            <div className="mt-8">
+              <ContactForm />
             </div>
           </div>
         </div>

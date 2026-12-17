@@ -34,6 +34,11 @@ export const business = {
   googleReviewLink: "https://share.google/i7uzWVzW7akDJWenj",
   // Online booking widget (DaySmart) — every "Book Now" CTA links here.
   bookingUrl: "https://book.daysmart.com/booking/service?DSID=DC-2233532",
+  // Legal entity and DBA exactly as Ellen gave them on her A2P (review texts)
+  // form, 2026-12-15. Shown in the footer DBA line and on /privacy-policy and
+  // /terms, which carriers check before approving text messaging.
+  dbaName: "Pampered Puppies Pet Grooming",
+  legalEntity: "SE Legacy Trading LLC",
 } as const;
 
 // HOURS — NOT YET FINAL. Three sources conflict (Thryv site, GBP, Yelp). Per the
@@ -226,6 +231,8 @@ export const PATHS = {
   anxious: "/anxious-senior-dog-grooming-victorville-ca",
   membership: "/vip-membership",
   blog: "/blog",
+  privacy: "/privacy-policy",
+  terms: "/terms",
 } as const;
 
 // Mobile service-area pages. Pampered Puppies has ONE physical location
