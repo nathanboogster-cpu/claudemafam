@@ -100,22 +100,25 @@ export function ContactForm() {
         <label className="flex gap-3">
           <input type="checkbox" name="smsConsentService" className="mt-1 h-5 w-5 shrink-0 accent-denim" />
           <span>
-            I consent to receive non-marketing text messages from {business.name} about my appointment, such as reminders and grooming updates. Message
-            frequency varies. Message and data rates may apply. Reply HELP for help or STOP to opt out.
+            I consent to receive non-marketing text messages from {business.name} ({business.legalEntity}) about my appointments, such as
+            appointment reminders, grooming updates and service confirmations. Message frequency may vary, up to 4 messages per month. Message
+            &amp; data rates may apply. Text HELP for assistance, reply STOP to opt out.
           </span>
         </label>
         <label className="flex gap-3">
           <input type="checkbox" name="smsConsentMarketing" className="mt-1 h-5 w-5 shrink-0 accent-denim" />
           <span>
-            I consent to receive marketing text messages from {business.name}, such as offers and rebooking reminders. Message frequency varies. Message
-            and data rates may apply. Reply HELP for help or STOP to opt out.
+            I consent to receive marketing text messages from {business.name} ({business.legalEntity}), such as grooming tips, seasonal offers and
+            rebooking reminders. Message frequency may vary, up to 4 messages per month. Message &amp; data rates may apply. Text HELP for
+            assistance, reply STOP to opt out.
           </span>
         </label>
         <p>
-          Consent is not required to use our services. See our{" "}
-          <Link href={PATHS.privacy} className="font-semibold text-denim underline underline-offset-4">Privacy Policy</Link> and{" "}
-          <Link href={PATHS.terms} className="font-semibold text-denim underline underline-offset-4">Terms</Link>.
+          <Link href={PATHS.privacy} className="font-semibold text-denim underline underline-offset-4">Privacy Policy</Link>
+          {" | "}
+          <Link href={PATHS.terms} className="font-semibold text-denim underline underline-offset-4">Terms of Service</Link>
         </p>
+        <p>Consent is not required to use our services.</p>
       </fieldset>
 
       <button type="submit" disabled={state === "sending"} className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-denim px-6 text-base font-bold text-white hover:bg-denim-deep disabled:opacity-60 sm:w-auto">
