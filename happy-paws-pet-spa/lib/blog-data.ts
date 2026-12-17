@@ -189,6 +189,42 @@ export const blogPosts: BlogPost[] = [
       { type: "callout", text: "If you think your dog is matted, call (863) 644-4223 or text (863) 393-6530. We'd rather see it early, when brushing out is still an option." },
     ],
   },
+  {
+    slug: "cat-nail-caps",
+    title: "Nail Caps for Cats: How They Work and Whether Your Cat Needs Them",
+    seoTitle: "Nail Caps for Cats: How They Work in Lakeland, FL",
+    description:
+      "Soft nail caps cover a cat's claws so scratching does less damage. How they work, how long they last and what nail cap application costs at our Lakeland salon.",
+    publishedAt: "2026-12-17",
+    photo: "long-haired-cat-after-groom",
+    question: "What are nail caps for cats?",
+    shortAnswer:
+      "Nail caps are small, soft covers glued over the tips of a cat's claws so scratching doesn't tear furniture or skin. The cat can still stretch, scratch and pull its claws in as normal. They fall off on their own as the nail grows, usually within a few weeks. At Happy Paws Pet Spa in Lakeland, nail cap application is $25.",
+    relatedServiceSlugs: ["cat-grooming"],
+    blocks: [
+      { type: "p", text: "Scratching is normal cat behavior. Cats scratch to stretch, to mark their spot and to shed the old outer layer of their claws. You can't train it out of them, and you shouldn't try. Nail caps let your cat keep doing it without shredding the couch or the kids' arms." },
+      { type: "h2", text: "How nail caps work" },
+      { type: "list", items: [
+        "The nails are trimmed first, then a soft cap is fitted over each claw and held on with an adhesive made for the job.",
+        "Most owners cap the front paws only, since that's where the furniture damage comes from.",
+        "The cat can still extend and pull back its claws. The caps just blunt the tips.",
+        "As the nail grows and the old outer layer sheds, the caps come off with it. They usually last several weeks, and they don't all fall off at once.",
+      ] },
+      { type: "h2", text: "Cats that do well with nail caps" },
+      { type: "list", items: [
+        "Indoor cats that scratch furniture, carpet or doors.",
+        "Homes with babies, small children or older adults with thin skin.",
+        "Owners looking for a humane alternative to declawing.",
+      ] },
+      { type: "h2", text: "When nail caps aren't a good fit" },
+      { type: "p", text: "Outdoor cats need their claws to climb and to get away from trouble, so caps aren't a good idea for a cat that goes outside. If your cat has a problem with a toe or a nail, such as a cracked or bleeding nail, swelling, or a nail growing into the pad, that's a vet visit first." },
+      { type: "h2", text: "The first few days" },
+      { type: "p", text: "Most cats sniff and lick at the caps for a day or two and then forget about them. Check the paws now and then. When a cap comes off, the nail underneath has simply grown out. If your cat keeps chewing at the caps, or a toe looks red, swollen or sore, call your vet." },
+      { type: "h2", text: "Pair them with a regular nail trim" },
+      { type: "p", text: "Short nails are the start of any nail cap plan. If you'd rather skip the caps, regular nail trims still take the sharp tips off. Our brush, sanitary and nails visit, with no bath, is $40, and nail trims are part of our full cat haircut package." },
+      { type: "callout", text: "Nail cap application is $25 at Happy Paws Pet Spa on South Florida Avenue. Call (863) 644-4223 or text (863) 393-6530 to book. We're open Tuesday to Saturday, 8am–5pm." },
+    ],
+  },
 ];
 
 export const getPost = (slug: string) => blogPosts.find((p) => p.slug === slug);

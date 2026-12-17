@@ -1292,6 +1292,78 @@ export const blogPosts: BlogPost[] = [
     ],
     relatedServiceSlugs: ["dog-grooming", "dog-bath-and-brush", "nail-trim-ear-cleaning"],
   },
+  {
+    slug: "shih-tzu-grooming-guide",
+    title: "Shih Tzu Grooming Guide: Puppy Cuts, Face Care, and Keeping the Coat Tangle-Free",
+    metaDescription:
+      "Shih Tzus have a long, fine coat that tangles fast. How often to groom, how to brush at home, which cut fits your routine, and how to care for that face.",
+    excerpt:
+      "That long, silky Shih Tzu coat takes real upkeep. Here's how often to book, how to brush between visits, and how to choose a cut you can live with.",
+    eyebrow: "Breed Grooming Guides",
+    publishedAt: "2026-12-17",
+    heroPhotoKey: "grayWhiteShihTzuBlackCollar",
+    body: [
+      {
+        type: "p",
+        text: "Shih Tzus are one of the most popular small breeds in Funkstown, Hagerstown, and everywhere else, and they're easy to love. Their coat is another story. A Shih Tzu has hair that keeps growing rather than shedding out on a cycle, so loose hair stays caught in the coat instead of landing on your couch. That's great for your floors and hard on the coat, because trapped hair is what turns into tangles and mats.",
+      },
+      { type: "h2", text: "How Often Should a Shih Tzu Be Groomed?" },
+      {
+        type: "p",
+        text: "Most Shih Tzus do best with a full groom every 4 to 6 weeks. Dogs kept in a longer coat need the shorter end of that range and daily brushing at home. Dogs kept in a short, easy-care cut can sometimes stretch a little longer, but the face, feet, and sanitary areas still grow fast enough that going much past 6 to 8 weeks usually means hair in the eyes and tangles behind the ears.",
+      },
+      { type: "h2", text: "Picking a Cut That Fits Your Routine" },
+      {
+        type: "list",
+        items: [
+          "Short all-over cut (often called a puppy cut): the coat is trimmed to an even, manageable length over the whole body. This is the most popular choice for family pets because a quick daily brush keeps it in good shape.",
+          "Teddy bear style: a short body with a fuller, rounded face. It looks soft and sweet but the longer facial hair needs regular combing and wiping.",
+          "Long coat: the classic flowing look. It's beautiful, and it takes daily brushing all the way to the skin plus a topknot or regular trimming to keep hair out of the eyes.",
+        ],
+      },
+      {
+        type: "p",
+        text: "When you book, be honest about how much brushing actually happens at home. A shorter cut you can keep up with is better for your dog than a long coat that ends up matted and has to be clipped short anyway.",
+      },
+      { type: "h2", text: "Brushing a Shih Tzu at Home" },
+      {
+        type: "list",
+        items: [
+          "Brush in small sections, lifting the hair and working from the skin outward with a slicker or pin brush.",
+          "Follow with a metal comb. If it catches, keep working that spot gently before moving on.",
+          "Check the tangle hot spots every time: behind the ears, the armpits, the collar or harness line, the belly, and the backs of the back legs.",
+          "Keep sessions short and calm. A few minutes most days with a treat at the end beats one long wrestling match on the weekend.",
+          "Brush out tangles before a bath, never after. Water tightens tangles into mats.",
+        ],
+      },
+      { type: "h2", text: "That Face Needs Extra Attention" },
+      {
+        type: "p",
+        text: "Shih Tzus have a short muzzle, prominent eyes, and hair that grows toward the eyes, so the face is where a lot of everyday care happens. Wipe the corners of the eyes gently with a soft, damp cloth, keep the hair above the eyes trimmed short or pulled up in a topknot, and comb the beard and mustache after meals so food doesn't dry into the hair. Reddish-brown staining under the eyes is common in light-coated Shih Tzus. If you notice squinting, cloudiness, a lot of discharge, or redness in the eye itself, that's a question for your veterinarian rather than your groomer.",
+      },
+      { type: "h2", text: "Ears, Paws, and Nails" },
+      {
+        type: "list",
+        items: [
+          "Ears: Shih Tzus have floppy ears with hair that can grow into the ear canal and trap moisture. Check them weekly and keep them clean and dry, and talk to your veterinarian about odor, redness, or frequent head shaking.",
+          "Paws: hair grows between the pads and over the feet. Keeping it trimmed helps with traction on slick floors and keeps mud, snow, and ice from balling up between the toes in winter.",
+          "Nails: small dogs often don't wear their nails down on walks, so regular trims keep their stride comfortable.",
+          "Sanitary trim: keeping the hair short around the rear end helps your dog stay clean between grooms.",
+        ],
+      },
+      { type: "h2", text: "When Mats Have Already Formed" },
+      {
+        type: "p",
+        text: "If a Shih Tzu's coat has matted close to the skin, the kindest option is often to clip it short and start fresh. Brushing out tight mats pulls on the skin and is genuinely painful for the dog. The coat grows back, and a regular grooming schedule from there keeps it from happening again.",
+      },
+      { type: "h2", text: "Shih Tzu Grooming in Funkstown" },
+      {
+        type: "p",
+        text: "Sittin' Pretty Pet Grooming has been grooming dogs in the Funkstown area for over 40 years, and our salon is cage-free, so small dogs aren't kenneled between steps. Our full-service Dog Grooming includes a bath, brush-out, and a breed-appropriate haircut or trim, and Nail Trim & Ear Cleaning is available as part of a full groom or on its own. Call (301) 790-0466 to schedule. We're open Tuesday through Friday 8 AM to 4 PM and Saturday 8 AM to 2 PM.",
+      },
+    ],
+    relatedServiceSlugs: ["dog-grooming", "nail-trim-ear-cleaning", "dog-bath-and-brush"],
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
