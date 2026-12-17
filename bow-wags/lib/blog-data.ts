@@ -277,6 +277,72 @@ export const blogPosts: BlogPost[] = [
     ],
     relatedServiceSlugs: ["dog-grooming"],
   },
+  {
+    slug: "first-time-boarding-checklist",
+    title: "Boarding Your Dog for the First Time: A Checklist for Holiday Travel",
+    metaDescription:
+      "Traveling for the holidays? How to get your dog ready for a first boarding stay at Bow Wags in Marietta, GA: what to book, what to pack, and drop-off tips.",
+    excerpt:
+      "Headed out of town and boarding your dog for the first time? Here's what to take care of ahead of time, what to pack, and how to make drop-off easy.",
+    eyebrow: "Dog Boarding",
+    publishedAt: "2026-12-17",
+    heroImage: { src: "/images/goldendoodle-resting-indoors.jpg", alt: "A dog resting comfortably indoors at Bow Wags" },
+    body: [
+      {
+        type: "p",
+        text: "Holiday travel is when a lot of Marietta and West Cobb families board their dog for the very first time. A first stay goes much more smoothly when the paperwork is done early and your dog shows up with a few familiar things. Here's a simple checklist, working backward from the day you leave.",
+      },
+      { type: "h2", text: "A Few Weeks Before You Leave" },
+      {
+        type: "list",
+        items: [
+          `Schedule the temperament test. Every dog needs a ${temperamentTest.durationNote} (${temperamentTest.price}) before their first daycare or boarding stay, so it has to happen before your trip, not on drop-off day.`,
+          `Check vaccinations. Bow Wags requires current ${vaccinationRequirements.join(", ")}. If anything is due, ask your vet about timing, since some vaccines are best given at least several days before a stay.`,
+          "Reserve your dates. Holiday weeks are popular at boarding facilities everywhere, so calling early gives you the best chance at the dates you want.",
+          "Consider a daycare day or two. Boarding at Bow Wags includes daycare, so a couple of daycare visits ahead of time let your dog learn the place, the staff, and the playrooms before spending a night.",
+        ],
+      },
+      { type: "h2", text: "What to Pack" },
+      {
+        type: "list",
+        items: [
+          "Your dog's regular food, portioned or with clear feeding instructions. Keeping meals the same helps avoid an upset stomach from a sudden food change.",
+          "A favorite bed, blanket, or toy that smells like home.",
+          "Any medications, in their original labeled containers, with written dosing instructions.",
+          "Your phone number and an emergency contact who can make decisions if you can't be reached.",
+        ],
+      },
+      {
+        type: "p",
+        text: `Forgot the food? Bow Wags can feed the house food for ${boardingPricing.houseFoodFee.replace(/ if you.*$/, "")}, but your dog's own food is the better choice for a first stay.`,
+      },
+      { type: "h2", text: "What Your Dog's Days Look Like" },
+      {
+        type: "p",
+        text: `Boarding dogs sleep in private wooden suites rather than cages, and their days aren't spent waiting in a run. ${boardingPricing.daycareIncludedNote} For a lot of dogs, that's the difference between coming home stressed and coming home happily tired.`,
+      },
+      { type: "h2", text: "Drop-Off and Pickup Tips" },
+      {
+        type: "list",
+        items: [
+          "Keep goodbyes short and upbeat. A long, emotional goodbye tells your dog something is wrong.",
+          "Take your dog for a walk before drop-off so they arrive a little calmer.",
+          `Plan your pickup time. There's a ${boardingPricing.latePickupFee.replace(/\.$/, "")}, so an earlier pickup keeps the bill to the nights you booked.`,
+          "Expect a tired dog. A big nap and a big drink of water after a few days of play and new smells is normal.",
+        ],
+      },
+      { type: "h2", text: "A Note on Health" },
+      {
+        type: "p",
+        text: "If your dog has a health condition, is on new medication, or is a senior who tires easily, talk to your vet before the trip about whether boarding and a day of group play are a good fit. Mild tummy upset or a little extra tiredness after a stay is common. Vomiting, diarrhea that lasts, coughing, or not eating are worth a call to your vet.",
+      },
+      {
+        type: "p",
+        text: `Boarding starts at ${boardingPricing.tiers[0].price}${boardingPricing.tiers[0].unit} for ${boardingPricing.tiers[0].range.toLowerCase()}, with lower nightly rates for longer stays. ${boardingPricing.multiDogNote} Call ${business.phoneDisplay} to book the temperament test and reserve your dog's stay.`,
+      },
+    ],
+    relatedServiceSlugs: ["dog-boarding", "dog-daycare"],
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {

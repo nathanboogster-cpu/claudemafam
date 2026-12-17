@@ -429,6 +429,62 @@ const servicePosts: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: "brushing-your-dogs-teeth-at-home",
+    service: "teeth-brushing",
+    title: "Brushing Your Dog's Teeth: A Simple Routine That Actually Sticks",
+    metaDescription:
+      "How to brush a dog's or cat's teeth at home, which toothpaste to use, how often to brush, and the warning signs that mean a trip to the vet.",
+    excerpt: "Bad breath isn't just a dog thing you have to live with. Here's an easy way to start brushing, and what grooming-day brushing adds.",
+    eyebrow: "Teeth Brushing",
+    publishedAt: "2026-12-17",
+    photo: "four-small-dogs-after-grooming",
+    body: [
+      {
+        type: "p",
+        text: "Most dog owners know they should be brushing their dog's teeth. Far fewer actually do it, usually because the first attempt turned into a wrestling match. The good news is that it doesn't have to be a big production. A short, regular routine does far more than an occasional heroic effort.",
+      },
+      { type: "h2", text: "Why Brushing Matters" },
+      {
+        type: "p",
+        text: "Plaque forms on teeth every day. Left alone, it hardens into tartar along the gumline, and that's where bad breath and sore gums usually start. Small breeds, like Chihuahuas, Yorkies, Pomeranians and Shih Tzus, tend to have crowded teeth and are especially prone to buildup. Regular brushing is the simplest way to keep it under control.",
+      },
+      { type: "h2", text: "What You Need" },
+      {
+        type: "list",
+        items: [
+          "A pet toothpaste. Never use human toothpaste: many contain xylitol or other ingredients that aren't safe for dogs and cats.",
+          "A soft pet toothbrush or a finger brush. A finger brush is often easier for small dogs and cats.",
+          "A few minutes, two or three times a week at minimum. Daily is even better.",
+        ],
+      },
+      { type: "h2", text: "Starting Slowly" },
+      {
+        type: "list",
+        items: [
+          "Day one: let your pet lick a little toothpaste off your finger. Most pet toothpastes are flavored, so this part is easy.",
+          "Next few days: gently lift the lip and rub your finger along the outside of the teeth and gums.",
+          "Then add the brush, a few teeth at a time, focusing on the outer surfaces of the back teeth and canines, where tartar builds up first.",
+          "Keep it short and end with praise or a treat. Stop before your pet gets fed up.",
+        ],
+      },
+      {
+        type: "p",
+        text: "Cats can learn this too, though it usually takes more patience. Go slower, use a finger brush, and don't worry about reaching every tooth at first.",
+      },
+      { type: "h2", text: "What Grooming-Day Brushing Adds" },
+      {
+        type: "p",
+        text: `At Sky Pet Grooming, teeth brushing is a ${formatPrice(10)} add-on you can choose with a bath or a grooming package. It's an easy way to make sure brushing happens at least once every grooming visit, and it pairs well with your routine at home. It cleans the surface of the teeth; it doesn't remove hardened tartar, which takes a dental cleaning from your vet.`,
+      },
+      { type: "h2", text: "When to See the Vet" },
+      {
+        type: "p",
+        text: "Brushing helps prevent problems, but it can't fix ones that are already there. Check with your vet if you notice very bad breath that doesn't improve, red, swollen or bleeding gums, heavy brown tartar, loose or broken teeth, drooling, or your pet chewing on one side or dropping food. A yearly dental check at the vet is a good habit too.",
+      },
+      ...closeService("teeth brushing to your pet's bath or groom"),
+    ],
+  },
 ];
 
 const areaPosts: BlogPost[] = [
