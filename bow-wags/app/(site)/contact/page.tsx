@@ -7,6 +7,7 @@ import { JsonLd, breadcrumbSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/metadata";
 import { business, hours, PATHS, SITE_URL } from "@/lib/site-data";
 import { TrackedPhoneLink } from "@/components/TrackedPhoneLink";
+import { ContactForm } from "@/components/ContactForm";
 
 export const metadata: Metadata = pageMetadata({
   title: "Contact & Directions — Marietta, GA",
@@ -78,6 +79,10 @@ export default function ContactPage() {
             <CallButton location="contact_page" variant="primary" />
             <ReserveButton location="contact_page" variant="secondary" />
           </div>
+        </div>
+
+        <div className="mt-10">
+          <ContactForm location="contact_form" />
         </div>
 
         <div className="mx-auto mt-10 max-w-4xl overflow-hidden rounded-2xl border border-bw-border shadow-sm">

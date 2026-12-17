@@ -21,6 +21,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     [PATHS.gallery]: 0.6,
     [PATHS.serviceAreas]: 0.7,
     [PATHS.blog]: 0.6,
+    [PATHS.privacy]: 0.3,
+    [PATHS.terms]: 0.3,
   };
 
   const staticEntries = Object.values(PATHS).map((path) => ({
