@@ -124,6 +124,18 @@ export function Footer() {
         <a href="https://www.tongfluence.com" className="whitespace-nowrap underline underline-offset-2 hover:opacity-80">
           Website by Tongfluence
         </a>
+        <p className="mt-2 px-4">
+          <Link href={PATHS.privacy} className="underline underline-offset-2 hover:opacity-80">
+            Privacy Policy
+          </Link>
+          {" | "}
+          <Link href={PATHS.terms} className="underline underline-offset-2 hover:opacity-80">
+            Terms
+          </Link>
+        </p>
+        <p className="mt-2 px-4">
+          {business.dbaName} is a DBA of {business.legalEntity}
+        </p>
       </div>
     </footer>
   );

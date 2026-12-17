@@ -20,6 +20,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     [PATHS.gallery]: 0.6,
     [PATHS.blog]: 0.6,
     [PATHS.employment]: 0.3,
+    [PATHS.privacy]: 0.2,
+    [PATHS.terms]: 0.2,
   };
 
   const corePages = Object.values(PATHS).map((path) => ({
