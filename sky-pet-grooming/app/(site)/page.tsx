@@ -15,6 +15,7 @@ import { Pic } from "@/components/Pic";
 import { BottomCta } from "@/components/BottomCta";
 import { CheckIcon } from "@/components/icons";
 import { AreaLinks } from "@/components/AreaLinks";
+import { ContactForm } from "@/components/ContactForm";
 
 export const metadata = pageMetadata({
   title: "Mobile Dog & Cat Grooming, SF Peninsula | Sky Pet Grooming",
@@ -203,6 +204,15 @@ export default function HomePage() {
       </section>
 
       <BottomCta title="Ready for a groom at your door?" body={`Book online in a minute, or call ${business.phone.display}.`} location="home_bottom" />
+
+      {/* Send Us a Message: the website's text message opt-in form, directly
+          above the footer. It lives on the home page because the A2P
+          registration names the home page as the opt-in URL. */}
+      <section className="bg-sky">
+        <div className="mx-auto max-w-3xl px-4 py-16">
+          <ContactForm location="home_form" />
+        </div>
+      </section>
     </div>
   );
 }

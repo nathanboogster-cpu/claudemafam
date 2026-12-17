@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BOOKING_URL, business, mainNav, PATHS, serviceAreas } from "@/lib/site-data";
+import { BOOKING_URL, business, DISCLOSURE_LINE, mainNav, PATHS, serviceAreas } from "@/lib/site-data";
 import { PhoneLink } from "./CTAButton";
 import { Logo } from "./Logo";
 
@@ -70,6 +70,16 @@ export function Footer() {
         <a href="https://www.tongfluence.com" className="inline-flex min-h-6 items-center whitespace-nowrap underline underline-offset-2 hover:text-white">
           Website by Tongfluence
         </a>
+        <p className="mt-1 px-4">
+          <Link href={PATHS.privacy} className="inline-flex min-h-6 items-center underline underline-offset-2 hover:text-white">
+            Privacy Policy
+          </Link>
+          {" | "}
+          <Link href={PATHS.terms} className="inline-flex min-h-6 items-center underline underline-offset-2 hover:text-white">
+            Terms
+          </Link>
+        </p>
+        {DISCLOSURE_LINE && <p className="mt-1 px-4">{DISCLOSURE_LINE}</p>}
       </div>
     </footer>
   );
