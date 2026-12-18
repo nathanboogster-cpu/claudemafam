@@ -18,6 +18,9 @@ export type BlogPost = {
   // post is written for.
   area?: string;
   service?: ServiceKey;
+  // Optional, area posts only: the one service the post is about. The post
+  // links to that service page and the service page lists the post.
+  relatedService?: ServiceKey;
   title: string;
   metaDescription: string;
   excerpt: string;
@@ -945,6 +948,7 @@ const areaPosts: BlogPost[] = [
   {
     slug: "cat-grooming-at-home-san-francisco",
     area: "san-francisco",
+    relatedService: "cat-grooming",
     title: "Cat Grooming at Home: A Guide for San Francisco Cat Owners",
     metaDescription:
       "Long-haired cats mat easily and hate car rides. Brushing tips, how to handle mats safely, and why mobile cat grooming suits San Francisco homes.",
@@ -1000,6 +1004,12 @@ export function postForArea(areaKey: string): BlogPost | undefined {
 
 export function postForService(key: ServiceKey): BlogPost | undefined {
   return blogPosts.find((p) => p.service === key);
+}
+
+// Area posts written about one service (relatedService), shown on that
+// service page under its guide.
+export function areaPostsForService(key: ServiceKey): BlogPost[] {
+  return blogPosts.filter((p) => p.relatedService === key);
 }
 
 export function formatBlogDate(iso: string): string {

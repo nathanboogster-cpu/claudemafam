@@ -51,7 +51,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   const post = postFromParam((await params).slug);
   const url = `${SITE_URL}${blogPostPath(post.slug)}`;
   const area = post.area ? areaByKey(post.area) : undefined;
-  const service = post.service ? services.find((s) => s.key === post.service) : undefined;
+  const serviceKey = post.service ?? post.relatedService;
+  const service = serviceKey ? services.find((s) => s.key === serviceKey) : undefined;
   // Same kind of post (area or service), excluding this one, for "keep reading".
   const more = blogPosts.filter((p) => p.slug !== post.slug && Boolean(p.area) === Boolean(post.area)).slice(0, 3);
 
