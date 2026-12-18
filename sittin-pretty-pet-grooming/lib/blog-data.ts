@@ -1364,6 +1364,74 @@ export const blogPosts: BlogPost[] = [
     ],
     relatedServiceSlugs: ["dog-grooming", "nail-trim-ear-cleaning", "dog-bath-and-brush"],
   },
+  {
+    slug: "husky-and-malamute-grooming-guide",
+    title: "Husky and Malamute Grooming Guide: Undercoat, Coat Blows, and Why Not to Shave",
+    metaDescription:
+      "Huskies and Malamutes have a double coat built for cold. How to brush out the undercoat, get through a coat blow, bathe and dry properly, and why shaving usually backfires.",
+    excerpt:
+      "A Husky or Malamute coat is built for December weather. Here's how to keep the undercoat healthy, get through a coat blow, and why shaving usually isn't the fix.",
+    eyebrow: "Breed Grooming Guides",
+    publishedAt: "2026-12-18",
+    heroPhotoKey: "tricolorDogBandana",
+    body: [
+      {
+        type: "p",
+        text: "Siberian Huskies and Alaskan Malamutes are at their happiest this time of year. A cold, snowy December morning in Funkstown or Hagerstown is exactly their kind of weather, and their coat is the reason. Both breeds have a double coat: a dense, woolly undercoat close to the skin and longer, coarser guard hairs on top. Kept in good shape, that coat handles cold, wet, and snow remarkably well. The catch is that it only works when the undercoat is brushed out and able to breathe, and that takes more upkeep than a lot of new owners expect.",
+      },
+      { type: "h2", text: "How the Double Coat Works" },
+      {
+        type: "p",
+        text: "The soft undercoat traps a layer of air against the skin for warmth. The guard hairs shed water and snow and protect the skin from sun, scrapes, and burrs. When dead undercoat isn't brushed out, it packs down into a dense, felted layer. A packed coat holds moisture and heat against the skin instead of insulating, it hides whatever is going on with the skin underneath, and it's a common place for hot spots to start.",
+      },
+      { type: "h2", text: "Coat Blows: What to Expect" },
+      {
+        type: "p",
+        text: "Most Huskies and Malamutes shed lightly year-round, then \"blow\" their undercoat heavily about twice a year, usually in spring and again in fall. During a blow the undercoat comes out in clumps and tufts, and it can go on for a few weeks. Dogs who live mostly indoors in heated homes sometimes shed more steadily through the year instead of in two big rounds. Either way, every bit of loose undercoat you remove on purpose is undercoat that doesn't end up packed into the coat or drifting across your floors.",
+      },
+      { type: "h2", text: "Brushing a Husky or Malamute at Home" },
+      {
+        type: "list",
+        items: [
+          "Brush at least once or twice a week, and every day or two during a coat blow.",
+          "Start with an undercoat rake to pull out loose undercoat, go over the coat with a slicker brush, then finish with a wide-toothed metal comb. If the comb catches, there's still loose undercoat in that spot.",
+          "Line brush: part the coat with one hand and work a small section at a time from the skin outward. Brushing only across the guard hairs leaves the packed undercoat underneath untouched.",
+          "Spend extra time where the coat packs first: the \"pants\" on the backs of the thighs, the base and underside of the tail, behind the ears, and the thick ruff around the neck.",
+          "Go easy with bladed deshedding tools. Used too hard or too often, they can cut and thin the guard hairs that keep the coat weatherproof.",
+          "Brush out loose undercoat before any bath. Wet undercoat clumps and tightens, which makes it much harder to get out afterward.",
+        ],
+      },
+      { type: "h2", text: "Why Shaving Usually Isn't the Answer" },
+      {
+        type: "p",
+        text: "When a Husky is shedding on everything or a Malamute seems warm, shaving can look like the obvious fix. For these breeds it usually backfires. The double coat insulates against heat as well as cold, and the guard hairs protect the skin from sunburn and bug bites. A shaved double coat can also grow back unevenly, with the undercoat returning faster than the guard hairs, leaving a fuzzy, patchy coat that tangles more easily. In some dogs the coat is slow to come back at all. And shaving doesn't stop shedding: the hair that grows back still sheds, just shorter.",
+      },
+      {
+        type: "p",
+        text: "There are exceptions. A coat that's severely matted or packed tight against the skin sometimes has to be clipped for the dog's comfort, and your veterinarian may need an area shaved for a medical reason. Outside of situations like those, brushing out the undercoat does far more for a Husky or Malamute than taking the coat off.",
+      },
+      { type: "h2", text: "Baths and Drying" },
+      {
+        type: "p",
+        text: "Huskies and Malamutes tend to be clean, low-odor dogs, and most don't need frequent baths. A few times a year, or whenever they've rolled in something or come home caked in mud, is plenty for many of them. The hard part is drying. That thick undercoat holds water close to the skin, and a coat that's only towel-dried on top can stay damp underneath for hours. In cold weather that's uncomfortable, and a damp, packed undercoat is a common place for skin irritation to start. Make sure your dog is dry all the way down to the skin before heading back out into the cold.",
+      },
+      { type: "h2", text: "Paws, Nails, and Skin" },
+      {
+        type: "list",
+        items: [
+          "Keep the fur between the paw pads neatly trimmed so snow and ice don't ball up between the toes, and wipe paws after walks on salted sidewalks.",
+          "Check nails regularly. Dogs often cover fewer miles on pavement in winter, so nails can get long faster than you'd expect.",
+          "While you brush, part the coat and look at the skin. Red, moist, or raw patches, bald spots, flaky skin that doesn't improve, or a spot your dog suddenly guards are worth a call to your veterinarian. A groomer can point out something new, but only a vet can diagnose and treat it.",
+        ],
+      },
+      { type: "h2", text: "Husky and Malamute Grooming in Funkstown" },
+      {
+        type: "p",
+        text: "If your dog's undercoat has gotten ahead of you, our Deshedding Treatment is a deeper treatment for heavy-coated dogs that cuts down on loose fur, and a Dog Bath & Brush is a good refresh between seasonal sheds. Nail Trim & Ear Cleaning is available as part of a visit or on its own. Sittin' Pretty Pet Grooming has been grooming dogs in the Funkstown area for over 40 years, our salon is cage-free, so big dogs aren't kenneled between steps, and owners regularly mention how comfortable their large-breed dogs are with us. Call (301) 790-0466 to schedule. We're open Tuesday through Friday 8 AM to 4 PM and Saturday 8 AM to 2 PM.",
+      },
+    ],
+    relatedServiceSlugs: ["deshedding-treatment", "dog-bath-and-brush", "nail-trim-ear-cleaning"],
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {

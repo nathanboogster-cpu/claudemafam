@@ -939,6 +939,80 @@ export const blogPosts: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: "winter-haircut-length-for-dogs",
+    title: "Long or Short for Winter? Choosing Your Dog's Haircut Length for the Cold Months",
+    seoTitle: "Dog Haircut Length for Winter | Bryn Mawr, PA",
+    description:
+      "Should your dog's coat stay long for winter or be cut shorter? How length, snow, sweaters and mats fit together. From I Love Dogs in Bryn Mawr, PA.",
+    date: "2026-12-18",
+    category: "Seasonal Care",
+    kind: "service",
+    tag: "Dog Haircuts & Tidy-Up Trims",
+    excerpt: "A longer coat sounds warmer, but it only keeps a dog warm if it stays brushed out and dry.",
+    relatedPath: servicePath("dog-haircuts"),
+    relatedLabel: "Dog Haircuts & Tidy-Up Trims",
+    content: [
+      {
+        type: "paragraph",
+        text: "Once the cold sets in on the Main Line, a lot of owners ask the same thing: should I let my dog's coat grow out for winter, or keep it short like in summer? A longer coat sounds warmer, and for many dogs it is. But a long coat only keeps a dog warm if it stays brushed out and dry. A matted or damp coat does the opposite.",
+      },
+      { type: "heading", text: "Why length alone doesn't keep a dog warm" },
+      {
+        type: "paragraph",
+        text: "Fur insulates by trapping a layer of air close to the skin. A brushed-out coat does that well. A matted coat is packed flat and tight, so it holds very little air and soaks up moisture instead, and a wet mat sitting against the skin stays cold long after you're back inside. So the real question isn't long or short. It's how much coat you can keep brushed down to the skin between now and spring.",
+      },
+      { type: "heading", text: "When a little longer makes sense" },
+      {
+        type: "list",
+        items: [
+          "You brush most days and can run a metal comb through the coat all the way to the skin.",
+          "Your dog is small or lean and feels the cold on walks.",
+          "Your dog spends a lot of time outdoors, on long walks or out in the yard.",
+          "You're asking for a slightly longer length, not skipping haircuts until spring.",
+        ],
+      },
+      { type: "heading", text: "When shorter is the better choice" },
+      {
+        type: "list",
+        items: [
+          "Brushing tends to slip during the busy holiday weeks, and you're already finding tangles behind the ears or under the legs.",
+          "Your dog comes in from snowy walks with clumps of ice packed into the legs, belly and feet.",
+          "Your dog wears a sweater or coat for much of the day.",
+          "The coat has started to mat. Brushing out tight mats can hurt, and a shorter cut is often the kinder fix.",
+        ],
+      },
+      { type: "heading", text: "Sweaters, coats and harnesses" },
+      {
+        type: "paragraph",
+        text: "A sweater is a good idea for a small or short-coated dog on a cold walk, but it rubs. On a long, curly or wavy coat, that friction is exactly what builds mats, usually under the front legs, across the chest and wherever harness straps sit. Take the sweater off once you're home, don't leave a wet one on, and brush the areas it covers a couple of times a week.",
+      },
+      { type: "heading", text: "Shorter doesn't mean shaved" },
+      {
+        type: "paragraph",
+        text: "For curly and wavy coats, like doodles and poodles, shorter is a length choice: a full haircut can take the coat down to something easier to manage while still leaving enough on for the cold. Double-coated breeds are different. Their undercoat is what keeps them warm, and shaving a double coat isn't always a good idea because it doesn't always grow back the same. For a heavy double coat, regular brushing and a de-shedding treatment usually make more sense than a short cut. Ask us first.",
+      },
+      { type: "heading", text: "The middle option: a tidy-up trim" },
+      {
+        type: "paragraph",
+        text: "If you like your dog's current length, a tidy-up trim keeps the style and neatens the face, eyes, feet and rear. In winter that means shorter fur between the pads, so there's less to catch ice and salt (our winter paw care post covers that in more detail), plus hair kept out of the eyes, without taking the body coat down. Both the tidy-up trim and the full haircut come with The Works, from $115, along with a warm bath, blow dry, brushing, nail trim, ear cleaning and a dog-safe cologne spritz.",
+      },
+      { type: "heading", text: "Keeping a winter coat in good shape" },
+      {
+        type: "list",
+        items: [
+          "Towel your dog dry after snowy or rainy walks, especially the legs, belly and armpits, where wet fur tangles fastest.",
+          "Brush down to the skin, not just the top of the coat. If a metal comb snags, that spot needs more work.",
+          "Don't stretch the time between grooms just because it's cold. A coat left to grow all winter often has to come off short in spring.",
+          "If you find redness, sores, a bad smell under a mat, or your dog flinches when you touch one spot, show your vet.",
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "Every package at our salon includes a full blow dry, so your dog doesn't head back into the cold with a damp coat. Tell us the length you'd like when you call 610-525-7387 to book at 723 County Line Rd, or ask about pickup and delivery from your address. Prices are quoted when we meet your dog, based on size, coat length, coat type and condition.",
+      },
+    ],
+  },
 ];
 
 export function getBlogPost(slug: string) {

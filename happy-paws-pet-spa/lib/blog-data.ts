@@ -225,6 +225,56 @@ export const blogPosts: BlogPost[] = [
       { type: "callout", text: "Nail cap application is $25 at Happy Paws Pet Spa on South Florida Avenue. Call (863) 644-4223 or text (863) 393-6530 to book. We're open Tuesday to Saturday, 8am–5pm." },
     ],
   },
+  {
+    slug: "senior-dog-grooming-tips",
+    title: "Grooming an Older Dog: How to Keep It Comfortable",
+    seoTitle: "Senior Dog Grooming: Keeping an Older Dog Comfortable",
+    description:
+      "How grooming changes as your dog ages: what to tell the groomer, which service fits, care between visits and when to see the vet first. Lakeland, FL.",
+    publishedAt: "2026-12-18",
+    photo: "groomer-finishing-small-white-dog",
+    question: "How should an older dog be groomed?",
+    shortAnswer:
+      "Keep grooms regular, so the coat never gets badly matted and each visit stays simpler. When you book, tell the groomer about stiff joints, hearing or sight loss and any health problems, so the groom can be planned around your dog. If your dog has a heart, breathing or seizure condition, check with your vet before booking.",
+    relatedServiceSlugs: ["dog-grooming"],
+    blocks: [
+      { type: "p", text: "Senior dog grooming is one of the topics Google picks out from our reviews. An older dog still needs a clean coat, short nails and clean ears, but standing on a table, being handled and the noise of a dryer are harder at 12 than at 3. A good senior groom is planned around the dog, not the haircut." },
+      { type: "h2", text: "Why grooming matters more as dogs age" },
+      { type: "list", items: [
+        "Long nails change how a dog stands and grips. For a stiff older dog on tile or wood floors, that makes slipping more likely.",
+        "Older dogs tend to groom themselves less, so tangles build up faster, especially around the back legs and rear.",
+        "Bathing and brushing put hands over the whole body, which is often when a new lump, a sore spot or a smelly ear gets noticed.",
+      ] },
+      { type: "h2", text: "What to tell us when you book" },
+      { type: "list", items: [
+        "Stiff or sore joints, especially hips and back legs, and how long your dog can comfortably stand.",
+        "Hearing or sight loss. A dog that can't hear or see well startles more easily when touched without warning.",
+        "Health issues such as heart or breathing problems, seizures, diabetes or a recent surgery.",
+        "Anything that already bothers your dog: nail trims, the dryer, or being handled around the face.",
+      ] },
+      { type: "p", text: "That lets us plan the groom around your dog. Behavior and coat condition can change the price, so we confirm it when we see your dog." },
+      { type: "h2", text: "Pick the visit that fits your dog now" },
+      { type: "p", text: "A full haircut isn't always the right answer for a senior. Match the visit to the coat and to what your dog can comfortably manage:" },
+      { type: "list", items: [
+        "Bath only, for short-haired dogs that don't need a haircut: $35 for small dogs, $45 medium, $55–60 large.",
+        "Face, feet and tail, for medium and long-haired dogs whose body coat is still in good shape: the bath and brush plus a trim of the face, feet and tail, from $75 for small dogs.",
+        "Full grooming, when the whole coat needs cutting: bath and brush-out, haircut, ear cleaning, nail trim, gland expression and paw pad trim in one visit, from $80 for small dogs.",
+        "Nails only: walk-in nail trims are $20 for small dogs and $25 for large dogs.",
+      ] },
+      { type: "h2", text: "A shorter cut is often kinder" },
+      { type: "p", text: "Many owners of older long-coated dogs switch to a shorter, simpler cut. It dries faster, tangles less and needs less brushing from a dog that doesn't want to stand for long. If the coat is already matted tight, we'll recommend a short cut rather than a long brush-out, because pulling at mats hurts. If you go short this winter, a light sweater on chilly Lakeland mornings helps an older dog until the coat grows in." },
+      { type: "h2", text: "Between visits at home" },
+      { type: "list", items: [
+        "Brush a few minutes at a time. If standing is hard, let your dog lie on one side, then the other.",
+        "Keep nails short so your dog can grip the floor. Rugs or runners on slick floors help too.",
+        "Gently wipe around the eyes and the rear if your dog has trouble keeping those areas clean.",
+        "Keep a regular grooming schedule. A coat that never gets badly matted means shorter, easier grooms.",
+      ] },
+      { type: "h2", text: "When to see the vet first" },
+      { type: "p", text: "A groomer isn't a vet. If you notice a new or growing lump, red or smelly ears, sore or broken skin, a cracked or bleeding nail, or your dog seems to hurt when touched, have your vet look before the groom. If your dog has a heart, breathing or seizure condition, ask your vet whether a bath and dryer visit is a good idea right now." },
+      { type: "callout", text: "Booking a groom for an older dog? Call (863) 644-4223 or text (863) 393-6530 and tell us your dog's age, health and what bothers them. We're on South Florida Avenue in south Lakeland, open Tuesday to Saturday, 8am–5pm." },
+    ],
+  },
 ];
 
 export const getPost = (slug: string) => blogPosts.find((p) => p.slug === slug);

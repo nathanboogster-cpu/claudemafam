@@ -485,6 +485,70 @@ const servicePosts: BlogPost[] = [
       ...closeService("teeth brushing to your pet's bath or groom"),
     ],
   },
+  {
+    slug: "dog-face-trim-between-grooms-winter",
+    service: "face-trim",
+    title: "Face Trims Between Grooms: Clear Eyes and a Clean Beard This Winter",
+    metaDescription:
+      "Hair in the eyes and a soggy beard between grooms? What a face trim covers, the signs it's due, holiday timing, and safe face care at home.",
+    excerpt: "The face is often ready weeks before the rest of the coat. When to book a bath with a face trim, and how to keep the eyes clear in between.",
+    eyebrow: "Face Trim",
+    publishedAt: "2026-12-18",
+    photo: "shih-tzu-with-shears",
+    body: [
+      {
+        type: "p",
+        text: "Around this time of year, a lot of long-faced dogs are peering out from under a fringe. December is busy, grooming appointments get pushed back, and the hair around the eyes and muzzle keeps growing whether the rest of the coat is due or not. For many dogs, the face needs attention weeks before the body does.",
+      },
+      { type: "h2", text: "What a Face Trim Is" },
+      {
+        type: "p",
+        text: `At Sky Pet Grooming, a face trim is a ${formatPrice(20)} add-on to a dog bath: a neat trim around the eyes, muzzle and ears. It isn't a full haircut. It's for dogs whose face is ready before the rest of the coat is, so the face gets tidied while the full groom stays on its usual schedule. It matters most for dogs with long or curly hair on the face, like Shih Tzus, Maltese, Yorkies, Poodles, doodles and Bichons.`,
+      },
+      { type: "h2", text: "Signs the Face Is Due" },
+      {
+        type: "list",
+        items: [
+          "Hair resting on the eyes or poking into them, or your dog tilting the head to see past a fringe.",
+          "Reddish-brown tear staining under the inner corners of the eyes that keeps getting darker.",
+          "A beard that stays wet long after drinking, or starts to smell sour.",
+          "Bits of food caught in the muzzle hair after meals.",
+          "Shaggy hair around the base of the ears that tangles where the ears meet the head.",
+        ],
+      },
+      { type: "h2", text: "Why Winter Makes Faces Messier" },
+      {
+        type: "p",
+        text: "Winter walks mean wet grass, puddles and damp air, and the beard and ear feathering soak up most of it. A beard that never quite dries can start to smell and irritate the skin around the lips. Long hair around the eyes also holds on to tears and moisture, which is one reason tear stains tend to look worse on an overgrown face. A shorter, tidier face is much quicker to towel dry after a rainy walk.",
+      },
+      { type: "h2", text: "Timing It Around the Holidays" },
+      {
+        type: "p",
+        text: "If your dog's last full groom was in November and the next one isn't until January, the holidays are usually when the face gets out of hand. A bath with a face trim a week or so before guests arrive, or before the family photo, is a lighter appointment than a full groom, and it keeps your dog looking neat until the next haircut. December fills up fast for most households, so it helps to book before the holiday week.",
+      },
+      { type: "h2", text: "Between Trims at Home" },
+      {
+        type: "list",
+        items: [
+          "Wipe under the eyes once a day with a soft cloth dampened with warm water, working from the inner corner outward.",
+          "Wipe the beard after meals and dry it with a towel, so it isn't damp for hours.",
+          "Comb the face gently with a fine metal comb, especially between the eyes and through the mustache, where tangles start.",
+          "On Shih Tzus, Maltese and Yorkies with longer head hair, a small topknot keeps the hair off the eyes until the next trim. Use a soft band and take it out every day so it doesn't pull.",
+        ],
+      },
+      { type: "h2", text: "Leave the Scissors in the Drawer" },
+      {
+        type: "p",
+        text: "It's tempting to snip the fringe yourself, but the eyes are right there and dogs move without warning. An at-home trim can go wrong in a split second if your dog turns toward the blades. If the hair is bothering the eyes and the next appointment is a while away, a topknot or a gentle comb-back is the safer fix.",
+      },
+      { type: "h2", text: "When It's an Eye Problem, Not a Hair Problem" },
+      {
+        type: "p",
+        text: "A face trim takes hair away from the eyes; it doesn't treat them. See your vet if you notice yellow or green discharge, red or swollen eyes, cloudiness, a lot of squinting or pawing at the face, or tear staining that appears suddenly. Short-nosed breeds like Shih Tzus have prominent eyes that are easy to irritate, so changes are worth having checked early.",
+      },
+      ...closeService("a face trim to your dog's bath"),
+    ],
+  },
 ];
 
 const areaPosts: BlogPost[] = [
