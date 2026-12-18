@@ -4,6 +4,7 @@ import { PATHS, areaPath, business, dogPriceGroups, googleRating, homeFaqs, serv
 import { blogPosts } from "@/lib/blog-data";
 import { AreaMap } from "@/components/AreaMap";
 import { ClosingBand } from "@/components/ClosingBand";
+import { ContactForm } from "@/components/ContactForm";
 import { CtaPair, DirectionsButton, LinkButton, PhoneLink } from "@/components/Cta";
 import { FaqBlock } from "@/components/FaqBlock";
 import { GoogleBadge, RatingPanel, ReviewTopics } from "@/components/GoogleRating";
@@ -38,8 +39,11 @@ const reasons = [
 ];
 
 export default function HomePage() {
+  // A flex column only so the message form can sit early in the HTML and
+  // still show above the closing band. w-full keeps every section exactly as
+  // wide as it was as a block.
   return (
-    <>
+    <div className="flex flex-col [&>*]:w-full">
       {/* Hero */}
       <section className="relative overflow-hidden bg-gradient-to-b from-sky to-cream">
         <PawIcon className="pointer-events-none absolute -left-10 top-24 h-56 w-56 -rotate-12 text-denim/[0.06]" />
@@ -80,6 +84,24 @@ export default function HomePage() {
               <p className="text-xs font-bold uppercase tracking-wider text-ink-soft">Full groom from</p>
               <p className="font-display text-3xl font-bold text-denim">$80</p>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Message form, shown near the bottom of the page (order-1) but placed
+          early in the HTML. GoHighLevel's A2P opt-in check reads only about
+          the first 100,000 characters of the homepage, and in page order the
+          form started at ~132,000. Keep it here, straight after the hero. */}
+      <section id="message" className="order-1 bg-paper">
+        <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6 sm:py-20">
+          <SectionHeading
+            center
+            eyebrow="Send a message"
+            title="Send Us a Message"
+            intro="Not urgent? Write to us and we'll reply during salon hours. For a same-week appointment, calling or texting is quicker."
+          />
+          <div className="mt-10">
+            <ContactForm showConsentHeading />
           </div>
         </div>
       </section>
@@ -283,7 +305,9 @@ export default function HomePage() {
 
       <RelatedArticles posts={blogPosts.slice(0, 3)} title="Grooming guides for Lakeland pet owners" />
 
-      <ClosingBand title="Ready to book your dog or cat?" location="home_closing" />
-    </>
+      <div className="order-2">
+        <ClosingBand title="Ready to book your dog or cat?" location="home_closing" />
+      </div>
+    </div>
   );
 }

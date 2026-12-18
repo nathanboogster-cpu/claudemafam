@@ -26,8 +26,11 @@ export async function POST(request: Request) {
     message: clean(body.message, 2000),
     smsConsentService: body.smsConsentService === true,
     smsConsentMarketing: body.smsConsentMarketing === true,
+    consentTextService: clean(body.consentTextService, 600),
+    consentTextMarketing: clean(body.consentTextMarketing, 600),
     page: clean(body.page, 300),
-    source: "happypawsspa.com contact form",
+    pageUrl: clean(body.pageUrl, 500),
+    source: body.page === "/" ? "happypawsspa.com homepage form" : "happypawsspa.com contact form",
     submittedAt: new Date().toISOString(),
   };
 
