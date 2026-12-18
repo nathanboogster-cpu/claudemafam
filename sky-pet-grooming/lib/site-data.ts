@@ -33,6 +33,18 @@ export const GOOGLE_REVIEWS_URL =
 // Owner-supplied MoeGo online booking page. Every Book Online button links here.
 export const BOOKING_URL = "https://booking.moego.pet/ol/landing?name=SkyPetGrooming";
 
+// A2P 10DLC (US texting) registration. LEGAL_NAME is the legal name on the
+// IRS letter; it isn't known yet, so it stays empty. Fill it in here and
+// nothing else: the footer and both policy pages then show "Sky Pet Grooming
+// is a DBA of <LEGAL_NAME>." and the consent checkboxes name "Sky Pet
+// Grooming (<LEGAL_NAME>)". While it is empty there is no disclosure line and
+// the checkboxes name "Sky Pet Grooming".
+export const LEGAL_NAME = "";
+
+export const SMS_PROGRAM_NAME = "Sky Pet Grooming Text Messages";
+export const SMS_CONSENT_NAME = LEGAL_NAME ? `Sky Pet Grooming (${LEGAL_NAME})` : "Sky Pet Grooming";
+export const DISCLOSURE_LINE = LEGAL_NAME ? `Sky Pet Grooming is a DBA of ${LEGAL_NAME}.` : "";
+
 export const business = {
   name: "Sky Pet Grooming",
   tagline: "Mobile dog and cat grooming, delivered to your doorstep.",
@@ -270,6 +282,8 @@ export const PATHS = {
   blog: "/blog/",
   about: "/about/",
   faq: "/faq/",
+  privacy: "/privacy-policy/",
+  terms: "/terms/",
 } as const;
 
 export const blogPostPath = (slug: string) => `${PATHS.blog}${slug}/`;

@@ -10,6 +10,8 @@ const priorities: Record<string, number> = {
   [PATHS.blog]: 0.7,
   [PATHS.about]: 0.7,
   [PATHS.faq]: 0.7,
+  [PATHS.privacy]: 0.3,
+  [PATHS.terms]: 0.3,
 };
 
 // Every indexable page. Never the 404.
