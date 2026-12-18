@@ -343,6 +343,80 @@ export const blogPosts: BlogPost[] = [
     ],
     relatedServiceSlugs: ["dog-boarding", "dog-daycare"],
   },
+  {
+    slug: "should-you-let-your-dogs-coat-grow-out-for-winter",
+    title: "Should You Let Your Dog's Coat Grow Out for Winter?",
+    metaDescription:
+      "Thinking of skipping haircuts until spring? How to pick a winter coat length, prevent mats, dry properly, and care for paws in cold, wet weather in Marietta, GA.",
+    excerpt:
+      "A longer coat only keeps a dog warm if it's brushed out and dry. Here's how to handle coat length, mats, baths, and paws through a Georgia winter.",
+    eyebrow: "Dog Grooming",
+    publishedAt: "2026-12-18",
+    heroImage: { src: "/images/two-yorkies-groomed-bows.jpg", alt: "Two groomed Yorkshire Terriers wearing hair bows, sitting on a cushion at home" },
+    body: [
+      {
+        type: "p",
+        text: "Once the weather turns cold, a lot of Marietta and West Cobb dog owners tell their groomer the same thing: let it grow out, they need it for winter. It's a fair instinct, and a little extra length can help. But a coat only keeps a dog warm when it's clean, brushed out, and dry. A long coat that's matted or damp keeps a dog colder, not warmer, and winter is when mats form fastest.",
+      },
+      { type: "h2", text: "Why a Neglected Coat Doesn't Keep a Dog Warm" },
+      {
+        type: "p",
+        text: "Fur insulates by trapping a layer of air close to the skin. Mats do the opposite. They pack hair into a dense felt that holds moisture against the skin and pulls every time your dog moves. Cold, rainy days make it worse: a dog who comes in from wet grass with a tangled coat can stay damp at the skin for hours, which is uncomfortable and can lead to irritation and hot spots. A well-kept coat at a moderate length usually does more for warmth than a long one left to tangle.",
+      },
+      { type: "h2", text: "Where Mats Show Up in Winter" },
+      {
+        type: "list",
+        items: [
+          "Under sweaters, coats, and harnesses. Fabric rubbing on fur all day, especially in the armpits and around the chest and neck, is one of the quickest ways to mat a coat. Take clothing off indoors and brush those spots often.",
+          "Behind the ears and under the collar, where hair rubs constantly.",
+          "The legs and belly, which pick up wet grass, mud, and red clay on every walk.",
+          "Between the toes, where long fur collects mud and debris and can ball up with ice on a frosty morning.",
+        ],
+      },
+      { type: "h2", text: "Choosing a Sensible Winter Length" },
+      {
+        type: "p",
+        text: "For curly and long-coated dogs such as Doodles, Poodle mixes, Malti-Poos, Shih Tzus, and Yorkies, a winter trim doesn't have to mean a short summer cut. A common middle ground is leaving a bit more length on the body while keeping the face, feet, and sanitary areas tidy. The honest test is whether you'll brush it. If you can get a comb down to the skin a few times a week, extra length is fine. If you can't, a shorter cut will keep your dog more comfortable than a long coat full of mats.",
+      },
+      {
+        type: "p",
+        text: `At Bow Wags, haircuts range from breed-standard trims to custom, low-maintenance cuts, and coat length can be adjusted for the season and your dog's lifestyle. ${groomer.name} grooms by the rule "${groomer.philosophy}," which matters most when a coat has gotten away from you: if mats are too tight to brush out without hurting the dog, a shorter cut and a fresh start is kinder than a long, painful de-matting session.`,
+      },
+      {
+        type: "p",
+        text: "Double-coated breeds like Huskies, shepherds, and Golden Retrievers are a different case. Their undercoat is built for cold, so winter care is about keeping that undercoat brushed out and dry, not changing the length.",
+      },
+      { type: "h2", text: "Bath Time When It's Cold" },
+      {
+        type: "p",
+        text: `The biggest winter grooming mistake at home is letting a dog outside before they're fully dry. A towel dries the top of the coat, but thick or curly coats can stay damp at the skin for hours. If you bathe at home this time of year, do it when your dog can stay inside afterward, and dry all the way down to the skin. A full dry is a big part of a professional winter groom: at Bow Wags every dog is dried completely, using ${groomingEquipment[0].toLowerCase()}, plus ${groomingEquipment[1].toLowerCase()}.`,
+      },
+      {
+        type: "p",
+        text: "Heated indoor air can also leave skin dry and flaky in winter. Between grooms, regular brushing does more good than extra baths, because it spreads natural skin oils through the coat and lifts out dead hair and dander.",
+      },
+      { type: "h2", text: "Paws and Nails on Winter Walks" },
+      {
+        type: "list",
+        items: [
+          "Keep the fur between the pads short. A paw pad trim is part of every full-service groom at Bow Wags. It cuts down on mud, debris, and ice buildup between the pads and gives better traction on hard floors.",
+          "Wipe paws after walking on treated sidewalks or parking lots. De-icing salt and chemicals can dry out and irritate pads, and dogs lick them off later. A damp cloth followed by a dry towel is enough.",
+          "Watch nail length. Many dogs walk less on pavement in winter, so nails wear down less and get long quickly. Nails are trimmed to a safe length and smoothed with a grinder as part of every groom.",
+          "Check pads for dryness or small cracks after cold, dry days, especially on dogs who spend a lot of time outside.",
+        ],
+      },
+      { type: "h2", text: "When to Call Your Vet" },
+      {
+        type: "p",
+        text: "Grooming keeps coats and paws in good shape, but it isn't a substitute for veterinary care. Call your vet if you notice cracked or bleeding pads, limping, constant paw licking, red or flaky skin, persistent itching, or patches of hair loss. Antifreeze is another cold-weather hazard: it tastes sweet to dogs and is highly toxic, so if you think your dog has licked any, call your vet or an emergency clinic right away.",
+      },
+      {
+        type: "p",
+        text: `Grooming at Bow Wags is full-service for all breeds, handled by ${groomer.name}, and booked by phone with no temperament test needed. Call ${business.phoneDisplay} for current rates and to schedule your dog's winter groom.`,
+      },
+    ],
+    relatedServiceSlugs: ["dog-grooming"],
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
