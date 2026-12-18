@@ -15,11 +15,10 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
   },
-  // The stylesheet is a few KB, so inline it rather than make the first
-  // mobile visit wait on a render-blocking CSS request.
-  experimental: {
-    inlineCss: true,
-  },
+  // The stylesheet is linked, not inlined (no experimental.inlineCss). Inlining
+  // put ~34,600 characters of CSS at the top of every page, pushing the home
+  // page's text message opt-in form toward the ~100,000 characters that
+  // GoHighLevel's A2P opt-in checker reads. Keep the form well inside that.
   // The client's current Squarespace site has /home indexed. Send it to the
   // home page in one hop with a true 301 (Next's `permanent` would be 308).
   // The Haverford bath post was renamed at the owner's request (the salon

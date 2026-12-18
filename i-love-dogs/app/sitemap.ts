@@ -11,6 +11,8 @@ const priorities: Record<string, number> = {
   [PATHS.about]: 0.7,
   [PATHS.faq]: 0.7,
   [PATHS.gallery]: 0.6,
+  [PATHS.privacy]: 0.3,
+  [PATHS.terms]: 0.3,
 };
 
 // Image sitemap entries, so the client's photos can show in image search.

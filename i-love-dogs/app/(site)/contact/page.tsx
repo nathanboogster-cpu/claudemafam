@@ -4,6 +4,7 @@ import { CallButton, DirectionsButton, DirectionsLink, EmailLink, PhoneLink } fr
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd, breadcrumbSchema } from "@/lib/schema";
 import { Eyebrow } from "@/components/Eyebrow";
+import { ContactForm } from "@/components/ContactForm";
 
 export const metadata = pageMetadata({
   title: "Contact I Love Dogs Pet Grooming | Bryn Mawr, PA",
@@ -57,6 +58,10 @@ export default function ContactPage() {
             <h2 className="font-display text-lg font-bold text-ink">Email</h2>
             <EmailLink location="contact_email" className="mt-2 inline-flex min-h-[44px] items-center" />
           </div>
+        </div>
+
+        <div className="mx-auto mt-10 max-w-3xl">
+          <ContactForm location="contact_form" />
         </div>
       </section>
     </div>
