@@ -44,19 +44,21 @@ export const business = {
 // HOURS — NOT YET FINAL. Three sources conflict (Thryv site, GBP, Yelp). Per the
 // handoff and build brief, the GBP-sourced hours are used as the placeholder below.
 // THIS MUST BE CONFIRMED WITH ELLEN BEFORE LAUNCH.
+// 2026-12-17: aligned to the Google Business Profile as it reads on 2026-12-16
+// (Mon/Tue/Thu/Fri/Sat 9–5, Wed + Sun closed; claude/work-log-2026-12-16-ranking-agent.md).
 export const hours = [
-  { day: "Monday", time: "10:00am – 5:00pm" },
-  { day: "Tuesday", time: "10:00am – 5:00pm" },
+  { day: "Monday", time: "9:00am – 5:00pm" },
+  { day: "Tuesday", time: "9:00am – 5:00pm" },
   { day: "Wednesday", time: "Closed" },
-  { day: "Thursday", time: "10:00am – 5:00pm" },
-  { day: "Friday", time: "10:00am – 5:00pm" },
-  { day: "Saturday", time: "10:00am – 5:00pm" },
-  { day: "Sunday", time: "10:00am – 5:00pm" },
+  { day: "Thursday", time: "9:00am – 5:00pm" },
+  { day: "Friday", time: "9:00am – 5:00pm" },
+  { day: "Saturday", time: "9:00am – 5:00pm" },
+  { day: "Sunday", time: "Closed" },
 ] as const;
 
 // Schema.org openingHoursSpecification day codes, grouped by identical hours.
 export const hoursSchema = [
-  { dayOfWeek: ["Monday", "Tuesday", "Thursday", "Friday", "Saturday", "Sunday"], opens: "10:00", closes: "17:00" },
+  { dayOfWeek: ["Monday", "Tuesday", "Thursday", "Friday", "Saturday"], opens: "09:00", closes: "17:00" },
 ] as const;
 
 export const serviceAreas = [
