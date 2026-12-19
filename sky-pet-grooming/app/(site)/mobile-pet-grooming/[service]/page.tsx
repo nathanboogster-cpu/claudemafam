@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { confirmedPrices, PATHS, services, servicePath, SITE_URL, type Service } from "@/lib/site-data";
 import { servicePages } from "@/lib/service-pages";
-import { postForService } from "@/lib/blog-data";
+import { areaPostsForService, postForService } from "@/lib/blog-data";
 import { pageMetadata } from "@/lib/metadata";
 import { BookButton, CallButton } from "@/components/CTAButton";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
@@ -41,6 +41,7 @@ export default async function ServicePage({ params }: { params: Promise<{ servic
   const page = servicePages[s.key];
   const url = `${SITE_URL}${servicePath(s.key)}`;
   const guide = postForService(s.key);
+  const guides = [...(guide ? [guide] : []), ...areaPostsForService(s.key)];
   const others = services.filter((x) => x.key !== s.key);
   const loc = `service_${s.key}`;
 
@@ -135,12 +136,24 @@ export default async function ServicePage({ params }: { params: Promise<{ servic
           ))}
         </dl>
 
-        {guide && (
+        {guides.length > 0 && (
           <div className="mt-12">
-            <h2 className="font-display text-3xl font-extrabold text-ink">Read the Guide</h2>
-            <div className="mt-4">
-              <PostCard post={guide} />
-            </div>
+            <h2 className="font-display text-3xl font-extrabold text-ink">
+              {guides.length > 1 ? "Read the Guides" : "Read the Guide"}
+            </h2>
+            {guides.length > 1 ? (
+              <ul className="mt-4 grid gap-5 sm:grid-cols-2">
+                {guides.map((g) => (
+                  <li key={g.slug}>
+                    <PostCard post={g} />
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <div className="mt-4">
+                <PostCard post={guides[0]} />
+              </div>
+            )}
           </div>
         )}
       </section>
