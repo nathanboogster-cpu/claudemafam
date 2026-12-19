@@ -8,7 +8,7 @@ import { PhotoPlaceholder } from "@/components/PhotoPlaceholder";
 import { JsonLd, breadcrumbSchema, faqSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/metadata";
 import { CheckIcon } from "@/components/icons";
-import { business, services, servicePath, areaPath, photos, PATHS, SITE_URL } from "@/lib/site-data";
+import { business, services, servicePath, areaPath, photos, PATHS, SITE_URL, hours, hoursNote } from "@/lib/site-data";
 
 const url = `${SITE_URL}${areaPath("hagerstown-md")}`;
 
@@ -36,6 +36,15 @@ const faqs = [
   {
     question: "How do I schedule an appointment from Hagerstown?",
     answer: `Call ${business.phoneDisplay} to check availability and schedule your pet's grooming appointment.`,
+  },
+  {
+    question: "What are Sittin' Pretty's hours?",
+    answer: `${hoursNote} Call ${business.phoneDisplay} to check availability.`,
+  },
+  {
+    question: "Is grooming at Sittin' Pretty cage-free?",
+    answer:
+      "Yes. Pets aren't kenneled between steps, which makes for a calmer, more comfortable visit from start to finish, for dogs and cats alike.",
   },
 ];
 
@@ -116,6 +125,56 @@ export default function HagerstownPage() {
 
       <section className="mx-auto max-w-6xl px-4 pb-16">
         <FaqBlock items={faqs} />
+      </section>
+
+      <section className="bg-sp-cream-deep">
+        <div className="mx-auto max-w-6xl px-4 py-14">
+          <h2 className="font-sp-display text-2xl font-bold text-sp-ink sm:text-3xl">
+            Planning a Grooming Visit From Hagerstown
+          </h2>
+          <p className="mt-4 max-w-3xl text-sp-ink-soft">
+            Our salon is at {business.addressFull}, just outside the Hagerstown city line, so there&apos;s no need
+            to drive across town or out to a big-box store. Call {business.phoneDisplay} to pick a day that works,
+            and let us know if your dog is nervous, older or a large breed, or if you&apos;re booking for a cat.
+          </p>
+          <div className="mt-8 grid gap-6 md:grid-cols-3">
+            <div className="rounded-2xl border border-sp-border bg-white p-6 shadow-sm">
+              <h3 className="font-sp-display text-lg font-bold text-sp-ink">Salon Hours</h3>
+              <ul className="mt-3 space-y-0.5 text-sp-ink-soft">
+                {hours.map((h) => (
+                  <li key={h.day} className="flex justify-between gap-4 text-sm">
+                    <span>{h.day}</span>
+                    <span className="whitespace-nowrap">{h.time}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="rounded-2xl border border-sp-border bg-white p-6 shadow-sm">
+              <h3 className="font-sp-display text-lg font-bold text-sp-ink">A Cage-Free Visit</h3>
+              <p className="mt-3 text-sm text-sp-ink-soft">
+                Pets aren&apos;t kenneled between steps, for a calmer, more comfortable visit from start to finish.
+                Pet owners regularly mention how comfortable their nervous, senior and large-breed dogs are during
+                and after their groom.
+              </p>
+              <Link href={PATHS.cageFree} className="mt-3 inline-block text-sm font-semibold text-sp-purple-dark hover:underline">
+                How cage-free grooming works →
+              </Link>
+            </div>
+            <div className="rounded-2xl border border-sp-border bg-white p-6 shadow-sm">
+              <h3 className="font-sp-display text-lg font-bold text-sp-ink">Dogs and Cats, One Salon</h3>
+              <p className="mt-3 text-sm text-sp-ink-soft">
+                Cats need a different touch than dogs. Sittin&apos; Pretty is one of the few local groomers
+                Hagerstown-area pet owners trust specifically for cat grooming, alongside full-service dog grooming.
+              </p>
+              <Link href={servicePath("cat-grooming")} className="mt-3 inline-block text-sm font-semibold text-sp-purple-dark hover:underline">
+                Cat grooming near Hagerstown →
+              </Link>
+              <Link href={PATHS.reviews} className="mt-1 block text-sm font-semibold text-sp-purple-dark hover:underline">
+                Read reviews from local pet owners →
+              </Link>
+            </div>
+          </div>
+        </div>
       </section>
 
       <section className="bg-sp-ink text-white">
