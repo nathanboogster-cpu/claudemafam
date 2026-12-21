@@ -1432,6 +1432,70 @@ export const blogPosts: BlogPost[] = [
     ],
     relatedServiceSlugs: ["deshedding-treatment", "dog-bath-and-brush", "nail-trim-ear-cleaning"],
   },
+  {
+    slug: "golden-retriever-grooming-guide",
+    title: "Golden Retriever Grooming Guide: Shedding, Feathering, and Keeping Ears Healthy",
+    metaDescription:
+      "Golden Retrievers shed year-round, grow long feathering that tangles, and are prone to ear trouble. How often to groom a Golden and how to keep up at home.",
+    excerpt:
+      "Goldens are easygoing dogs with a coat that's anything but low-maintenance. Here's how to handle the shedding, keep the feathering tidy, and protect those floppy ears.",
+    eyebrow: "Breed Grooming Guides",
+    publishedAt: "2026-12-21",
+    heroPhotoKey: "whiteFluffyPuppy",
+    body: [
+      {
+        type: "p",
+        text: "Golden Retrievers are one of the most familiar family dogs on walks around Funkstown, Hagerstown, and Halfway, and anyone who has lived with one knows about the hair. Goldens shed some every day and a lot twice a year, and their long feathering on the legs, chest, belly, and tail tangles more easily than most owners expect. With a regular routine, though, a Golden's coat is very manageable.",
+      },
+      { type: "h2", text: "The Golden Coat: Two Layers Plus Feathering" },
+      {
+        type: "p",
+        text: "Goldens have a double coat: a soft, dense undercoat that insulates, and a longer, water-resistant outer coat on top. On top of that comes the feathering, the longer hair behind the legs, on the chest and belly, behind the ears, and along the tail. The undercoat is where the shedding comes from; the feathering is where the tangles start.",
+      },
+      {
+        type: "p",
+        text: "Because the double coat protects against both cold and sun, shaving a Golden is generally not recommended. Tidy trims and a good deshedding keep the coat comfortable without taking away what it's there to do.",
+      },
+      { type: "h2", text: "How Often Should a Golden Be Groomed?" },
+      {
+        type: "p",
+        text: "Most Goldens do well with a professional bath, brush-out, and tidy every 6 to 8 weeks, with extra attention during the spring and fall sheds, when the undercoat comes out in clumps. Goldens who swim, roll in the yard, or spend a lot of time outdoors in Washington County's muddy months may need a bath in between.",
+      },
+      { type: "h2", text: "Brushing Between Visits" },
+      {
+        type: "list",
+        items: [
+          "Brush two or three times a week, and daily during heavy shedding. A slicker brush works the feathering; an undercoat rake reaches the dense layer underneath.",
+          "Work in sections down to the skin, especially on the chest, the \"pants\" behind the back legs, and the tail.",
+          "Check behind the ears every time. The fine, soft hair there tangles faster than anywhere else on a Golden.",
+          "Finish with a metal comb through the feathering. If it catches, keep working that spot before it becomes a mat.",
+          "Brush before a bath, not after. Loose undercoat that gets wet packs down and is much harder to remove.",
+        ],
+      },
+      { type: "h2", text: "What a Golden \"Tidy\" Includes" },
+      {
+        type: "p",
+        text: "Goldens aren't given a breed haircut the way Poodles or Shih Tzus are. Instead, a groomer keeps the natural look neat with light trims: shaping the feathering on the legs and tail, tidying the hair around the paws and between the pads, neatening the fringe behind and under the ears, and keeping the sanitary area clean. It keeps the coat looking like a Golden, just easier to live with.",
+      },
+      { type: "h2", text: "Ears, Hot Spots, and Other Trouble Spots" },
+      {
+        type: "list",
+        items: [
+          "Ears: Goldens' floppy, heavily furred ears trap warmth and moisture, especially after swimming or baths. Check them weekly and dry them well after water. Redness, odor, or head shaking are worth a call to your veterinarian.",
+          "Hot spots: a dense undercoat that stays damp, or packed-in loose fur, can contribute to red, irritated patches. Drying thoroughly and keeping the undercoat brushed out helps.",
+          "Paws: hair between the pads collects mud, burrs, and winter ice and can make floors slippery. Keeping it trimmed helps.",
+          "Nails: like any dog, Goldens need regular nail trims so walking stays comfortable.",
+          "Lumps and bumps: Goldens are a breed where it's especially worth noticing new lumps. Regular brushing and grooming make changes easier to spot, and anything new is worth showing your veterinarian.",
+        ],
+      },
+      { type: "h2", text: "Golden Retriever Grooming in Funkstown" },
+      {
+        type: "p",
+        text: "Sittin' Pretty Pet Grooming has been grooming dogs in the Funkstown area for over 40 years, and our salon is cage-free, so dogs aren't kenneled between steps. Pet owners regularly mention how comfortable their large-breed dogs are with us. Our full-service Dog Grooming includes a bath, brush-out, and a breed-appropriate trim, our Deshedding Treatment is a deeper treatment that cuts down on loose fur during heavy shedding, and a Dog Bath & Brush is a good refresh between full grooms. Call (301) 790-0466 to schedule. We're open Tuesday through Friday 8 AM to 4 PM and Saturday 8 AM to 2 PM.",
+      },
+    ],
+    relatedServiceSlugs: ["dog-grooming", "deshedding-treatment", "dog-bath-and-brush"],
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
