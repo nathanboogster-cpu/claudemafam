@@ -634,6 +634,43 @@ export const blogPosts: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: "cbd-for-pets-at-the-groomer-what-to-know-first",
+    title: "CBD for Pets at the Groomer: What to Know First",
+    description:
+      "What CBD treats for pets are typically used for, what to check before trying one, and why it works best alongside — not instead of — patient handling.",
+    date: "2026-12-21",
+    category: "Pet Care",
+    excerpt:
+      "CBD treats have become a popular add-on at grooming visits, but it's worth understanding what they actually are before trying one.",
+    relatedPath: PATHS.dog,
+    relatedLabel: "See our Dog Grooming services",
+    content: [
+      {
+        type: "paragraph",
+        text: "CBD treats have become a popular add-on at grooming visits, often marketed as a way to help a pet stay calmer during the appointment. Before trying one, it's worth understanding what it actually is — and isn't.",
+      },
+      { type: "heading", text: "What CBD treats are typically used for" },
+      {
+        type: "paragraph",
+        text: "CBD (cannabidiol) products marketed for pets are usually offered as a calming aid, and sometimes for mild stiffness or everyday discomfort. It's not a sedative, and it won't guarantee a calm groom on its own — it tends to work best alongside the same patient, go-slow handling that helps any anxious pet through an appointment, not as a replacement for it.",
+      },
+      { type: "heading", text: "What to check before trying it" },
+      {
+        type: "list",
+        items: [
+          "Use a product made specifically for pets — never a human CBD product, since formulations and concentrations differ and some human products contain ingredients that are unsafe for pets",
+          "If your pet takes any other medication or has an existing health condition, ask your veterinarian first, since interactions and appropriate dosing are a medical question",
+          "Ask exactly what's in the product being offered rather than assuming all pet CBD treats are the same",
+          "Think of it as an add-on, not a fix for the underlying reason a pet is anxious in the first place",
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "CBD treats and treatments are part of our regular add-on list for both dogs and cats, so it's worth asking your groomer about it if you're curious — just check with your vet first if your pet is on medication or has a health condition that makes it a question worth asking.",
+      },
+    ],
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
