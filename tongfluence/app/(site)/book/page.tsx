@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { pageMetadata } from "@/lib/metadata";
-import { PATHS, faqs, business, preCallVideos, explainerVideo, headlineResult } from "@/lib/site-data";
+import { PATHS, offer, faqs, business, preCallVideos, explainerVideo, headlineResult } from "@/lib/site-data";
 import { JsonLd, breadcrumbSchema, faqSchema, videoSchema } from "@/lib/schema";
 import { videoPath } from "@/lib/videos";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
@@ -13,7 +13,7 @@ import { ExplainerVideo } from "@/components/ExplainerVideo";
 import { TrustPills } from "@/components/TrustPills";
 import { MeasuredResults } from "@/components/MeasuredResults";
 import { Testimonials } from "@/components/Testimonials";
-import { ProofStrip } from "@/components/ProofStrip";
+import { TestimonialVideo } from "@/components/TestimonialVideo";
 import { PricingCard } from "@/components/PricingCard";
 import { FaqBlock } from "@/components/FaqBlock";
 import { Reveal } from "@/components/Reveal";
@@ -45,10 +45,9 @@ const decisionQuestions = ["Is there a contract?", "What happens if I cancel?", 
 const bookingFaqs = faqs.filter((f) => decisionQuestions.includes(f.question));
 
 const whatTheCallIs = [
-  "Your Google profile: category, services, service areas, photos, reviews.",
-  "Your current website, if you have one. What pages are missing.",
-  "What we would do first, second and third.",
-  "A straight answer on whether this is worth $297 a month for you.",
+  "We pull up your Google profile and your website.",
+  "We show you what we'd change first.",
+  "You get a straight answer on whether $297 a month is worth it for you.",
 ];
 
 export default function BookPage() {
@@ -113,10 +112,10 @@ export default function BookPage() {
         <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <h2 id="pick-a-time" className="font-tf-display text-2xl font-bold text-tf-ink">
-              Fifteen minutes on <span className="tf-accent">your Google presence.</span>
+              Pick a time. <span className="tf-accent">Fifteen minutes.</span>
             </h2>
             <p className="mt-1 text-sm text-tf-ink-soft">
-              No slide deck. No pressure to decide on the call. If you do not need us, we will say so.
+              No pressure to decide on the call. If you don&rsquo;t need us, we&rsquo;ll say so.
             </p>
           </div>
           <TrustPills variant="compact" animate={false} />
@@ -124,7 +123,7 @@ export default function BookPage() {
         <CalendarViewTracker>
           <BookingCalendar />
         </CalendarViewTracker>
-        <ul className="mt-6 grid gap-x-6 gap-y-2 sm:grid-cols-2">
+        <ul className="mt-6 grid gap-x-6 gap-y-2 sm:grid-cols-3">
           {whatTheCallIs.map((item) => (
             <li key={item} className="flex gap-2.5 text-sm leading-relaxed text-tf-ink-soft">
               <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-tf-brown-dark" />
@@ -154,7 +153,7 @@ export default function BookPage() {
       {headlineResult ? (
         <Section width="narrow" className="py-14" labelledBy="measured" band>
           <Reveal>
-            <SectionHeading eyebrow="Measured" id="measured" title="What the work did," accent="client by client." />
+            <SectionHeading eyebrow="Measured" id="measured" title="The numbers," accent="straight from Google." />
           </Reveal>
           <div className="mt-8">
             <MeasuredResults location="book_proof" />
@@ -164,26 +163,19 @@ export default function BookPage() {
 
       <Section className="py-14" labelledBy="testimonials">
         <Reveal>
-          <SectionHeading
-            eyebrow="What clients say"
-            id="testimonials"
-            title="In their own words,"
-            accent="from their messages."
-            intro="Word for word, from their emails and texts."
-          />
+          <SectionHeading eyebrow="What clients say" id="testimonials" title="Groomers," accent="in their own words." />
         </Reveal>
-        <div className="mt-8">
+        <div className="mx-auto mt-8 max-w-3xl">
+          <TestimonialVideo location="book_testimonials" />
+        </div>
+        <div className="mt-10">
           <Testimonials />
         </div>
         <p className="mt-6 text-sm">
           <Link href={PATHS.testimonials} className="inline-block py-2 font-medium text-tf-brown-dark underline underline-offset-4">
-            All testimonials, with the originals
+            All testimonials
           </Link>
         </p>
-      </Section>
-
-      <Section className="pb-14">
-        <ProofStrip />
       </Section>
 
       {/* ---------------------------------------------------------------- */}
@@ -193,9 +185,9 @@ export default function BookPage() {
         <SectionHeading
           eyebrow="Before you decide"
           id="last-objections"
-          title="What groomers say before the call,"
-          accent="answered on video."
-          intro="Each answer is under a minute. Tap one to watch it."
+          title="Still on the fence?"
+          accent="Tap your question."
+          intro="Each answer is a video under a minute."
         />
         <ul className="mt-6 flex flex-wrap gap-2.5">
           {preCallVideos
@@ -216,9 +208,10 @@ export default function BookPage() {
 
       <Section width="narrow" className="py-12" labelledBy="what-you-get">
         <SectionHeading
-          eyebrow="What you'd be signing up for"
+          eyebrow="The offer"
           id="what-you-get"
-          title="The whole offer, on one screen"
+          title="Everything you need to get found."
+          accent={`${offer.priceLine}.`}
         />
         <PricingCard location="book" className="mt-8" />
       </Section>

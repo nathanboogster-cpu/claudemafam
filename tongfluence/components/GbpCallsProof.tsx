@@ -49,12 +49,14 @@ export function GbpCallsProof({ location }: { location: string }) {
 
   return (
     <figure className="m-0" data-location={location}>
-      <div className={`grid gap-3 ${tiles.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
+      {/* On a phone the two months sit side by side, so the jump reads at a
+          glance; a third tile takes the full row under them. */}
+      <div className={`grid grid-cols-2 gap-3 ${tiles.length === 3 ? "sm:grid-cols-3" : ""}`}>
         {tiles.map((t, i) => (
           <Reveal
             key={t.note}
             delay={i * 90}
-            className={`rounded-xl border p-6 ${
+            className={`rounded-xl border p-4 sm:p-6 ${i === 2 ? "col-span-2 sm:col-span-1" : ""} ${
               t.highlight
                 ? "tf-halo tf-halo-glow border-[#1c1714] bg-[#1c1714] text-white"
                 : "tf-glow border-tf-border bg-tf-card text-tf-ink"
@@ -72,7 +74,7 @@ export function GbpCallsProof({ location }: { location: string }) {
                 </span>
               ) : null}
             </p>
-            <p className="mt-3 font-tf-display text-6xl font-bold leading-none">
+            <p className="mt-3 font-tf-display text-5xl font-bold leading-none sm:text-6xl">
               {t.prefix ? <span className="mr-0.5 align-[0.12em] text-4xl">{t.prefix}</span> : null}
               <span className={t.highlight ? "tf-gold-text" : undefined}>
                 <CountUp value={t.value} />

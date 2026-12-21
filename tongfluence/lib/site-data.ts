@@ -87,11 +87,19 @@ export const offer = {
   billingPeriod: "month",
   priceLine: "$297/month",
   commitment: "Cancel anytime. No contract, no setup fee.",
+  // The one real limit on who we take. It is a standing policy, not a
+  // promotion, and it is the only scarcity the site is allowed to state.
+  exclusivity: "One groomer per city.",
   // Four components, delivered as one system. Each maps to a commercial page.
+  // `title` is the formal name, kept for the service pages. `plain` and
+  // `outcome` say the same thing the way a groomer would, and are what the
+  // offer card shows.
   inclusions: [
     {
       number: "01",
       title: "An SEO-built grooming website",
+      plain: "A website that gets you booked",
+      outcome: "A page for each service and each town you serve. A phone number people can tap.",
       summary:
         "A fast website built the way people search. One page for each service. One page for each town you serve. And a phone number that is easy to tap.",
       href: "/dog-groomer-website-design",
@@ -100,6 +108,8 @@ export const offer = {
     {
       number: "02",
       title: "Google Business Profile optimization",
+      plain: "Your Google profile, done for you",
+      outcome: "So you show up on the map when a dog owner nearby searches for a groomer.",
       summary:
         "We set up your categories, services, service areas, photos and hours the right way. Then we keep them current. For most groomers, the map is the first place a customer sees you.",
       href: "/google-business-profile-for-dog-groomers",
@@ -108,6 +118,8 @@ export const offer = {
     {
       number: "03",
       title: "A review request system",
+      plain: "More Google reviews coming in",
+      outcome: "An easy way to ask every happy client after their groom.",
       summary:
         "A simple way to ask every happy client for a Google review after their visit. Your profile keeps getting new reviews instead of going quiet.",
       href: "/dog-groomer-review-management",
@@ -116,6 +128,8 @@ export const offer = {
     {
       number: "04",
       title: "Ongoing SEO, based on your real search data",
+      plain: "We keep working on it every month",
+      outcome: "We look at what dog owners searched to find you, then fix the biggest gap.",
       summary:
         "We connect Google Search Console on day one. Each month we look at what people searched to find you. Then we change the site to match. No content calendar written in advance.",
       href: "/dog-groomer-seo",

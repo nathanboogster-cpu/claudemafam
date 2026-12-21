@@ -100,14 +100,12 @@ export default function DogGroomerSeoPage() {
         accent="without the vague parts."
         intro={
           <>
-            Grooming search is easier than most. The searches are local. What people want is clear. And
-            most of the businesses you compete with have done nothing. This page shows what the work is.
-            The two ways Google ranks you, the pages you need,{" "}
+            Grooming searches are local, and most groomers near you have done nothing about them. This page
+            shows the work: the two ways Google ranks you, the pages you need,{" "}
             <Link href={resourcePath("dog-grooming-seo-keywords")} className="font-medium text-tf-brown-dark underline underline-offset-4">
               the keywords they target
             </Link>
-            , and how we decide what to do each month. It is the same whether you groom dogs only or every
-            pet that comes through the door.
+            , and what we do each month. It is the same for dog groomers and pet groomers.
           </>
         }
         location="seo_hero"

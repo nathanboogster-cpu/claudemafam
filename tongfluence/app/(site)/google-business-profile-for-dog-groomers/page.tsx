@@ -100,9 +100,8 @@ export default function GbpPage() {
         accent="and have never finished."
         intro={
           <>
-            It is free. It already exists. For most grooming businesses, it is where most new customers see
-            you first. Before the website, before anything else. It is also the part of the job that moves
-            fastest. That is why we do it in week one.
+            It is free, and it is where most dog owners see you first, before your website. It is also the
+            fastest thing to fix. That is why we do it in week one.
           </>
         }
         location="gbp_hero"

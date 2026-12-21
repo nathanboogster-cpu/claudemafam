@@ -42,8 +42,7 @@ export default function TestimonialsPage() {
         accent="tell us."
         intro={
           <>
-            Quoted word for word from their emails and texts. The real message is shown under each one.
-            Nothing is reworded. Where part of a message was about something else, it is cut and marked.
+            Word for word, from their emails and texts. The real message is under each one.
           </>
         }
         location="testimonials_hero"

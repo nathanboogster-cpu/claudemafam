@@ -1,12 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
 import { pageMetadata } from "@/lib/metadata";
 import { PATHS, offer, faqs, audienceTypes, business, explainerVideo, headlineResult, resourcePath } from "@/lib/site-data";
 import { blogPath } from "@/lib/blog-posts";
-import { caseStudyBuilds, buildStats } from "@/lib/client-builds";
 import { JsonLd, faqSchema, serviceSchema, videoSchema } from "@/lib/schema";
-import { Section, SectionHeading, Eyebrow } from "@/components/Section";
+import { Section, SectionHeading } from "@/components/Section";
 import { BookCallButton, SecondaryCTA } from "@/components/CTAButton";
 import { ProofStrip } from "@/components/ProofStrip";
 import { MeasuredResults } from "@/components/MeasuredResults";
@@ -14,17 +12,15 @@ import { ResultsRail } from "@/components/ResultsRail";
 import { HeroResultChip } from "@/components/HeroResultChip";
 import { PawTrail } from "@/components/PawTrail";
 import { Testimonials } from "@/components/Testimonials";
-import { TrustPills } from "@/components/TrustPills";
+import { TestimonialVideo } from "@/components/TestimonialVideo";
 import { DogStrip } from "@/components/DogStrip";
-import { heroDogPhoto, heroDetailPhoto } from "@/lib/dog-photos";
 import { videoPath } from "@/lib/videos";
 import { Reveal } from "@/components/Reveal";
 import { ExplainerVideo } from "@/components/ExplainerVideo";
 import { PricingCard } from "@/components/PricingCard";
-import { CaseStudyCard } from "@/components/CaseStudyCard";
 import { FaqBlock } from "@/components/FaqBlock";
 import { CtaBand } from "@/components/CtaBand";
-import { ArrowRightIcon, SearchIcon, MapPinIcon, StarIcon, ChartIcon, CheckIcon, CrossIcon, ScissorsIcon, GlobeIcon, PawIcon } from "@/components/icons";
+import { MapPinIcon, CheckIcon, CrossIcon, ScissorsIcon, GlobeIcon, PawIcon } from "@/components/icons";
 
 // SEARCH INTENT
 //   Primary query:    dog groomer marketing
@@ -44,8 +40,10 @@ export const metadata: Metadata = pageMetadata({
   path: PATHS.home,
 });
 
-const systemIcons = [SearchIcon, MapPinIcon, StarIcon, ChartIcon];
 const audienceIcons = [MapPinIcon, GlobeIcon, ScissorsIcon, PawIcon];
+
+// The terms, said once under the hero button so nobody has to hunt for them.
+const heroTerms = ["No contract", "Cancel anytime", "No setup fee", offer.exclusivity.replace(/\.$/, "")];
 
 // The homepage answers six questions and links out for everything else. The
 // FAQ page holds the full list; these are the six a first-time visitor asks.
@@ -59,70 +57,57 @@ const homeFaqQuestions = [
 ];
 const homeFaqs = faqs.filter((f) => homeFaqQuestions.includes(f.question));
 
+// Three steps, in the order a groomer lives them. The first one is the only
+// thing this page asks for.
 const howItWorks = [
-  { step: "Week 1", title: "We look at what you have", body: "Your Google profile, your site, your services and prices." },
-  { step: "Weeks 1–3", title: "Profile first, then the site", body: "The profile moves fastest. The site is built alongside it. One page per service, one per town." },
-  { step: "Launch", title: "Live and measured", body: "The site goes live. Search Console is connected. You get the review system." },
-  { step: "Every month", title: "One change at a time", body: "We read your search data, find the biggest gap, and fix it." },
+  {
+    step: "Today",
+    title: "Book a quick call",
+    body: "We pull up your Google profile and your site, and show you what we'd change first.",
+  },
+  {
+    step: "Weeks 1–3",
+    title: "We build it for you",
+    body: "Your Google profile first, then your new website. You keep grooming.",
+  },
+  {
+    step: "Every month",
+    title: "We keep making it better",
+    body: "We look at what dog owners searched to find you, and fix the biggest gap.",
+  },
 ];
 
-// The H1 rises in one word at a time. The words are plain text in the HTML,
-// in order, so the heading reads the same to a crawler or a screen reader.
-const h1Lead = ["The", "dog", "grooming", "marketing", "agency"];
+// The H1's main line rises in one word at a time. The words are plain text in
+// the HTML, in order, so the heading reads the same to a crawler or a screen
+// reader.
+const h1Lead = ["More", "booked", "grooming", "appointments"];
 
 // One in-body link from the homepage to each guide that Search Console shows
-// between positions 4 and 25 (Sept–Nov 2026), in order of impressions.
+// between positions 4 and 25 (Sept–Nov 2026), in order of impressions. They
+// sit at the foot of the page, under the last call to action, so they are
+// there for Google and for a reader who is not ready, without standing
+// between anyone and the booking button.
 const homeGuides = [
-  {
-    href: resourcePath("dog-grooming-seo-keywords"),
-    kind: "Guide",
-    label: "Dog grooming keywords: what pet owners search for",
-    note: "Six groups of searches, and the page each one needs.",
-  },
-  {
-    href: blogPath("dog-grooming-marketing-ideas"),
-    kind: "Blog",
-    label: "17 dog grooming marketing and advertising ideas",
-    note: "Ranked by booked appointments, not likes.",
-  },
-  {
-    href: resourcePath("dog-grooming-website-examples"),
-    kind: "First-party data",
-    label: "Dog grooming website examples",
-    note: "Seven real grooming sites, and what is inside them.",
-  },
-  {
-    href: resourcePath("how-to-rank-dog-grooming-business-on-google"),
-    kind: "Guide",
-    label: "How to rank a dog grooming business on Google",
-    note: "Nine steps, in the order we would do them.",
-  },
-  {
-    href: blogPath("dog-groomer-marketing-cost"),
-    kind: "Blog",
-    label: "What dog groomer marketing costs",
-    note: "Five pricing models, and cost per booked appointment.",
-  },
-  {
-    href: blogPath("how-to-get-more-dog-grooming-appointments"),
-    kind: "Blog",
-    label: "How to get more dog grooming appointments",
-    note: "Nine things that work, in order.",
-  },
+  { href: resourcePath("dog-grooming-seo-keywords"), label: "Dog grooming keywords: what pet owners search for" },
+  { href: blogPath("dog-grooming-marketing-ideas"), label: "17 dog grooming marketing and advertising ideas" },
+  { href: resourcePath("dog-grooming-website-examples"), label: "Dog grooming website examples" },
+  { href: resourcePath("how-to-rank-dog-grooming-business-on-google"), label: "How to rank a dog grooming business on Google" },
+  { href: blogPath("dog-groomer-marketing-cost"), label: "What dog groomer marketing costs" },
+  { href: blogPath("how-to-get-more-dog-grooming-appointments"), label: "How to get more dog grooming appointments" },
 ];
 
 const specialisation = [
   {
     generic: "Asks you what a full groom is",
-    specific: "Knows a full groom, a bath and tidy, a deshed and a dematting are four different searches",
+    specific: "Knows a full groom, a bath and tidy and a deshed are three different searches",
   },
   {
     generic: "Builds one page called “Services”",
-    specific: "Builds one page per service, because that is how people search",
+    specific: "Builds a page for each service, because that is how dog owners search",
   },
   {
-    generic: "Puts your address on a mobile grooming site",
-    specific: "Knows a mobile groomer lists service areas, not a street address",
+    generic: "Puts a street address on a mobile groomer’s site",
+    specific: "Lists your service areas, the way a mobile groomer should",
   },
 ];
 
@@ -152,7 +137,7 @@ export default function HomePage() {
       />
 
       {/* ---------------------------------------------------------------- */}
-      {/* 1. HERO — audience, outcome, channel, price, action.             */}
+      {/* 1. HERO — who it is for, what they get, the price, one action.   */}
       {/* ---------------------------------------------------------------- */}
       <div className="tf-hero">
         <div aria-hidden="true" className="tf-backdrop">
@@ -162,41 +147,52 @@ export default function HomePage() {
         </div>
       <Section className="pt-8 pb-12 sm:pt-12 sm:pb-14">
         {/* Three cells. On a phone they stack in DOM order: headline, then the
-            video, then the call to action and the trust pills, so the first
-            screen is the claim and the first swipe is the proof. On desktop the
-            video sits to the right of both text cells. The hero animates in
-            with CSS alone, so it does not wait for JavaScript. */}
+            video, then the button and the terms. On desktop the video sits to
+            the right of both text cells. The hero animates in with CSS alone,
+            so it does not wait for JavaScript. */}
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:grid-rows-[auto_auto] lg:gap-x-16 lg:gap-y-6">
           <div className="lg:col-start-1 lg:row-start-1">
-            <Eyebrow className="tf-rise">For grooming businesses only</Eyebrow>
-            <h1 className="mt-4 font-tf-display text-[2.15rem] font-bold leading-[1.05] tracking-[-0.02em] text-tf-ink sm:text-6xl lg:text-[3.6rem]">
-              {h1Lead.map((w, i) => (
-                <span key={w}>
-                  <span className="tf-word" style={{ "--i": i + 1 } as React.CSSProperties}>
-                    {w}
-                  </span>{" "}
+            {/* The small first line is part of the H1, so the page still says
+                what Tongfluence is in its main heading while the big line
+                says what a groomer gets. */}
+            <h1 className="font-tf-display font-bold text-tf-ink">
+              <span className="tf-rise tf-caps flex items-center gap-3 text-xs font-semibold text-tf-brown">
+                <span aria-hidden="true" className="tf-rule block h-px w-5 shrink-0 bg-current" />
+                The dog grooming marketing agency
+              </span>{" "}
+              <span className="mt-4 block text-[2.15rem] leading-[1.05] tracking-[-0.02em] sm:text-6xl lg:text-[3.6rem]">
+                {h1Lead.map((w, i) => (
+                  <span key={w}>
+                    <span className="tf-word" style={{ "--i": i + 1 } as React.CSSProperties}>
+                      {w}
+                    </span>{" "}
+                  </span>
+                ))}
+                <span className="tf-word tf-accent tf-swoosh" style={{ "--i": h1Lead.length + 1 } as React.CSSProperties}>
+                  from Google.
+                  <svg className="tf-swoosh-line" viewBox="0 0 300 12" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M3 9 C 70 1, 190 1, 297 6" pathLength={1} />
+                  </svg>
                 </span>
-              ))}
-              <span className="tf-word tf-accent tf-swoosh" style={{ "--i": h1Lead.length + 1 } as React.CSSProperties}>
-                that gets you found.
-                <svg className="tf-swoosh-line" viewBox="0 0 300 12" preserveAspectRatio="none" aria-hidden="true">
-                  <path d="M3 9 C 70 1, 190 1, 297 6" pathLength={1} />
-                </svg>
               </span>
             </h1>
             <p
               className="tf-rise mt-6 max-w-2xl text-base leading-relaxed text-tf-ink-soft sm:text-lg"
               style={{ "--i": 6 } as React.CSSProperties}
             >
-              Someone in your town searches <em>dog groomer near me</em>. Three businesses show up on the
-              map. One gets the call. We make that business you.
+              We help dog groomers show up higher on Google Maps, so more local dog owners find you and
+              book. Your website, your Google profile and your reviews, all done for you.
+            </p>
+            <p
+              className="tf-rise mt-4 font-tf-display text-xl font-bold text-tf-ink sm:text-2xl"
+              style={{ "--i": 7 } as React.CSSProperties}
+            >
+              {offer.priceLine}. <span className="tf-accent">That&rsquo;s the whole price.</span>
             </p>
           </div>
 
-          {/* The walkthrough video is the hero visual: the first thing a visitor
-              sees after the headline answers "what do you actually do?". The
-              chip on its corner turns through one measured result per client
-              and links down to the reports. */}
+          {/* The walkthrough video is the hero visual. The chip on its corner
+              turns through one measured result per client. */}
           <div
             className="tf-rise lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:self-center"
             style={{ "--i": 4 } as React.CSSProperties}
@@ -208,12 +204,11 @@ export default function HomePage() {
               {headlineResult ? <HeroResultChip /> : null}
               <figcaption className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-tf-ink-soft">
                 <span className="tf-caps text-xs text-tf-brown">Watch · {explainerVideo.durationLabel}</span>
-                <span>Exactly what we do, start to finish.</span>
                 <Link
                   href={videoPath("how-tongfluence-works")}
                   className="inline-block py-1 font-medium text-tf-brown-dark underline underline-offset-4"
                 >
-                  Watch the full video
+                  How it works, start to finish
                 </Link>
               </figcaption>
             </figure>
@@ -224,30 +219,53 @@ export default function HomePage() {
               <BookCallButton location="hero" className="tf-pulse" />
               <SecondaryCTA href={PATHS.testimonials} label="See client results" location="hero" />
             </div>
-            <TrustPills className="mt-6" />
+            <ul
+              className="tf-rise mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-tf-ink"
+              style={{ "--i": 9 } as React.CSSProperties}
+            >
+              {heroTerms.map((t) => (
+                <li key={t} className="inline-flex items-center gap-1.5">
+                  <CheckIcon className="h-4 w-4 text-tf-brown-dark" />
+                  {t}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </Section>
       </div>
 
       {/* ---------------------------------------------------------------- */}
-      {/* 2a. RESULTS FIRST — four measured figures, straight under the hero. */}
+      {/* 2. RESULTS — four measured figures, straight under the hero.      */}
       {/* ---------------------------------------------------------------- */}
       {headlineResult ? <ResultsRail /> : null}
 
       {/* ---------------------------------------------------------------- */}
-      {/* 2b. THE MEASURED RESULT                                           */}
+      {/* 3. WHAT GROOMERS SAY — the video, then their messages.            */}
+      {/* ---------------------------------------------------------------- */}
+      <Section className="pt-14 pb-16" labelledBy="testimonials">
+        <Reveal>
+          <SectionHeading eyebrow="What clients say" id="testimonials" title="Groomers," accent="in their own words." />
+        </Reveal>
+        <div className="mx-auto mt-8 max-w-3xl">
+          <TestimonialVideo location="home_testimonials" />
+        </div>
+        <div className="mt-10">
+          <Testimonials />
+        </div>
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <BookCallButton location="home_testimonials" />
+          <SecondaryCTA href={PATHS.testimonials} label="All testimonials" location="home_testimonials" />
+        </div>
+      </Section>
+
+      {/* ---------------------------------------------------------------- */}
+      {/* 4. THE REPORTS behind the numbers.                                */}
       {/* ---------------------------------------------------------------- */}
       {headlineResult ? (
-        <Section width="narrow" className="pt-14 pb-16" labelledBy="measured">
+        <Section width="narrow" className="pb-16" labelledBy="measured">
           <Reveal>
-            <SectionHeading
-              eyebrow="Measured"
-              id="measured"
-              title="What the work did,"
-              accent="client by client."
-              intro="Calls, profile actions and booking clicks. Each one has its period and where the number came from."
-            />
+            <SectionHeading eyebrow="Measured" id="measured" title="The numbers," accent="straight from Google." />
           </Reveal>
           <div className="mt-8">
             <MeasuredResults location="home_measured" />
@@ -256,121 +274,48 @@ export default function HomePage() {
       ) : null}
 
       {/* ---------------------------------------------------------------- */}
-      {/* 2c. WHAT CLIENTS SAY                                              */}
+      {/* 5. THE OFFER — said once, in full.                                */}
       {/* ---------------------------------------------------------------- */}
-      <Section className="pb-16" labelledBy="testimonials">
+      <Section className="pb-16" labelledBy="pricing-heading" id="pricing">
         <Reveal>
           <SectionHeading
-            eyebrow="What clients say"
-            id="testimonials"
-            title="In their own words,"
-            accent="from their messages."
-            intro="Word for word, from their emails and texts."
+            eyebrow="The offer"
+            id="pricing-heading"
+            title="Everything you need to get found."
+            accent={`${offer.priceLine}.`}
           />
         </Reveal>
-        <div className="mt-8">
-          <Testimonials />
-        </div>
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-          <BookCallButton location="home_testimonials" />
-          <SecondaryCTA href={PATHS.testimonials} label="All testimonials, with the originals" location="home_testimonials" />
-        </div>
+        <PricingCard location="home" className="mt-8" />
       </Section>
 
       {/* ---------------------------------------------------------------- */}
-      {/* 2d. WHAT THE PRICE COVERS, with the client-groomed dogs on desktop. */}
+      {/* 6. HOW IT WORKS — three steps.                                    */}
       {/* ---------------------------------------------------------------- */}
-      <Section className="pb-16" as="div">
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-start">
-          <Reveal className="tf-glow rounded-2xl border border-tf-border bg-tf-card p-6 sm:p-7" delay={60}>
-            <h2 id="hero-included" className="font-tf-display text-xl font-bold text-tf-ink">
-              What {offer.priceLine} covers
-            </h2>
-            <p className="mt-1 text-sm text-tf-ink-soft">
-              One price, one bill. No setup fee. No build fee. No charge for pages we add later.
-            </p>
-            <ol className="mt-6 grid gap-5 sm:grid-cols-2">
-              {offer.inclusions.map((item, i) => {
-                const Icon = systemIcons[i];
-                return (
-                  <li key={item.number} className="flex gap-3">
-                    <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-tf-brown-dark to-tf-copper text-white shadow-sm">
-                      <Icon className="h-4 w-4" />
-                    </span>
-                    <div>
-                      <p className="text-sm font-semibold leading-snug text-tf-ink">{item.title}</p>
-                      <Link
-                        href={item.href}
-                        className="mt-0.5 inline-block py-1.5 text-xs text-tf-ink-soft underline underline-offset-4 hover:text-tf-brown-dark"
-                      >
-                        {item.linkLabel}
-                      </Link>
-                    </div>
-                  </li>
-                );
-              })}
-            </ol>
-            <div className="mt-6 flex flex-col gap-3 border-t border-tf-border pt-6 sm:flex-row sm:items-center">
-              <BookCallButton location="home_offer" className="shrink-0 whitespace-nowrap" />
-              <p className="text-sm text-tf-ink-soft">Fifteen minutes. We open your profile and your site on the call.</p>
-            </div>
-          </Reveal>
-
-          {/* Real dogs, groomed by real clients. Desktop only: on a phone the
-              proof above matters more than a photo, and the dog strip further
-              down carries the photos there. */}
-          <Reveal className="tf-reveal-photo hidden lg:block" delay={120}>
-            <figure className="relative m-0">
-              <Image
-                src={heroDogPhoto.src}
-                alt={heroDogPhoto.alt}
-                width={heroDogPhoto.width}
-                height={heroDogPhoto.height}
-                sizes="(min-width: 1024px) 34vw, 0px"
-                className="aspect-[4/3] h-auto w-full rounded-2xl border border-tf-border object-cover object-top"
-              />
-              <div className="absolute -bottom-5 -left-4 w-32 -rotate-3 overflow-hidden rounded-xl border-4 border-white shadow-lg">
-                <Image
-                  src={heroDetailPhoto.square}
-                  alt={heroDetailPhoto.alt}
-                  width={560}
-                  height={560}
-                  sizes="8rem"
-                  className="aspect-square h-auto w-full object-cover"
-                />
-              </div>
-              <figcaption className="mt-8 pl-32 text-xs text-tf-ink-soft">
-                Groomed at {heroDogPhoto.credit}. Real client photos on every page. No stock photos.
-              </figcaption>
-            </figure>
-          </Reveal>
-        </div>
-      </Section>
-
-      {/* ---------------------------------------------------------------- */}
-      {/* 3. THE CLIENTS — names and markets, then their dogs.              */}
-      {/* ---------------------------------------------------------------- */}
-      <Section className="pb-14">
-        <ProofStrip />
-      </Section>
-
-      <Section className="pb-16" as="div">
+      <Section className="pb-16" labelledBy="how">
         <Reveal>
-          <p className="tf-caps flex items-center gap-3 text-xs text-tf-brown">
-            <span aria-hidden="true" className="tf-rule block h-px w-5 bg-current" />
-            Groomed by our clients
-          </p>
-          <div className="mt-4">
-            <DogStrip />
-          </div>
-          <p className="mt-3 text-xs text-tf-ink-soft">
-            Real dogs from Bark and Bork Mobile Pet Spa and Pampered Puppies. No stock photos, anywhere.
-          </p>
+          <SectionHeading eyebrow="How it works" id="how" title="Three steps." accent="You only do the first one." />
         </Reveal>
+        <ol className="mt-10 grid gap-x-6 gap-y-8 sm:grid-cols-3">
+          {howItWorks.map((s, i) => (
+            <Reveal as="li" key={s.step} delay={i * 140} className="tf-step relative">
+              <span className="tf-step-node font-tf-display" aria-hidden="true">
+                {i + 1}
+              </span>
+              <div className="tf-glow mt-5 h-[calc(100%-3.75rem)] rounded-xl border border-tf-border bg-tf-card p-5">
+                <p className="tf-caps text-xs text-tf-brown">{s.step}</p>
+                <h3 className="mt-2 font-semibold text-tf-ink">{s.title}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-tf-ink-soft">{s.body}</p>
+              </div>
+            </Reveal>
+          ))}
+        </ol>
+        <div className="mt-8">
+          <BookCallButton location="home_how_it_works" />
+        </div>
       </Section>
 
       {/* ---------------------------------------------------------------- */}
-      {/* 4. WHY GROOMERS SPECIFICALLY                                      */}
+      {/* 7. WHY GROOMERS ONLY                                              */}
       {/* ---------------------------------------------------------------- */}
       <Section className="py-16 sm:py-20" labelledBy="specialised" band="dark">
         <div className="grid gap-10 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]">
@@ -379,14 +324,8 @@ export default function HomePage() {
               <SectionHeading
                 eyebrow="Why only groomers"
                 id="specialised"
-                title="A general agency starts from zero."
-                accent={`We start with ${buildStats.siteCount} grooming sites behind us.`}
-                intro={
-                  <>
-                    The page layout, the profile checklist and the review system already exist. That is why
-                    the work costs ${offer.priceNumeric} a month, not four times that.
-                  </>
-                }
+                title="We only work with groomers."
+                accent="So we already know your business."
               />
             </Reveal>
             <ul className="mt-6 flex flex-wrap gap-2">
@@ -408,8 +347,7 @@ export default function HomePage() {
           </div>
 
           <Reveal className="tf-glow rounded-2xl border border-tf-border bg-tf-card p-6 backdrop-blur-sm sm:p-7" delay={100}>
-            <h3 className="font-tf-display text-lg font-bold text-tf-ink">The difference, concretely</h3>
-            <ul className="mt-5 space-y-5">
+            <ul className="space-y-5">
               {specialisation.map((row) => (
                 <li key={row.generic} className="grid gap-2 border-b border-tf-border pb-5 last:border-0 last:pb-0">
                   <p className="flex items-start gap-2.5 text-sm text-tf-ink-soft">
@@ -434,126 +372,25 @@ export default function HomePage() {
       </Section>
 
       {/* ---------------------------------------------------------------- */}
-      {/* 5. HOW IT WORKS                                                   */}
+      {/* 8. THE CLIENTS — names and markets, then their dogs.              */}
       {/* ---------------------------------------------------------------- */}
-      <Section className="py-16" labelledBy="how">
-        <Reveal>
-          <SectionHeading eyebrow="How it works" id="how" title="What the first month" accent="actually looks like." />
-        </Reveal>
-        {/* Four numbered steps. On desktop a line draws from each node to the
-            next as the row comes into view. */}
-        <ol className="mt-10 grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
-          {howItWorks.map((s, i) => (
-            <Reveal as="li" key={s.step} delay={i * 140} className="tf-step relative">
-              <span className="tf-step-node font-tf-display" aria-hidden="true">
-                {i + 1}
-              </span>
-              <div className="tf-glow mt-5 h-[calc(100%-3.75rem)] rounded-xl border border-tf-border bg-tf-card p-5">
-                <p className="tf-caps text-xs text-tf-brown">{s.step}</p>
-                <h3 className="mt-2 font-semibold text-tf-ink">{s.title}</h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-tf-ink-soft">{s.body}</p>
-              </div>
-            </Reveal>
-          ))}
-        </ol>
-        <Reveal
-          delay={200}
-          className="tf-glow mt-10 flex flex-col items-start gap-4 rounded-2xl border border-tf-border bg-tf-card p-6 sm:flex-row sm:items-center sm:justify-between"
-        >
-          <div>
-            <p className="font-tf-display text-lg font-bold text-tf-ink">Want to know what week one would fix for you?</p>
-            <p className="mt-1 text-sm text-tf-ink-soft">
-              A short call. We open your Google profile and your site while you are on the line.
-            </p>
-          </div>
-          <BookCallButton location="home_how_it_works" className="shrink-0" />
+      <Section className="pt-16 pb-16">
+        <ProofStrip />
+        <Reveal className="mt-8">
+          <DogStrip />
+          <p className="mt-3 text-xs text-tf-ink-soft">Real dogs, groomed by our clients. No stock photos.</p>
         </Reveal>
       </Section>
 
       {/* ---------------------------------------------------------------- */}
-      {/* 6. CASE STUDIES                                                   */}
+      {/* 9. FAQ                                                            */}
       {/* ---------------------------------------------------------------- */}
-      <Section className="py-14" labelledBy="work">
-        <Reveal>
-          <SectionHeading
-            eyebrow="The work"
-            id="work"
-            title="Real grooming builds,"
-            accent="broken down."
-            intro="What each business had, what was wrong, and exactly what we built."
-          />
-        </Reveal>
-        <ul className="mt-8 grid gap-5 md:grid-cols-3">
-          {caseStudyBuilds.map((b, i) => (
-            <Reveal as="li" key={b.slug} delay={i * 90}>
-              <CaseStudyCard build={b} location="home_case_studies" />
-            </Reveal>
-          ))}
-        </ul>
-        <div className="mt-8">
-          <SecondaryCTA href={PATHS.caseStudies} label="See all builds" location="home_case_studies" variant="quiet" />
-        </div>
-      </Section>
-
-      {/* ---------------------------------------------------------------- */}
-      {/* 7. THE OFFER                                                      */}
-      {/* ---------------------------------------------------------------- */}
-      <Section className="py-14" labelledBy="pricing-heading" id="pricing">
-        <Reveal>
-          <SectionHeading
-            eyebrow="Pricing"
-            id="pricing-heading"
-            title="Everything above,"
-            accent={`${offer.priceLine}.`}
-            intro="One price, one bill, no tiers."
-          />
-        </Reveal>
-        <PricingCard location="home" className="mt-8" />
-      </Section>
-
-      {/* ---------------------------------------------------------------- */}
-      {/* 7b. FREE GUIDES — one descriptive link from the homepage to each     */}
-      {/* guide that Search Console shows just off page one.                */}
-      {/* ---------------------------------------------------------------- */}
-      <Section className="py-14" labelledBy="guides">
-        <Reveal>
-          <SectionHeading
-            eyebrow="Free guides"
-            id="guides"
-            title="Rather do it yourself?"
-            accent="Start here."
-            intro="Written from the grooming sites we have built. Nothing is held back to make you call."
-          />
-        </Reveal>
-        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {homeGuides.map((g, i) => (
-            <Reveal as="li" key={g.href} delay={i * 70}>
-              <Link
-                href={g.href}
-                className="tf-glow tf-lift group flex h-full flex-col rounded-xl border border-tf-border bg-tf-card p-5 hover:border-tf-brown"
-              >
-                <span className="tf-caps text-xs text-tf-brown">{g.kind}</span>
-                <span className="mt-2 font-tf-display text-lg font-bold leading-snug text-tf-ink">{g.label}</span>
-                <span className="mt-1.5 flex-1 text-sm leading-relaxed text-tf-ink-soft">{g.note}</span>
-                <span className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-tf-brown-dark">
-                  Read it
-                  <ArrowRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-                </span>
-              </Link>
-            </Reveal>
-          ))}
-        </ul>
-      </Section>
-
-      {/* ---------------------------------------------------------------- */}
-      {/* 8. FAQ                                                            */}
-      {/* ---------------------------------------------------------------- */}
-      <Section width="narrow" className="py-14">
+      <Section width="narrow" className="pb-14">
         <FaqBlock
           items={homeFaqs}
           intro={
             <>
-              Video answers to the questions groomers ask most, plus the rest, are on{" "}
+              More answers, on video, are on{" "}
               <Link href={PATHS.faq} className="font-medium text-tf-brown-dark underline underline-offset-4">
                 the FAQ page
               </Link>
@@ -564,10 +401,31 @@ export default function HomePage() {
       </Section>
 
       {/* ---------------------------------------------------------------- */}
-      {/* 9. FINAL CTA                                                      */}
+      {/* 10. FINAL CTA                                                     */}
       {/* ---------------------------------------------------------------- */}
       <Section className="py-14">
         <CtaBand location="home_footer" />
+      </Section>
+
+      {/* ---------------------------------------------------------------- */}
+      {/* 11. FREE GUIDES — under the last call to action, on purpose.      */}
+      {/* ---------------------------------------------------------------- */}
+      <Section className="pb-14" labelledBy="guides">
+        <h2 id="guides" className="tf-caps text-xs text-tf-brown">
+          Free guides for groomers
+        </h2>
+        <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-1 text-sm">
+          {homeGuides.map((g) => (
+            <li key={g.href}>
+              <Link
+                href={g.href}
+                className="inline-block py-2 font-medium text-tf-brown-dark underline underline-offset-4 hover:text-tf-brown-darker"
+              >
+                {g.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
       </Section>
     </>
   );

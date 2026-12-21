@@ -93,9 +93,9 @@ export default function LeadGenerationPage() {
         accent="a full book, not just traffic."
         intro={
           <>
-            You can triple a grooming website&rsquo;s visitors and book no extra appointments. This page is
-            about the part most marketing skips. What happens between someone searching and someone sitting
-            in your chair? Where does that path leak? And how do you tell whether any of it worked?
+            More visitors does not mean more grooms. This page is about the part in between: what happens
+            from the moment a dog owner searches to the moment their dog is on your table, and where you
+            lose them.
           </>
         }
         location="leads_hero"

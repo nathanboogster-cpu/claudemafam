@@ -97,10 +97,9 @@ export default function WebsiteDesignPage() {
         accent="built to make the phone ring."
         intro={
           <>
-            Most grooming websites are judged on looks. The ones that bring appointments are judged on two
-            other things. Can Google find a page that matches what someone searched? And can the person who
-            lands on it call you in one tap? We build for those first. It still looks good. Salon or mobile,
-            dog groomer or pet groomer, the build is the same.
+            A grooming website has two jobs. Google has to find a page that matches what a dog owner
+            searched. And that dog owner has to be able to call you in one tap. We build for those first.
+            Salon or mobile, dog groomer or pet groomer.
           </>
         }
         location="web_hero"
