@@ -4,7 +4,7 @@ import { CallButton, BookButton } from "@/components/CTAButton";
 import { PhotoPlaceholder } from "@/components/PhotoPlaceholder";
 import { TestimonialCard } from "@/components/TestimonialCard";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { JsonLd, breadcrumbSchema, serviceSchema } from "@/lib/schema";
+import { JsonLd, breadcrumbSchema, faqSchema, serviceSchema } from "@/lib/schema";
 import { WhyChooseUs } from "@/components/WhyChooseUs";
 import { ProcessSteps } from "@/components/ProcessSteps";
 import { FaqBlock } from "@/components/FaqBlock";
@@ -68,6 +68,8 @@ export function AreaPageContent({ area }: { area: Area }) {
           areaServed: [area.city],
         })}
       />
+
+      <JsonLd data={faqSchema(faqs)} />
 
       <section className="mx-auto max-w-6xl px-4 py-12 grid gap-10 md:grid-cols-2 md:items-center">
         <div>

@@ -269,6 +269,8 @@ export const serviceAreaPages = [
     faqs: [
       { question: "How far is Apple Valley from the studio?", answer: "About 10.8 miles (about 20 minutes) via Yucca Loma Rd, according to Google Maps. Times vary with traffic." },
       { question: "My pet gets anxious. Is mobile grooming better?", answer: "It can be: there's no car ride and no waiting room. Tell us about your pet's temperament when you call, so we can prepare and give them one-on-one attention." },
+      { question: "Do you have mobile dog groomers in Apple Valley?", answer: "Yes. Pampered Puppies At Your Door brings mobile dog and cat grooming to Apple Valley homes, with baths, haircuts, deshedding, nail trims and ear cleaning done in your driveway. Call 760-881-3171 with your address and the day you'd like to check availability." },
+      { question: "Is there a dog grooming salon close to Apple Valley?", answer: "Our in-store salon is at 15444 Bear Valley Rd, Ste A, in Victorville, about 10.8 miles (roughly 20 minutes) from Apple Valley via Yucca Loma Rd according to Google Maps. Salon hours are listed below, and the full dog grooming menu is on our Dog Grooming page." },
     ],
   },
   {
@@ -308,6 +310,8 @@ export const serviceAreaPages = [
     faqs: [
       { question: "How far is Barstow from the studio?", answer: "About 37.5 miles (about 40 minutes) via I-15 N, according to Google Maps. Times vary with traffic." },
       { question: "How do I check if you can come to my Barstow address?", answer: "Call 760-881-3171 with your address and the day you'd like. Barstow is about 40 minutes from the studio, so we confirm mobile availability before booking." },
+      { question: "Is there a dog groomer that comes to Barstow?", answer: "Yes. Pampered Puppies At Your Door is our mobile dog and cat grooming service, and Barstow is part of our service area. The groom happens at your home, so your dog skips the 40-minute drive down I-15. Baths, haircuts, deshedding, nail trims and ear cleaning are all available on a mobile visit." },
+      { question: "Where can I take my dog for grooming near Barstow?", answer: "If you'd rather drive in, our grooming salon is at 15444 Bear Valley Rd, Ste A, in Victorville, about 37.5 miles from Barstow via I-15 according to Google Maps. Salon hours are listed below. Either way, every groom starts with a quick consultation so you agree on the cut first." },
     ],
   },
   {
