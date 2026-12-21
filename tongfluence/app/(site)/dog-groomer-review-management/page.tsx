@@ -102,10 +102,8 @@ export default function ReviewManagementPage() {
         accent="without scripting a single one."
         intro={
           <>
-            Grooming has an edge almost no other local business has. You hand the customer a happy,
-            freshly groomed dog, in person, about every six weeks. That moment is worth more than any review
-            software. The problem is never that clients will not do it. It is that nobody ever built the
-            habit of asking.
+            You hand a dog owner a happy, freshly groomed dog about every six weeks. That is the best moment
+            there is to ask for a review. Most groomers never ask. We set up the ask.
           </>
         }
         location="reviews_hero"

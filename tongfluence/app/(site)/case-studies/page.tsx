@@ -50,9 +50,7 @@ export default function CaseStudiesPage() {
         accent="and exactly what we built."
         intro={
           <>
-            These are write-ups of the work, not highlight reels. Each one covers what the business had,
-            what was wrong with it, every page and profile change we made, and what we are still waiting to
-            measure.
+            What each grooming business had, what was wrong with it, and what we built.
           </>
         }
         location="case_studies_hero"

@@ -11,9 +11,9 @@ import { CheckIcon, ArrowRightIcon } from "./icons";
 // "landed on the page" — the two are very different funnel steps.
 //
 // Kept short on purpose: the price, three badges for the terms, and the four
-// inclusions as a checklist. Each inclusion links to its own page, which is
-// where the explanation lives. This card appears on most pages, so every
-// sentence here is a sentence the visitor reads several times.
+// inclusions in a groomer's words, one line each. Each inclusion links to its
+// own page, which is where the explanation lives. This card appears on most
+// pages, so every sentence here is a sentence the visitor reads several times.
 const terms = ["Cancel anytime", "No contract", "No setup fee"];
 
 export function PricingCard({ location, className = "" }: { location: string; className?: string }) {
@@ -65,7 +65,7 @@ export function PricingCard({ location, className = "" }: { location: string; cl
             ))}
           </ul>
           <p className="mt-5 text-sm leading-relaxed text-white/80">
-            Covers the build and every month of work after it. No charge for pages we add later.
+            The build and every month after it. {offer.exclusivity}
           </p>
           <Link
             href="/book"
@@ -78,17 +78,20 @@ export function PricingCard({ location, className = "" }: { location: string; cl
         </div>
 
         <div className="p-7 sm:p-8">
-          <h3 className="font-tf-display text-lg font-bold text-tf-ink">What&rsquo;s included every month</h3>
-          <ul className="mt-5 space-y-3">
+          <h3 className="font-tf-display text-lg font-bold text-tf-ink">What you get</h3>
+          <ul className="mt-4 space-y-4">
             {offer.inclusions.map((item) => (
               <li key={item.number} className="flex items-start gap-3">
                 <CheckIcon className="mt-1 h-5 w-5 shrink-0 text-tf-brown-dark" />
-                <Link
-                  href={item.href}
-                  className="inline-block py-2 font-semibold text-tf-ink underline decoration-tf-border underline-offset-4 hover:text-tf-brown-dark hover:decoration-current"
-                >
-                  {item.title}
-                </Link>
+                <div>
+                  <Link
+                    href={item.href}
+                    className="inline-block py-1 font-semibold text-tf-ink underline decoration-tf-border underline-offset-4 hover:text-tf-brown-dark hover:decoration-current"
+                  >
+                    {item.plain}
+                  </Link>
+                  <p className="text-sm leading-relaxed text-tf-ink-soft">{item.outcome}</p>
+                </div>
               </li>
             ))}
           </ul>

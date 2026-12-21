@@ -121,8 +121,8 @@ export default function FaqPage() {
         accent="answered."
         intro={
           <>
-            Seven short videos first. Each one answers something a grooming business owner has said to us
-            before a call. Written answers to everything else are below.
+            Seven short videos first, each answering something a groomer said to us before a call. Written
+            answers are below.
           </>
         }
         location="faq_hero"

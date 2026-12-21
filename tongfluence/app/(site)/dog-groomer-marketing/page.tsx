@@ -96,10 +96,9 @@ export default function DogGroomerMarketingPage() {
         accent="who do nothing else."
         intro={
           <>
-            Grooming is a local business with repeat clients. That makes its marketing simple to predict.
-            Almost all new clients come from one place. And most grooming businesses have never set that
-            place up properly. This page explains what it is, what to fix first, and what we do about each
-            part. It applies the same whether you groom dogs only or every pet that walks in.
+            Almost all new grooming clients come from one place: a Google search for a groomer nearby. This
+            page shows what to fix first, and what we do about each part. It works the same whether you
+            groom dogs only or every pet that walks in.
           </>
         }
         location="marketing_hero"

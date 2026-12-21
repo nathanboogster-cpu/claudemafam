@@ -10,8 +10,8 @@ const terms = [offer.priceLine, "Cancel anytime", "No contract, no setup fee"];
 
 export function CtaBand({
   location,
-  title = "See what we'd change about your Google presence",
-  body = "A short call. We open your Google profile and your current site while you are on the line, and tell you what we would fix first.",
+  title = "Want more grooming appointments from Google?",
+  body = "Book a quick call. We pull up your Google profile and show you what we'd change first.",
   secondaryHref = "/case-studies",
   secondaryLabel = "See client results",
 }: {
