@@ -55,6 +55,13 @@ export const business = {
   phone: { display: "(415) 754-0813", href: "tel:+14157540813", e164: "+14157540813" },
   // Second number on the van.
   phoneAlt: { display: "(650) 438-3498", href: "tel:+16504383498", e164: "+16504383498" },
+  // Profiles the business itself lists, used as schema.org sameAs/hasMap so
+  // Google ties the site to the right Business Profile (there are other
+  // "Sky's Pet Grooming" businesses). Both checked 2026-12-22: the Instagram
+  // is the social profile on the Google Business Profile, and the Maps cid
+  // opens "Sky Pet Grooming" (business id 15265812385303949049).
+  instagramUrl: "https://www.instagram.com/skypetgroomer/",
+  mapsUrl: "https://www.google.com/maps?cid=3369402591460158726",
 } as const;
 
 // Verified trust facts, used by the trust bar, the hero and the About page.
@@ -433,6 +440,9 @@ export const serviceAreas = [
   {
     city: "San Mateo",
     slug: "/mobile-dog-grooming-san-mateo-ca/",
+    // San Mateo searches are mostly "pet grooming" (Search Console, Dec 2026),
+    // so like San Francisco this title names cats as well.
+    metaTitle: "Mobile Dog & Cat Grooming in San Mateo, CA | Sky Pet",
     zips: ["94401", "94402", "94403"],
     intro:
       "San Mateo stretches from the Bay shoreline at Coyote Point through downtown and Central Park to the hills west of Highway 92.",

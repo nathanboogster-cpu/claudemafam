@@ -41,6 +41,8 @@ export function localBusinessSchema() {
     logo: `${SITE_URL}/logo-full.png`,
     image: [`${SITE_URL}/photos/sky-pet-grooming-van.webp`, `${SITE_URL}/logo-full.png`],
     areaServed,
+    hasMap: business.mapsUrl,
+    sameAs: [business.mapsUrl, business.instagramUrl],
   };
 }
 
