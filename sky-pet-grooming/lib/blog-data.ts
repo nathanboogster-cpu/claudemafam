@@ -552,6 +552,65 @@ const servicePosts: BlogPost[] = [
       ...closeService("a face trim to your dog's bath"),
     ],
   },
+  {
+    slug: "does-your-cat-need-a-bath",
+    service: "cat-grooming",
+    title: "Does Your Cat Actually Need a Bath? When a Cat Bath Helps",
+    metaDescription:
+      "Most cats rarely need a bath, but some do. The signs a cat bath will help, why bathing a cat at home is hard, and how a bath at your door works.",
+    excerpt: "Cats keep themselves clean most of the time. Here's when a bath really helps, and why it's easier when the groomer comes to you.",
+    eyebrow: "Cat Grooming",
+    publishedAt: "2026-12-22",
+    photo: "gray-long-haired-cat",
+    body: [
+      {
+        type: "p",
+        text: "Ask most cat owners whether their cat needs a bath and they'll laugh. A healthy cat spends hours a day grooming, and plenty of cats go their whole lives without one. But some cats can't keep up on their own, and for them a bath is the difference between a coat that feels clean and one that is greasy, clumped or smelly.",
+      },
+      { type: "h2", text: "Cats Who Usually Don't Need One" },
+      {
+        type: "p",
+        text: "A young or middle-aged short-haired cat with a smooth, clean coat, who reaches every part of their body and isn't getting into anything messy, usually does fine with brushing alone. If that's your cat, there's no reason to add baths to the routine.",
+      },
+      { type: "h2", text: "Signs a Bath Will Help" },
+      {
+        type: "list",
+        items: [
+          "A greasy or spiky coat along the back and the base of the tail, often seen in older or overweight cats who can't reach those spots.",
+          "Litter, urine or stool caught in the fur on the back legs and around the tail, which is common in long-haired cats.",
+          "A coat that has gotten into something: cooking oil, something sticky from the garage, or a run-in with a skunk.",
+          "Lots of dandruff or loose hair that brushing alone isn't clearing.",
+          "A long coat that is starting to clump, where a bath and a thorough dry make the comb-out easier.",
+        ],
+      },
+      { type: "h2", text: "Why Bathing a Cat at Home Is So Hard" },
+      {
+        type: "p",
+        text: "Most cats dislike being held in water, and a frightened cat can scratch and twist out of your hands in a second. The bath isn't even the hardest part. A long or thick coat needs to be dried all the way to the skin, and a cat who runs off damp to hide under the bed can end up chilled, with a coat that clumps as it dries. The fog that rolls over much of the Peninsula and western San Francisco doesn't help a wet coat dry, either.",
+      },
+      { type: "h2", text: "How a Cat Bath at Your Door Works" },
+      {
+        type: "p",
+        text: "Sky Pet Grooming offers cat grooming and bath-only cat baths. The van has a full bathtub, a grooming table and professional dryers on board, and it parks at your home, so your cat skips the carrier ride and the salon full of barking dogs. When the bath is done, your cat is back inside with you right away. If the coat is tangled, detangling is an add-on you can book with the bath, and a cat with more than tangles, like a matted long-haired coat, may need a full cat groom instead.",
+      },
+      { type: "h2", text: "Between Baths" },
+      {
+        type: "list",
+        items: [
+          "Brush a few minutes at a time, a few times a week, focusing on the belly, armpits and back legs.",
+          "For a quick spot clean, a damp cloth on a small mess is often enough, followed by a dry towel.",
+          "Keep the fur around the tail tidy on long-haired cats, so less litter gets caught in it.",
+          "Never use dog shampoo or anything with essential oils on a cat. Some products that are fine for dogs aren't safe for cats.",
+        ],
+      },
+      { type: "h2", text: "When to Check With Your Vet" },
+      {
+        type: "p",
+        text: "A cat who suddenly stops grooming is telling you something. Arthritis, dental pain, weight gain and illness can all make grooming hard or uncomfortable. If your cat's coat changes quickly, or you notice scabs, bald patches, constant scratching or a strong smell from the skin or ears, see your vet before booking a bath.",
+      },
+      ...closeService("a cat bath"),
+    ],
+  },
 ];
 
 const areaPosts: BlogPost[] = [

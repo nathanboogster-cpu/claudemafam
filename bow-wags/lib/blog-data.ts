@@ -417,6 +417,77 @@ export const blogPosts: BlogPost[] = [
     ],
     relatedServiceSlugs: ["dog-grooming"],
   },
+  {
+    slug: "your-puppys-first-groom",
+    title: "Your Puppy's First Groom: When to Start and How to Get Them Ready",
+    metaDescription:
+      "Bringing a new puppy home? When to book a first grooming visit at Bow Wags in Marietta, GA, how to practice at home, and what the first appointment looks like.",
+    excerpt:
+      "A puppy's first few grooms shape how they feel about grooming for life. Here's when to start, what to practice at home, and what to expect on the day.",
+    eyebrow: "Dog Grooming",
+    publishedAt: "2026-12-22",
+    heroImage: { src: "/images/german-shepherd-puppy-outdoor.jpg", alt: "A puppy visiting Bow Wags" },
+    body: [
+      {
+        type: "p",
+        text: "A lot of Marietta and West Cobb families bring a new puppy home around the holidays, and one of the first questions that follows is when that puppy should see a groomer. The honest answer is: sooner than most people think, and not because the coat needs much work yet. A puppy's first few grooms are mostly about teaching them that the table, the dryer, and a stranger handling their paws are nothing to worry about. A dog who learns that early is far easier, and far happier, to groom for the rest of their life.",
+      },
+      { type: "h2", text: "When to Book the First Visit" },
+      {
+        type: "p",
+        text: "Many groomers and vets suggest a short first visit once a puppy has settled in at home and is well into their vaccination series. Your vet knows your puppy's shot schedule, so ask them what timing makes sense before your puppy spends time in any busy place where other dogs come and go. What matters most is not waiting until the coat is long and tangled. A puppy whose first groom is a long de-matting session starts off with a bad memory of the whole experience.",
+      },
+      { type: "h2", text: "Start Practicing at Home Now" },
+      {
+        type: "p",
+        text: "The best thing you can do before the first appointment costs nothing. A few minutes a day, with treats and a calm voice, makes a big difference:",
+      },
+      {
+        type: "list",
+        items: [
+          "Handle the paws. Gently hold each foot, touch between the toes, and press lightly on each nail. This is the step most adult dogs fight, and it's the easiest to fix in a puppy.",
+          "Touch the ears and lift the lips. Ear cleaning and teeth brushing are part of a full-service groom, so get your puppy used to having their head and mouth handled.",
+          "Brush a little every day, even if the coat is short. The point is the routine, not the fur.",
+          "Stand them on a stable, raised surface for a minute or two, like a non-slip mat on a sturdy table, while you hold them securely. Never leave a puppy alone up there.",
+          "Run the hair dryer or vacuum in the next room at first, then closer, so household noise stops being a big deal.",
+        ],
+      },
+      { type: "h2", text: "What the First Appointment Looks Like" },
+      {
+        type: "p",
+        text: `A puppy's first groom is usually lighter than a full adult groom: a bath and complete dry, a gentle brush-out, nail trimming, ear cleaning, and a tidy-up around the face, feet, and sanitary area. The goal is a short, positive visit, not a finished show cut. At Bow Wags, grooming is handled by ${groomer.name}, who is comfortable working with puppies and difficult dogs and grooms by the rule "${groomer.philosophy}." For a puppy, that means patience comes first. If a youngster gets overwhelmed, it's better to stop on a good note and finish another day than to push through.`,
+      },
+      {
+        type: "p",
+        text: `The equipment helps too. Dogs are dried with ${groomingEquipment[0].toLowerCase()}, and ${groomingEquipment[1].toLowerCase()} is gentler on a puppy who isn't sure about air blowing near their face.`,
+      },
+      { type: "h2", text: "How Often Should a Puppy Be Groomed?" },
+      {
+        type: "p",
+        text: "For curly and long-coated breeds like Doodles, Poodle mixes, Malti-Poos, Shih Tzus, and Yorkies, regular visits every few weeks during the first year help in two ways: the coat never gets far enough ahead to mat, and each visit builds on the last one. Puppies of these breeds also go through a coat change as their adult coat comes in, often somewhere in the first year, when the coat can tangle much faster than before. Short-coated puppies don't need haircuts, but a bath, nail trim, and ear cleaning every so often keeps the habit going.",
+      },
+      { type: "h2", text: "A Few Tips for the Day Itself" },
+      {
+        type: "list",
+        items: [
+          "Take your puppy out for a potty break and a short walk before you arrive.",
+          "Skip a big meal right before the appointment. A small snack is fine.",
+          "Keep the goodbye short and cheerful. Puppies read your mood.",
+          "Plan for a sleepy puppy afterward. New places, new sounds, and new people are tiring.",
+        ],
+      },
+      { type: "h2", text: "When to Check With Your Vet" },
+      {
+        type: "p",
+        text: "Grooming is a good chance to notice changes, but it's not a substitute for veterinary care. If your puppy has itchy or flaky skin, a smell or discharge from the ears, redness around the eyes, or scratches at the same spot over and over, have your vet take a look. Ask your vet about vaccination timing before your puppy's first grooming or daycare visit, too.",
+      },
+      {
+        type: "p",
+        text: `Grooming at Bow Wags is full-service for all breeds and booked by phone, with no temperament test needed. Because pricing depends on breed, size, and coat condition, call ${business.phoneDisplay} for current rates and to book your puppy's first groom.`,
+      },
+    ],
+    relatedServiceSlugs: ["dog-grooming"],
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {

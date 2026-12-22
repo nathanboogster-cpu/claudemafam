@@ -1496,6 +1496,70 @@ export const blogPosts: BlogPost[] = [
     ],
     relatedServiceSlugs: ["dog-grooming", "deshedding-treatment", "dog-bath-and-brush"],
   },
+  {
+    slug: "corgi-grooming-guide",
+    title: "Corgi Grooming Guide: Shedding, Low-Riding Bellies, and Fluffy Coats",
+    metaDescription:
+      "Corgis shed more than their size suggests. How to brush a Corgi's double coat, keep the belly and feet clean, care for a fluffy Corgi, and why not to shave.",
+    excerpt:
+      "Corgis are small dogs with a big-dog shedding habit. Here's how to keep up with the undercoat, the muddy belly, and the feet, plus what's different about a fluffy Corgi.",
+    eyebrow: "Breed Grooming Guides",
+    publishedAt: "2026-12-22",
+    heroPhotoKey: "corgiClipperDetail",
+    body: [
+      {
+        type: "p",
+        text: "Corgi owners around Funkstown and Hagerstown tend to say the same thing after the first year: nobody warned them about the hair. Pembroke and Cardigan Welsh Corgis are short-legged herding dogs with a thick double coat, and they shed like a much bigger dog. Add a belly that rides a few inches off the ground through every wet lawn and muddy path, and a Corgi needs more regular grooming than their size suggests. The good news is that a simple routine keeps it under control.",
+      },
+      { type: "h2", text: "The Corgi Coat" },
+      {
+        type: "p",
+        text: "Both Corgi breeds have a double coat: a soft, dense undercoat for insulation and a weather-resistant outer coat on top. They shed steadily all year and heavily about twice a year, usually in spring and fall, when the undercoat comes loose in clumps. Like other double-coated breeds, the undercoat packs down if it isn't brushed out, and a packed coat holds dirt and moisture against the skin.",
+      },
+      { type: "h2", text: "Brushing a Corgi at Home" },
+      {
+        type: "list",
+        items: [
+          "Brush two or three times a week, and every day during a heavy shed. Ten minutes of regular brushing beats one long battle every month.",
+          "Use an undercoat rake or slicker brush to pull out loose undercoat, then check with a metal comb. If the comb catches, there's still loose coat in that spot.",
+          "Work in small sections from the skin outward, not just across the top of the coat.",
+          "Give extra time to the thick \"pants\" on the back legs, the ruff around the neck and chest, and the base of the tail, where the coat packs first.",
+          "Brush before a bath. Loose undercoat that gets wet clumps and is much harder to get out afterward.",
+        ],
+      },
+      { type: "h2", text: "The Low-Riding Belly and Feet" },
+      {
+        type: "p",
+        text: "Short legs mean a Corgi's chest, belly, and feet take the brunt of every walk. In a Washington County winter that means wet grass, mud, slush, and road salt. Towel the belly, chest, and legs dry after wet walks rather than letting your Corgi settle down damp, wipe the paws after walking on salted sidewalks, and keep the fur between the pads trimmed so less mud and ice collects between the toes. A neat sanitary trim helps keep the backside clean, too.",
+      },
+      { type: "h2", text: "Fluffy Corgis Need More Brushing" },
+      {
+        type: "p",
+        text: "Some Corgis are born with a long coat, often called a \"fluffy.\" A fluffy Corgi has longer hair on the ears, chest, legs, and feet, and that longer hair tangles and mats far more easily than a standard Corgi coat, especially behind the ears and in the armpits. If you have a fluffy, plan on brushing more often and on regular grooms to keep the feathering tidy and the feet neat.",
+      },
+      { type: "h2", text: "Why Shaving Isn't the Fix" },
+      {
+        type: "p",
+        text: "When a Corgi is shedding on everything, a short shave can look tempting. For a double coat it usually isn't a good idea. The coat insulates against heat as well as cold and protects the skin from sun, and a shaved double coat can grow back patchy or with a different texture. Shaving also doesn't stop shedding: the hair that grows back still sheds. Brushing out the undercoat does far more. If a coat is badly matted, a groomer may need to clip it for the dog's comfort, but that's the exception.",
+      },
+      { type: "h2", text: "Nails, Ears, and Backs" },
+      {
+        type: "list",
+        items: [
+          "Keep nails trimmed. Long nails change how a dog stands, and that matters on a long-backed, short-legged dog.",
+          "Check the ears weekly. Corgis' upright ears get good airflow, but dirt and wax still build up. Redness, odor, or a lot of head shaking are reasons to call your veterinarian.",
+          "Support the back. When you lift a Corgi in or out of the tub or car, support the chest and the hindquarters together rather than lifting from the middle. If your Corgi shows back pain, wobbliness, or reluctance to jump, see your veterinarian.",
+          "While you brush, feel for lumps, scabs, or sore spots. A groomer can point out something new, but only a vet can diagnose it.",
+        ],
+      },
+      { type: "h2", text: "Corgi Grooming in Funkstown" },
+      {
+        type: "p",
+        text: "Sittin' Pretty Pet Grooming has been grooming dogs in the Funkstown area for over 40 years, and our salon is cage-free, so dogs aren't kenneled between steps. Our Deshedding Treatment is a deeper treatment that cuts down on loose fur during heavy shedding, a Dog Bath & Brush is a good refresh between full grooms, and full-service Dog Grooming includes a bath, brush-out, and a breed-appropriate trim. Nail Trim & Ear Cleaning is available as part of a visit or on its own. Call (301) 790-0466 to schedule. We're open Tuesday through Friday 8 AM to 4 PM and Saturday 8 AM to 2 PM.",
+      },
+    ],
+    relatedServiceSlugs: ["deshedding-treatment", "dog-bath-and-brush", "dog-grooming"],
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
