@@ -275,6 +275,56 @@ export const blogPosts: BlogPost[] = [
       { type: "callout", text: "Booking a groom for an older dog? Call (863) 644-4223 or text (863) 393-6530 and tell us your dog's age, health and what bothers them. We're on South Florida Avenue in south Lakeland, open Tuesday to Saturday, 8am–5pm." },
     ],
   },
+  {
+    slug: "de-shedding-brushout-dog",
+    title: "Does Your Dog Need a De-Shedding Brushout?",
+    seoTitle: "De-Shedding Brushout for Dogs in Lakeland, FL",
+    description:
+      "Labs, huskies, shepherds and goldens shed all year in Florida. What a de-shedding brushout does, why shaving isn't the fix and what it costs in Lakeland.",
+    publishedAt: "2026-12-22",
+    photo: "groomer-golden-retriever",
+    question: "What is a de-shedding brushout, and does my dog need one?",
+    shortAnswer:
+      "A de-shedding brushout removes the loose undercoat that's about to fall out, so it comes out at the salon instead of on your floors and furniture. It helps most with dogs that shed heavily, like labs, huskies, shepherds and golden retrievers. At Happy Paws Pet Spa in Lakeland it's an add-on to a bath or groom, $10–20 and up depending on your dog's size and coat length.",
+    relatedServiceSlugs: ["dog-grooming"],
+    blocks: [
+      { type: "p", text: "If you sweep up a pile of dog hair every day and your dog still looks like they have more to give, a regular bath won't fix it on its own. The hair you're finding is mostly undercoat, and it has to be brushed out on purpose." },
+      { type: "h2", text: "Which dogs it helps" },
+      { type: "list", items: [
+        "Double-coated breeds: huskies, German shepherds, golden retrievers, Australian shepherds, corgis and Pomeranians. These have a soft, dense undercoat under a longer outer coat.",
+        "Labs and other short, thick coats that shed constantly, even though they never need a haircut.",
+        "Dogs whose coat looks tufty, dull or lumpy, which usually means loose undercoat is packed in under the top layer.",
+      ] },
+      { type: "p", text: "Poodles, doodles, Shih Tzus and other coats that keep growing are a different job. They don't shed much hair onto the floor; it tangles into the coat instead. Those dogs need regular haircuts and brushing to the skin, not a de-shed." },
+      { type: "h2", text: "Why Florida dogs seem to shed all year" },
+      { type: "p", text: "In colder places, many double-coated dogs drop their undercoat in two big rounds, spring and fall. In Florida, with warm weather most of the year and dogs spending time in air-conditioned homes, a lot of them shed more steadily instead. That's why many Lakeland owners find the hair never really stops, and why a de-shed with every bath or groom makes a real difference for heavy shedders." },
+      { type: "h2", text: "How a de-shed usually works" },
+      { type: "list", items: [
+        "The bath comes first. Washing and drying help loosen dead undercoat.",
+        "The coat is dried and blown out, which lifts a lot of the loose hair away from the skin.",
+        "Then the groomer works through the coat in sections with undercoat tools, down to the skin, until the brush comes out clean.",
+      ] },
+      { type: "h2", text: "Why shaving isn't the answer" },
+      { type: "p", text: "In Lakeland heat it's tempting to shave a husky or a shepherd. For a double coat, it usually isn't a good idea. The coat helps protect the skin from sun, and a shaved double coat can grow back patchy or with a different texture. Shaving doesn't stop shedding either: the hair that grows back still sheds, just shorter. Getting the dead undercoat out is what actually helps a double-coated dog stay comfortable. The exception is a coat that's matted tight to the skin, where shaving under the mats is the kind option." },
+      { type: "h2", text: "What it costs" },
+      { type: "list", items: [
+        "De-shedding brushout: $10–20 and up, by size and coat length. It's an add-on to a bath or groom.",
+        "Short-haired shedders like labs usually pair it with a bath only: $55–60 for a large dog.",
+        "Long-coated dogs like goldens and huskies often book face, feet and tail, from $110 for large dogs, or a full groom.",
+      ] },
+      { type: "p", text: "Prices are a guide. Breed, behavior and coat condition change the price, so we confirm it when we see your dog." },
+      { type: "h2", text: "Between visits at home" },
+      { type: "list", items: [
+        "Brush two or three times a week with a slicker brush or undercoat rake, working down to the skin.",
+        "Pay extra attention to the back of the thighs, the base of the tail and behind the ears, where undercoat packs in first.",
+        "Brush before a bath, not after. Wet undercoat clumps and is harder to get out.",
+        "After a swim or a rainy walk, dry your dog all the way to the skin. A damp, packed undercoat is where hot spots like to start.",
+      ] },
+      { type: "h2", text: "When shedding is a vet question" },
+      { type: "p", text: "Normal shedding leaves the coat thinner but even. Bald patches, red or flaky skin, scabs, a strong smell, constant scratching or licking, or shedding far heavier than usual for your dog are worth a vet visit. Allergies, fleas and skin infections can all cause hair loss that a brushout won't fix." },
+      { type: "callout", text: "Want less hair on the couch? Ask for a de-shedding brushout with your dog's next bath or groom. Call (863) 644-4223 or text (863) 393-6530. We're on South Florida Avenue in south Lakeland, open Tuesday to Saturday, 8am–5pm." },
+    ],
+  },
 ];
 
 export const getPost = (slug: string) => blogPosts.find((p) => p.slug === slug);

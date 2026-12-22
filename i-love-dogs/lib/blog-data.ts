@@ -1013,6 +1013,72 @@ export const blogPosts: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: "grooming-a-senior-dog",
+    title: "Grooming an Older Dog: Keeping Your Senior Comfortable at the Groomer",
+    seoTitle: "Grooming a Senior Dog | Bryn Mawr, PA",
+    description:
+      "Older dogs still need baths, nail trims and brushing, but comfort comes first. How to adjust grooming for a senior dog, from I Love Dogs in Bryn Mawr, PA.",
+    date: "2026-12-22",
+    category: "Grooming Tips",
+    kind: "service",
+    tag: "Dog Bath & Blow Dry",
+    excerpt: "Stiff joints, thinner skin and less patience on the table. Here's how grooming changes as your dog gets older, and what stays just as important.",
+    relatedPath: servicePath("dog-bath"),
+    relatedLabel: "Dog Bath & Blow Dry",
+    content: [
+      {
+        type: "paragraph",
+        text: "A lot of Main Line owners start to skip grooming visits once their dog gets older. It's an understandable instinct: the dog sleeps more, goes out less and doesn't seem to get dirty. But older dogs often need grooming more, not less. They tend to groom themselves less, their nails wear down more slowly, and a coat that isn't brushed can tangle and hide skin changes. What changes with age isn't whether a dog should be groomed. It's how.",
+      },
+      { type: "heading", text: "What changes as a dog gets older" },
+      {
+        type: "list",
+        items: [
+          "Stiff hips, knees or backs make standing still on a table for a long time harder.",
+          "Skin can get thinner and drier, and lumps and bumps become more common.",
+          "Many older dogs feel the cold more, especially during and after a bath.",
+          "Hearing and eyesight may fade, so a dog can startle more easily when touched without warning.",
+          "Nails often grow long because a slower dog walks less on pavement.",
+        ],
+      },
+      { type: "heading", text: "Why warm water and a full dry matter more now" },
+      {
+        type: "paragraph",
+        text: "A bath that runs lukewarm is uncomfortable for any dog, and an older dog with stiff joints feels it most. At our salon the water is heated by a tankless system, so it stays warm from the first rinse to the last, and we wash with chemical-free products. Every package includes a full blow dry, so your dog doesn't go home with a damp coat sitting against the skin. That matters in a Pennsylvania winter, when a senior who leaves still damp can get chilled quickly.",
+      },
+      { type: "heading", text: "Shorter visits often suit seniors best" },
+      {
+        type: "paragraph",
+        text: "For many older dogs, a simpler appointment more often works better than a long one every few months. Our Bath & Pamper (from $75) is a gentle bath, blow dry, brushing and nail trim, which covers what most seniors need between haircuts. When the coat does need shaping, The Works (from $115) adds a full haircut or tidy-up trim, ear cleaning and a dog-safe cologne spritz. Many owners of older long-coated dogs also ask for a shorter, easier-care length, so there's less to brush and less time on the table.",
+      },
+      { type: "heading", text: "Getting to the salon" },
+      {
+        type: "paragraph",
+        text: "If your dog struggles in and out of the car, or you'd rather not make the trip yourself, ask about pickup and delivery when you call. We can pick your dog up and bring them home after the groom. Give us your address so we can confirm we cover it.",
+      },
+      { type: "heading", text: "Helping at home between grooms" },
+      {
+        type: "list",
+        items: [
+          "Brush in short sessions with your dog lying down, if standing is tiring. A few minutes most days beats one long session.",
+          "Keep an eye on nails. If you hear clicking on hard floors, they're due, and long nails make it harder for an older dog to grip and stand up.",
+          "Put a non-slip mat down where your dog stands to be brushed or have their feet wiped.",
+          "Speak to your dog or touch them gently on the back before handling a paw, so they aren't startled.",
+          "Run your hands over the whole body while you brush. It's the easiest way to notice a new lump or a sore spot early.",
+        ],
+      },
+      { type: "heading", text: "When to talk to your vet" },
+      {
+        type: "paragraph",
+        text: "Grooming is a good time to notice changes, but it isn't a substitute for a vet. If you find a new lump, a lump that's growing, sores, bald patches, a strong smell from the skin or ears, or your dog yelps or flinches when you touch one area, have your vet take a look. It's also worth asking your vet whether a health condition, like heart or breathing trouble, means your dog needs any extra care during a bath.",
+      },
+      {
+        type: "paragraph",
+        text: "Theresa has over 50 years of experience caring for dogs and grooms side by side with her daughter Jolie at our salon at 723 County Line Rd. Tell us about your dog's age, joints and any health notes when you call 610-525-7387, and we'll suggest the package that suits them. Prices are quoted when we meet your dog, based on size, coat length, coat type and condition.",
+      },
+    ],
+  },
 ];
 
 export function getBlogPost(slug: string) {
