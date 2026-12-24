@@ -158,7 +158,15 @@ export default function WebsiteExamplesPage() {
               {
                 n: "01",
                 t: "The site is mostly service and town pages",
-                b: `${buildStats.totalServicePages + buildStats.totalAreaPages} of ${buildStats.totalPages} pages. Core pages like home, about, contact, FAQ, gallery and reviews are a small share. This is the flip most grooming websites need. The pages that match searches should outnumber the pages that describe the business.`,
+                b: (
+                  <>
+                    {`${buildStats.totalServicePages + buildStats.totalAreaPages} of ${buildStats.totalPages} pages. Core pages like home, about, contact, FAQ, gallery and reviews are a small share. This is the flip most grooming websites need. The pages that match searches, the `}
+                    <Link href={resourcePath("dog-grooming-seo-keywords")} className="font-medium text-tf-brown-dark underline underline-offset-4">
+                      dog groomer keywords
+                    </Link>
+                    {" pet owners type, should outnumber the pages that describe the business."}
+                  </>
+                ),
               },
               {
                 n: "02",
@@ -298,6 +306,10 @@ export default function WebsiteExamplesPage() {
             {
               href: PATHS.seo,
               label: "How the SEO works",
+            },
+            {
+              href: resourcePath("dog-grooming-seo-keywords"),
+              label: "Dog groomer keywords",
             },
           ]}
         />

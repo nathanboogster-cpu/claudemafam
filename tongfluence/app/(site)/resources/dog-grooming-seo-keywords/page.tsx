@@ -11,6 +11,7 @@ import { FaqBlock } from "@/components/FaqBlock";
 import { CtaBand } from "@/components/CtaBand";
 import { RelatedLinks } from "@/components/RelatedLinks";
 import { Checklist } from "@/components/Checklist";
+import { ComparisonTable } from "@/components/ComparisonTable";
 
 // SEARCH INTENT
 //   Primary query:    dog groomer keywords
@@ -221,6 +222,7 @@ export default function KeywordsPage() {
           description: resource.metaDescription,
           path,
           datePublished: resource.publishedAt,
+          dateModified: resource.updatedAt,
         })}
       />
 
@@ -254,6 +256,23 @@ export default function KeywordsPage() {
               “dog grooming” belong to the chains and are not worth chasing.
             </p>
           </AnswerBlock>
+        </Section>
+
+        <Section width="narrow" className="pb-10" labelledBy="at-a-glance">
+          <h2 id="at-a-glance" className="font-tf-display text-2xl font-bold text-tf-ink">
+            The list at a glance
+          </h2>
+          <div className="mt-5">
+            <ComparisonTable
+              caption="Dog grooming keyword groups, example searches in each, and the page each group needs"
+              rowHeader="Keyword group"
+              columns={["Example searches", "The page it needs"]}
+              rows={groups.map((g) => ({
+                label: g.title,
+                cells: [g.keywords.slice(0, 3).join(", "), g.page],
+              }))}
+            />
+          </div>
         </Section>
 
         <Section width="narrow" className="pb-10">

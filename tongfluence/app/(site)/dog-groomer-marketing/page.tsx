@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { pageMetadata } from "@/lib/metadata";
-import { PATHS, offer, business } from "@/lib/site-data";
+import { PATHS, offer, business, resourcePath } from "@/lib/site-data";
 import { buildStats } from "@/lib/client-builds";
 import { JsonLd, breadcrumbSchema, faqSchema, serviceSchema } from "@/lib/schema";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
@@ -140,7 +140,11 @@ export default function DogGroomerMarketingPage() {
           </p>
           <p>
             The third one you can shape, because it works the same way every time. Someone decides their
-            dog needs a groom. They search. Google shows a map with three listings, then a list of websites.
+            dog needs a groom. They search, typing one of the usual{" "}
+            <Link href={resourcePath("dog-grooming-seo-keywords")} className="font-medium text-tf-brown-dark underline underline-offset-4">
+              dog groomer keywords
+            </Link>
+            . Google shows a map with three listings, then a list of websites.
             They look at a couple of profiles. They glance at the reviews and photos. Maybe they open a
             website. Then they call one. You can be better or worse at every step.
           </p>
@@ -376,6 +380,10 @@ export default function DogGroomerMarketingPage() {
             {
               href: PATHS.websiteDesign,
               label: "What the website needs",
+            },
+            {
+              href: resourcePath("dog-grooming-seo-keywords"),
+              label: "Dog groomer keywords, grouped",
             },
             {
               href: PATHS.reviews,
