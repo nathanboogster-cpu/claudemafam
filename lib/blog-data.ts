@@ -671,6 +671,43 @@ export const blogPosts: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: "what-conditioning-treatments-do-for-skin-and-coat",
+    title: "What Conditioning Treatments Actually Do for Skin and Coat",
+    description:
+      "Why a conditioning treatment is about more than a shiny coat, who benefits most, and when ongoing dry or flaky skin is worth a vet visit.",
+    date: "2026-12-24",
+    category: "Grooming Tips",
+    excerpt:
+      "A shiny coat is the most visible result of a conditioning treatment, but what it's actually doing works at the skin level, not just the surface of the fur.",
+    relatedPath: PATHS.cat,
+    relatedLabel: "See our Cat Grooming services",
+    content: [
+      {
+        type: "paragraph",
+        text: "A shiny coat is the most visible result of a conditioning treatment, but what it's actually doing works at the skin level, not just the surface of the fur. Understanding what's happening underneath makes it easier to tell whether your pet could actually benefit from it.",
+      },
+      { type: "heading", text: "What's actually happening during conditioning" },
+      {
+        type: "paragraph",
+        text: "A conditioning treatment puts moisture back into skin and coat that bathing, dry air, or sun exposure has stripped away. It also smooths the hair cuticle, which reduces frizz and static and makes the coat easier to brush through without tugging or pulling. For the skin underneath, that added moisture helps the skin barrier stay healthier between baths instead of drying out.",
+      },
+      { type: "heading", text: "Who benefits most" },
+      {
+        type: "list",
+        items: [
+          "Pets with naturally dry or flaky skin",
+          "Any pet bathed frequently — even a gentle shampoo strips some natural oils over repeated washes",
+          "Long-haired or double-coated pets prone to tangles and static",
+          "Pets in dry climates, or during winter months when indoor heating dries out skin further",
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "If dry or flaky skin keeps coming back despite regular conditioning, or you notice redness, sores, or excessive scratching, that's worth having a veterinarian check for an underlying skin condition rather than something a grooming product alone can fix. Conditioning treatments are on our regular service list for both dogs and cats, so it's worth asking about at your next visit.",
+      },
+    ],
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
