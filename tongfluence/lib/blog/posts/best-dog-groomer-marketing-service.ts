@@ -38,7 +38,7 @@ export const post: BlogPost = {
         },
         {
           type: "p",
-          text: "Grooming is a local business. Almost all new clients come from one place: a Google search for a groomer nearby. So the best service for a groomer is the one that wins that search. Social media and ads sit on top. They do not replace it.",
+          text: "Grooming is a local business. Almost all new clients come from one place: a Google search for a groomer nearby, typed as one of the usual [dog grooming keywords](/resources/dog-grooming-seo-keywords). So the best service for a groomer is the one that wins that search. Social media and ads sit on top. They do not replace it.",
         },
       ],
     },
@@ -152,6 +152,7 @@ export const post: BlogPost = {
     { href: "/case-studies", label: "Seven grooming builds, broken down" },
     { href: "/testimonials", label: "What clients say" },
     { href: "/about", label: "The rules we build to" },
+    { href: "/resources/dog-grooming-seo-keywords", label: "Dog grooming keywords: the full list" },
   ],
   cta: {
     title: "Put us through the checklist",

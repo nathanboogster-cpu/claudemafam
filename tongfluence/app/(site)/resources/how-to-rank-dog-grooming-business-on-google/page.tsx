@@ -168,7 +168,14 @@ const steps = [
     title: "Connect Search Console and then leave it alone for a month",
     time: "Twenty minutes, then patience",
     body: [
-      "Set up your site in Google Search Console. Send it your sitemap. Check that Google has added your pages. This is the only way you will ever know what people really search to find you.",
+      <>
+        Set up your site in Google Search Console. Send it your sitemap. Check that Google has added your
+        pages. This is the only way you will ever know which{" "}
+        <Link href={resourcePath("dog-grooming-seo-keywords")} className="font-medium text-tf-brown-dark underline underline-offset-4">
+          dog grooming keywords
+        </Link>{" "}
+        people really search to find you.
+      </>,
       "Then wait. About 28 days is a fair first look for a small local site. Sometimes longer if searches are few. Changing things every week based on three days of data is how sites get worse.",
     ],
     checklist: [
@@ -272,8 +279,8 @@ export default function HowToRankPage() {
                   {s.title}
                 </h2>
                 <div className="tf-prose mt-4">
-                  {s.body.map((p) => (
-                    <p key={p.slice(0, 40)}>{p}</p>
+                  {s.body.map((p, i) => (
+                    <p key={i}>{p}</p>
                   ))}
                 </div>
                 <div className="mt-5 rounded-xl border border-tf-border bg-tf-card p-5">
@@ -331,6 +338,10 @@ export default function HowToRankPage() {
             {
               href: PATHS.seo,
               label: "How the SEO works",
+            },
+            {
+              href: resourcePath("dog-grooming-seo-keywords"),
+              label: "Dog grooming keywords: the full list",
             },
           ]}
         />

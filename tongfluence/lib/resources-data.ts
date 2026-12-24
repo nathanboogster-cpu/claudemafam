@@ -36,6 +36,7 @@ export type Resource = {
   primaryQuery: string;
   readingTime: string;
   publishedAt: string;
+  updatedAt?: string;
   kind: "Guide" | "First-party data";
 };
 
@@ -72,17 +73,18 @@ export const resources: Resource[] = [
   },
   {
     slug: "dog-grooming-seo-keywords",
-    title: "Dog Grooming Keywords: The Searches That Bring Appointments",
+    title: "Dog grooming keywords: the full list",
     navLabel: "Dog grooming keywords",
     h1: "Dog Grooming Keywords: The Searches That Bring Appointments",
-    metaTitle: "Dog Grooming Keywords: What Pet Owners Search For (List)",
+    metaTitle: "Dog Groomer & Dog Grooming Keywords: The Full List",
     metaDescription:
-      "The dog groomer keywords we build pages for: near me and town searches, service, mobile, breed, price and problem searches, the ones to skip, and how to get your own numbers.",
+      "The dog grooming keywords a dog groomer should build pages for: near me, town, service, mobile, breed, price and problem searches, and the ones to skip.",
     summary:
       "Every keyword group we build grooming pages for, with the page each one needs and the ones to skip. No made-up volumes. How to get your own numbers from Search Console for free.",
     primaryQuery: "dog groomer keywords",
     readingTime: "8 min read",
     publishedAt: "2026-10-14",
+    updatedAt: "2026-12-24",
     kind: "Guide",
   },
 ];

@@ -133,7 +133,11 @@ export default function WebsiteDesignPage() {
         />
         <div className="tf-prose mt-6">
           <p>
-            Here is the problem. Someone searches <em>dog deshedding in Hagerstown</em>. For your site to
+            Here is the problem. Someone searches <em>dog deshedding in Hagerstown</em>, one of the{" "}
+            <Link href={resourcePath("dog-grooming-seo-keywords")} className="font-medium text-tf-brown-dark underline underline-offset-4">
+              dog grooming keywords
+            </Link>{" "}
+            that bring appointments. For your site to
             show up, Google needs a page that is clearly about deshedding in Hagerstown. A page called
             &ldquo;Services&rdquo; that lists eleven things in bullet points is not clearly about anything. A
             footer that names three towns does not help. So the site does not show up. Not because the
@@ -322,6 +326,10 @@ export default function WebsiteDesignPage() {
             {
               href: PATHS.leadGeneration,
               label: "Turning searches into calls",
+            },
+            {
+              href: resourcePath("dog-grooming-seo-keywords"),
+              label: "The keywords to build pages for",
             },
             {
               href: PATHS.gbp,

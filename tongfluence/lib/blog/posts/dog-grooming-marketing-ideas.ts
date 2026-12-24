@@ -40,7 +40,7 @@ export const post: BlogPost = {
           type: "ol",
           items: [
             "**Finish your Google Business Profile.** Right category, full services list, correct hours, recent photos, real service areas if you are mobile. Free, and the fastest thing on the list. [What we check](/google-business-profile-for-dog-groomers).",
-            "**A page for each service.** Deshedding, dematting, puppy first groom, cat grooming. One page each, because that is how people search.",
+            "**A page for each service.** Deshedding, dematting, puppy first groom, cat grooming. One page each, because that is how people search, as the [dog grooming keywords](/resources/dog-grooming-seo-keywords) list shows.",
             "**A page for each town you serve.** Something true on each one. The drive, the days you are over that way. This is most of the job for a mobile groomer.",
             "**Ask every client for a review at pickup.** Same sentence, every time, then a text with your link. New reviews do as much work as the total. [The system](/dog-groomer-review-management).",
             "**A tap-to-call number on every screen.** Most visitors are on a phone. If they have to copy the number, some do not call.",
@@ -155,6 +155,7 @@ export const post: BlogPost = {
     { href: "/dog-grooming-lead-generation", label: "Turning searches into calls" },
     { href: "/google-business-profile-for-dog-groomers", label: "Your Google Business Profile" },
     { href: "/resources/how-to-rank-dog-grooming-business-on-google", label: "How to rank on Google" },
+    { href: "/resources/dog-grooming-seo-keywords", label: "The dog grooming keywords list" },
   ],
   cta: {
     title: "Tier one, done for you",

@@ -112,7 +112,7 @@ export const post: BlogPost = {
           items: [
             "**Buying leads.** They are sold to several groomers at once. You race on price with people who got the same call.",
             "**Adding keywords to your business name on Google.** Against the rules, and new profiles get suspended for it.",
-            "**A blog schedule.** Nobody is searching for your posts yet. Write service pages instead.",
+            "**A blog schedule.** Nobody is searching for your posts yet. Write service pages for the [dog groomer keywords](/resources/dog-grooming-seo-keywords) people do search instead.",
             "**Spending on ads before the profile and site are done.** Ads send people to look at you. Give them something to find.",
           ],
         },
@@ -156,6 +156,7 @@ export const post: BlogPost = {
     { href: "/dog-groomer-review-management", label: "Getting the first reviews" },
     { href: "/dog-groomer-website-design", label: "What the website needs" },
     { href: "/resources/how-to-rank-dog-grooming-business-on-google", label: "How to rank on Google" },
+    { href: "/resources/dog-grooming-seo-keywords", label: "Dog groomer keywords" },
   ],
   cta: {
     title: "Starting out and short on evenings?",

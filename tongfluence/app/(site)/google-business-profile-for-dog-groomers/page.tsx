@@ -199,7 +199,11 @@ export default function GbpPage() {
             short note. On the grooming profiles we look at, it is usually blank or has two vague entries. This
             is free space to say <em>deshedding</em>, <em>dematting</em>, <em>puppy&rsquo;s first groom</em>,{" "}
             <em>nail trim and ear clean</em>, <em>cat grooming</em>, <em>hand stripping</em>. The words
-            people really search for. Most groomers leave it empty.
+            people really search for, the same{" "}
+            <Link href={resourcePath("dog-grooming-seo-keywords")} className="font-medium text-tf-brown-dark underline underline-offset-4">
+              dog groomer keywords
+            </Link>{" "}
+            your website pages should match. Most groomers leave it empty.
           </p>
           <p>
             Fill it with the services you really offer. Name them the way a customer would. Make each note
@@ -359,6 +363,10 @@ export default function GbpPage() {
             {
               href: resourcePath("how-to-rank-dog-grooming-business-on-google"),
               label: "How to rank a grooming business on Google",
+            },
+            {
+              href: resourcePath("dog-grooming-seo-keywords"),
+              label: "Dog groomer keywords",
             },
             {
               href: PATHS.caseStudies,

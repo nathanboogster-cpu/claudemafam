@@ -45,7 +45,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const resourcePages = resources.map((r) => ({
     url: `${SITE_URL}${resourcePath(r.slug)}`,
-    lastModified: new Date(`${r.publishedAt}T00:00:00Z`),
+    lastModified: new Date(`${r.updatedAt ?? r.publishedAt}T00:00:00Z`),
     changeFrequency: "monthly" as const,
     priority: 0.6,
   }));
