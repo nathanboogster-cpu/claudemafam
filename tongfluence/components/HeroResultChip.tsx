@@ -3,9 +3,10 @@
 import { useEffect, useState } from "react";
 import { clientResults } from "@/lib/site-data";
 
-// The dark chip on the corner of the hero video. It turns through one
-// before → after figure per client, so the first screen leads with results
-// from more than one business. Every item sits in the same grid cell, so the
+// The dark chip under the hero video. It turns through one before → after
+// figure per client, so the first screen leads with results from more than
+// one business. It sits in the page flow, below the video and its caption,
+// so it never covers the player. Every item sits in the same grid cell, so the
 // chip is always the size of its largest item and never shifts the layout.
 // It pauses while hovered or focused, and under prefers-reduced-motion it
 // stays on the first figure.
@@ -27,7 +28,7 @@ export function HeroResultChip({ href = "#measured" }: { href?: string }) {
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
-      className="tf-lift tf-halo tf-halo-glow absolute -right-1 -top-4 z-10 grid rounded-xl border border-white/10 bg-[#1c1714] px-3.5 py-2.5 text-white shadow-lg sm:-right-4 sm:-top-5 sm:px-4 sm:py-3"
+      className="tf-lift tf-halo tf-halo-glow mt-4 grid w-full rounded-xl border border-white/10 bg-[#1c1714] px-4 py-3 text-white shadow-lg sm:w-fit sm:min-w-[17rem]"
     >
       {clientResults.map((r, i) => (
         <span

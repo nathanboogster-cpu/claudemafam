@@ -191,7 +191,7 @@ export default function HomePage() {
             </p>
           </div>
 
-          {/* The walkthrough video is the hero visual. The chip on its corner
+          {/* The walkthrough video is the hero visual. The chip under it
               turns through one measured result per client. */}
           <div
             className="tf-rise lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:self-center"
@@ -201,7 +201,6 @@ export default function HomePage() {
               <div className="tf-halo tf-halo-glow rounded-2xl">
                 <ExplainerVideo location="home_hero" />
               </div>
-              {headlineResult ? <HeroResultChip /> : null}
               <figcaption className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-tf-ink-soft">
                 <span className="tf-caps text-xs text-tf-brown">Watch · {explainerVideo.durationLabel}</span>
                 <Link
@@ -212,6 +211,7 @@ export default function HomePage() {
                 </Link>
               </figcaption>
             </figure>
+            {headlineResult ? <HeroResultChip /> : null}
           </div>
 
           <div className="lg:col-start-1 lg:row-start-2">
