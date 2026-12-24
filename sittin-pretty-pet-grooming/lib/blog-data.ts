@@ -1565,6 +1565,77 @@ export const blogPosts: BlogPost[] = [
     ],
     relatedServiceSlugs: ["deshedding-treatment", "dog-bath-and-brush", "dog-grooming"],
   },
+  {
+    slug: "poodle-grooming-guide",
+    title: "Poodle Grooming Guide: Clipping Schedules, Popular Cuts, and Curly-Coat Care",
+    metaDescription:
+      "How to groom a Poodle: how often Toy, Miniature, and Standard Poodles need a clip, which cuts are easiest to live with, and how to brush a curly coat at home.",
+    excerpt:
+      "A Poodle's coat never stops growing, so grooming isn't optional. Here's how often to book, the cuts most pet Poodles wear, and how to keep curls from matting.",
+    eyebrow: "Breed Grooming Guides",
+    publishedAt: "2026-12-24",
+    heroPhotoKey: "tanTerrierMix",
+    body: [
+      {
+        type: "p",
+        text: "Toy, Miniature, and Standard Poodles are smart, athletic dogs with a lot of fans around Funkstown, Hagerstown, and Halfway. They're also the breed most people picture when they think of a dog that needs a groomer. A Poodle's curly coat grows continuously and sheds very little, so without regular clipping it keeps getting longer, and the loose hair it does drop gets caught in the curls and tangles.",
+      },
+      { type: "h2", text: "Understanding the Poodle Coat" },
+      {
+        type: "p",
+        text: "Poodles have a single, dense coat of tight curls rather than the undercoat-and-topcoat setup of a Golden or Husky. That's why they don't leave hair on the couch the way shedding breeds do, and why their coat can be shaped and clipped into so many styles. The tradeoff is that the coat has to be cut on a schedule. A Poodle coat that's left to grow doesn't stay fluffy for long; it felts and mats close to the skin.",
+      },
+      { type: "h2", text: "How Often Should a Poodle Be Groomed?" },
+      {
+        type: "p",
+        text: "Most pet Poodles do best with a full groom, including bath, brush-out, clip, and a tidy face and feet, every 4 to 6 weeks. Dogs kept in a shorter cut can sometimes stretch a little longer; dogs kept fluffy and full usually can't. Size doesn't change the schedule much: a Toy Poodle's coat grows just as steadily as a Standard's, there's just less of it.",
+      },
+      { type: "h2", text: "Popular Cuts for Pet Poodles" },
+      {
+        type: "p",
+        text: "The elaborate show cuts with pom-poms and shaved sections are mostly for the show ring. Pet Poodles usually wear something simpler:",
+      },
+      {
+        type: "list",
+        items: [
+          "Puppy or teddy-bear cut: an even, moderate length all over with a rounded face. Easy to maintain and one of the most common pet styles.",
+          "Lamb cut: a little longer on the legs than the body, for a fuller look without a lot of extra upkeep.",
+          "Sporting or kennel cut: short all over with a slightly longer topknot and tail. The most practical choice for active dogs, swimmers, and busy households.",
+          "Clean face and feet: many Poodle owners like the face, feet, and base of the tail clipped close for the classic look, while others prefer a fuller, fuzzier face. Either is fine; just say which you want.",
+        ],
+      },
+      {
+        type: "p",
+        text: "When you book, describe your dog's lifestyle and how much brushing you'll realistically do at home. A shorter cut during the muddy, snowy Washington County winter is a common choice, letting the coat grow fuller again in spring.",
+      },
+      { type: "h2", text: "Brushing a Curly Coat at Home" },
+      {
+        type: "list",
+        items: [
+          "Brush a few times a week, or every day for a longer cut. Curly coats tangle from the skin outward, so a quick pass over the top won't catch them.",
+          "Line brush with a slicker brush: lift a section of coat, brush down to the skin, then move on to the next section.",
+          "Check your work with a metal comb. If it can't slide from the skin to the tips, that spot isn't done.",
+          "Spend extra time on the ears, armpits, collar line, and the backs of the legs, where friction mats curls first.",
+          "Always brush out tangles before a bath. Water tightens tangles in a curly coat, and a wet Poodle coat left to air-dry can mat quickly.",
+        ],
+      },
+      { type: "h2", text: "Ears, Eyes, and Nails" },
+      {
+        type: "list",
+        items: [
+          "Ears: Poodles grow hair inside the ear canal, and their ears hang down over it, which can hold in wax and moisture. Check them weekly and keep them clean and dry. Redness, odor, or head shaking are worth a call to your veterinarian.",
+          "Eyes: many Poodles, especially lighter-colored Toys and Minis, get tear staining around the eyes. Gently wiping the area daily and keeping the hair there trimmed short helps.",
+          "Nails: Poodles are light on their feet and nails grow quickly. Regular trims keep walking comfortable and protect your floors.",
+        ],
+      },
+      { type: "h2", text: "Poodle Grooming in Funkstown" },
+      {
+        type: "p",
+        text: "Sittin' Pretty Pet Grooming has been grooming dogs in the Funkstown area for over 40 years, and our salon is cage-free, so dogs aren't kenneled between steps. Our full-service Dog Grooming includes a bath, brush-out, and a breed-appropriate haircut or trim, and Nail Trim & Ear Cleaning is available as part of a full groom or on its own. If you have a Poodle puppy, our Puppy's First Groom is a gentle, low-stress introduction to the grooming table that sets them up for a lifetime of regular clips. Call (301) 790-0466 to schedule. We're open Tuesday through Friday 8 AM to 4 PM and Saturday 8 AM to 2 PM.",
+      },
+    ],
+    relatedServiceSlugs: ["dog-grooming", "nail-trim-ear-cleaning", "puppy-first-groom"],
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
