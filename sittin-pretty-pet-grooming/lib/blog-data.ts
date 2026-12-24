@@ -1159,7 +1159,7 @@ export const blogPosts: BlogPost[] = [
     slug: "puppy-coat-to-adult-coat-what-changes",
     title: "From Puppy Fluff to Adult Coat: What Changes and How to Stay Ahead of Mats",
     metaDescription:
-      "Somewhere in your puppy's first year or two, the soft puppy coat gives way to the adult coat. What that looks like, why it mats so easily, and how to keep up.",
+      "What is puppy fluff? It's the soft first coat your puppy sheds as the adult coat grows in, often between 4 and 12 months. What changes, and how to stop mats.",
     excerpt:
       "That soft puppy fluff doesn't last forever. Here's what happens when the adult coat comes in, and how to keep it from turning into mats.",
     eyebrow: "Puppy Grooming",
@@ -1169,6 +1169,11 @@ export const blogPosts: BlogPost[] = [
       {
         type: "p",
         text: "A lot of puppy owners in Funkstown and Hagerstown get a surprise somewhere in the first year: the coat that was soft and easy to brush suddenly starts tangling, shedding, or looking patchy. Nothing is wrong. Your puppy is trading the puppy coat for the adult one, and that stretch is when a little extra brushing saves a lot of trouble later.",
+      },
+      { type: "h2", text: "What Is Puppy Fluff?" },
+      {
+        type: "p",
+        text: "Puppy fluff is the soft, fine first coat a puppy grows. It is lighter and wispier than an adult coat, which is why young puppies look so fuzzy. It doesn't last: as your puppy matures, the adult coat grows in underneath and the fluff sheds out or gets mixed in. Groomers sometimes call that stretch the coat change, and it is the time when tangles and mats show up fastest.",
       },
       { type: "h2", text: "What's Actually Happening" },
       {
@@ -1296,7 +1301,7 @@ export const blogPosts: BlogPost[] = [
     slug: "shih-tzu-grooming-guide",
     title: "Shih Tzu Grooming Guide: Puppy Cuts, Face Care, and Keeping the Coat Tangle-Free",
     metaDescription:
-      "Shih Tzus have a long, fine coat that tangles fast. How often to groom, how to brush at home, which cut fits your routine, and how to care for that face.",
+      "How to groom a Shih Tzu: how often to book a full groom, how to brush the coat at home, which cut fits your routine, and how to keep that face clean.",
     excerpt:
       "That long, silky Shih Tzu coat takes real upkeep. Here's how often to book, how to brush between visits, and how to choose a cut you can live with.",
     eyebrow: "Breed Grooming Guides",
