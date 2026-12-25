@@ -256,6 +256,8 @@ export const serviceAreaPages = [
     faqs: [
       { question: "How far is Hesperia from the studio?", answer: "About 4.1 miles (about 10 minutes) via Seventh Ave, according to Google Maps. Times vary with traffic." },
       { question: "Is it cheaper to bring my pet to the studio?", answer: "Usually, yes. Mobile grooming adds about $10\u201315 for gas and a convenience fee. From Hesperia the studio is only about 10 minutes away, so many pet parents choose whichever fits their day." },
+      { question: "Is there a mobile dog groomer in Hesperia?", answer: "Yes. Pampered Puppies At Your Door is our mobile dog and cat grooming service, and Hesperia is part of our service area. Baths, haircuts, deshedding, nail trims and ear cleaning are all done in your driveway. Call 760-881-3171 with your address and the day you'd like to check availability." },
+      { question: "Where can I take my dog for grooming near Hesperia?", answer: "Our in-store salon is at 15444 Bear Valley Rd, Ste A, in Victorville, about 4.1 miles (roughly 10 minutes) from Hesperia via Seventh Ave according to Google Maps. Salon hours are listed below. Either way, every groom starts with a quick consultation so you agree on the cut first." },
     ],
   },
   {
