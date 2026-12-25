@@ -611,6 +611,68 @@ const servicePosts: BlogPost[] = [
       ...closeService("a cat bath"),
     ],
   },
+  {
+    slug: "grooming-two-pets-in-one-visit",
+    service: "full-dog-grooming",
+    title: "Two Pets, One Visit: Grooming a Multi-Pet Household at Home",
+    metaDescription:
+      "Have two dogs, or a dog and a cat? How to book both pets in one mobile grooming visit, who should go first, and how to keep the waiting pet calm.",
+    excerpt: "More than one pet at home? Here's how a shared grooming visit works, who should go first, and how to make the day easy on everyone.",
+    eyebrow: "Full Dog Grooming",
+    publishedAt: "2026-12-25",
+    photo: "groomer-with-three-small-dogs",
+    body: [
+      {
+        type: "p",
+        text: "In a lot of homes, grooming day isn't about one pet. It's two dogs who both need a bath, or a dog and a long-haired cat who are both overdue, and taking them to a salon means two carriers or two leashes, a full car and a long wait. When the groomer comes to you, the whole household can be handled in one visit.",
+      },
+      { type: "h2", text: "Booking Both Pets Together" },
+      {
+        type: "p",
+        text: `With Sky Pet Grooming you can book more than one pet in the same appointment. Each pet gets their own service, so one dog can have a full groom while the other has a bath, or your cat can have a cat bath while your dog gets a nail trim. Nail trims cost less for a second pet, too: a nail trim is ${formatPrice(50)} for the first pet and ${formatPrice(25)} for a second pet on the same visit. When you book online, add each pet with their breed, size, coat and any notes, so the groomer can plan the time.`,
+      },
+      { type: "h2", text: "Who Should Go First?" },
+      {
+        type: "list",
+        items: [
+          "The more anxious pet often does better going first, before they've spent a long time watching the door and wondering what's happening.",
+          "If one pet is a quick appointment, like a nail trim or a bath, getting it done first means one happy, finished pet back in the house early.",
+          "Dogs who are bonded and tend to fret when apart are often calmer when the second dog is groomed right after the first, without a long gap in between.",
+          "With a dog and a cat, many owners like to start with the cat, while the house is still quiet, and save the dog for second.",
+        ],
+      },
+      { type: "h2", text: "Keeping the Waiting Pet Calm" },
+      {
+        type: "p",
+        text: "While one pet is in the van, the other is at home with you. A few small things help:",
+      },
+      {
+        type: "list",
+        items: [
+          "Give the waiting dog a chew or a stuffed food toy in a room away from the front window, so they aren't barking at the van the whole time.",
+          "Keep cats in a closed room with their litter box and a hiding spot. A cat who has watched the dog go out may hide when it's their turn, and it's much easier to find them in one room than under every bed in the house.",
+          "Don't make a fuss when the first pet comes back. Calm, ordinary greetings keep the energy down for the one who is still waiting.",
+          "Freshly groomed pets smell different. Most housemates sniff each other and move on, but if two of your pets have ever squabbled after a vet visit, give them a little space for the first hour.",
+        ],
+      },
+      { type: "h2", text: "Getting Both Pets Ready" },
+      {
+        type: "list",
+        items: [
+          "Take dogs out for a potty break before the van arrives.",
+          "Skip a big meal right before grooming. A small snack is fine.",
+          "Mention any tangles or matting for each pet when you book. Detangling is an add-on with a bath or groom, and matted coats carry an extra charge, so it's better to know up front.",
+          "Have both pets' collars or harnesses where you can grab them, so handing each one over is quick.",
+        ],
+      },
+      { type: "h2", text: "When to Check With Your Vet" },
+      {
+        type: "p",
+        text: "If either pet has a health condition, is recovering from surgery, or has skin that's red, scabby or very itchy, ask your vet before booking a bath or groom. With more than one pet in the home, it's also worth a vet visit if two of them start scratching at the same time, since fleas and some skin problems spread easily between housemates.",
+      },
+      ...closeService("a second pet"),
+    ],
+  },
 ];
 
 const areaPosts: BlogPost[] = [

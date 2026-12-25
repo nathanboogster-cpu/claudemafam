@@ -328,6 +328,51 @@ export const blogPosts: BlogPost[] = [
       { type: "callout", text: "Want less hair on the couch? Ask for a de-shedding brushout with your dog's next bath or groom. Call (863) 644-4223 or text (863) 393-6530. We're on South Florida Avenue in south Lakeland, open Tuesday to Saturday, 8am–5pm." },
     ],
   },
+  {
+    slug: "persian-cat-grooming",
+    title: "Grooming a Persian Cat: Daily Combing, Baths and Haircuts",
+    seoTitle: "Persian Cat Grooming in Lakeland, FL: A Care Guide",
+    description:
+      "Persians and other flat-faced long-haired cats can't keep up with their own coat. What to do daily at home, when to book a bath or haircut, and Lakeland prices.",
+    publishedAt: "2026-12-25",
+    photo: "white-persian-cat-groomed",
+    question: "How should a Persian cat be groomed?",
+    shortAnswer:
+      "A Persian's long, dense coat needs combing at home every day or close to it, plus a gentle wipe around the eyes. Most also do best with a regular professional bath and brush-out, and many owners choose a shorter haircut to make the coat easier to live with. At Happy Paws Pet Spa in Lakeland, a cat bath is $60 for any breed and cat haircuts start at $110.",
+    relatedServiceSlugs: ["cat-grooming"],
+    blocks: [
+      { type: "p", text: "Most cats keep themselves tidy without much help. Persians are the exception. Their coat is long, thick and soft, with a dense undercoat, and their short, flat faces make it hard for them to groom as thoroughly as other cats. Left alone, a Persian coat tangles, mats close to the skin and collects anything it touches. The same goes for Himalayans, Exotic Longhairs and many long-haired mixes with a similar coat." },
+      { type: "h2", text: "Where Persian coats mat first" },
+      { type: "list", items: [
+        "Behind the ears and under the chin, where the ruff is thickest.",
+        "In the armpits and on the belly.",
+        "The back of the hind legs, often called the \"pants\".",
+        "Around the tail and rear, where litter and mess get caught.",
+      ] },
+      { type: "h2", text: "What to do at home" },
+      { type: "list", items: [
+        "Comb every day if you can, even for five minutes. A wide-toothed metal comb that reaches the skin works better than a brush that only skims the top.",
+        "Go a small section at a time and stop before your cat has had enough. A short, calm session every day beats a long battle once a week.",
+        "Never cut a mat out with scissors. Cat skin is thin and stretches up into the mat, so it is very easy to cut by accident. Leave tight mats for the groomer.",
+        "Wipe gently around the eyes each day with a soft, damp cloth. Persians often have runny eyes and tear staining because of the shape of their face.",
+        "Check the rear and the fur around the tail, and keep it clean so it doesn't clump.",
+      ] },
+      { type: "h2", text: "Bath, brush-out or haircut?" },
+      { type: "p", text: "Persians are one of the few breeds that really benefit from regular baths. A bath and a thorough dry lift out oil, dander and loose undercoat that combing alone can't clear. At our salon you can choose the visit that fits your cat's coat right now:" },
+      { type: "list", items: [
+        "Cat bath, $60 for any breed: for a coat that is in good shape but greasy, dull or shedding heavily.",
+        "Brush, sanitary and nails with no bath, $40: for a cat who mainly needs the tangles brushed out, the rear tidied and the nails trimmed.",
+        "Sanitary cut, $15: a trim around the rear so litter and mess don't get caught.",
+        "Cat haircut, from $110: the full package of bath, brush, haircut and styling, ear cleaning, gland expression and nail trim. A lion cut or an all-over shorter cut is a common choice for Persians, especially for the long Florida summer.",
+      ] },
+      { type: "p", text: "Haircut prices take matting and temperament into account, and we confirm the price when we see your cat." },
+      { type: "h2", text: "If the coat is already matted" },
+      { type: "p", text: "Small mats are usually brushed out at no extra charge, and heavier mats are charged by the time they take. When a coat is matted tight to the skin, a short cut is the kind option, because pulling at mats hurts. A Persian coat grows back, and a fresh start is much easier to keep up with." },
+      { type: "h2", text: "When to see the vet" },
+      { type: "p", text: "A groomer isn't a vet. If your cat's eyes are red, swollen, cloudy or have a thick yellow or green discharge, or your cat keeps squinting or pawing at its face, see your vet. Flat-faced cats can also find stress and heat harder on their breathing, so if your Persian has any breathing, heart or other health problem, ask your vet before booking a bath. A cat that suddenly stops grooming, or has scabs, bald patches or a strong smell from the skin or ears, needs a vet check too." },
+      { type: "callout", text: "Booking a Persian or another long-haired cat? Call (863) 644-4223 or text (863) 393-6530 and tell us about your cat's coat and temperament. We're on South Florida Avenue in south Lakeland, open Tuesday to Saturday, 8am–5pm." },
+    ],
+  },
 ];
 
 export const getPost = (slug: string) => blogPosts.find((p) => p.slug === slug);

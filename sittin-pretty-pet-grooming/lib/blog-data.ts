@@ -1636,6 +1636,82 @@ export const blogPosts: BlogPost[] = [
     ],
     relatedServiceSlugs: ["dog-grooming", "nail-trim-ear-cleaning", "puppy-first-groom"],
   },
+  {
+    slug: "yorkie-grooming-guide",
+    title: "Yorkie Grooming Guide: Puppy Cuts, Silky Coats, and Small-Dog Care",
+    metaDescription:
+      "How to groom a Yorkshire Terrier: how often a Yorkie needs a haircut, the puppy cut vs. a long coat, brushing silky hair at home, and ear, eye, and teeth care.",
+    excerpt:
+      "A Yorkie's silky hair keeps growing and tangles easily. Here's how often to book, which cuts are easiest to live with, and how to care for that coat at home.",
+    eyebrow: "Breed Grooming Guides",
+    publishedAt: "2026-12-25",
+    heroPhotoKey: "tanChihuahua",
+    body: [
+      {
+        type: "p",
+        text: "Yorkshire Terriers pack a big personality into a very small dog, and they're a common sight on leashes around Funkstown, Hagerstown, and Williamsport. That fine, glossy coat is a big part of their charm, and it's also why Yorkies are regulars at the grooming salon. Their hair grows continuously and sheds very little, so it keeps getting longer and catches every tangle unless it's cut and brushed on a schedule.",
+      },
+      { type: "h2", text: "Understanding the Yorkie Coat" },
+      {
+        type: "p",
+        text: "A Yorkie has a single coat of fine, silky hair, much closer in texture to human hair than to the fur of a Lab or a Husky. With no thick undercoat, they leave very little hair around the house. The tradeoff is that the hair they do lose gets caught in the coat instead of falling out, and fine hair tangles and knots quickly, especially where it rubs.",
+      },
+      {
+        type: "p",
+        text: "If you have a Yorkie puppy, expect the coat to change. Most are born mostly black with tan points, and the black gradually lightens toward the steel-blue and tan of an adult over the first year or two. The texture often changes as the adult coat comes in too, and that in-between stage is when tangles can show up faster than before.",
+      },
+      { type: "h2", text: "How Often Should a Yorkie Be Groomed?" },
+      {
+        type: "p",
+        text: "Most pet Yorkies kept in a shorter cut do well with a full groom every 4 to 6 weeks: a bath, a thorough brush-out, a haircut, a tidy face, feet, and sanitary area, and nails and ears. A Yorkie kept in a long, flowing coat needs much more work at home, usually daily brushing, and still benefits from regular baths and trims to keep the ends, feet, and hygiene areas neat.",
+      },
+      { type: "h2", text: "Popular Cuts for Pet Yorkies" },
+      {
+        type: "list",
+        items: [
+          "Puppy cut: an even, short-to-moderate length all over with a rounded, tidy face. By far the most popular choice for pet Yorkies because it's comfortable and easy to brush.",
+          "Teddy-bear face: a puppy-cut body with the hair on the head left a little fuller and rounded, for a softer look.",
+          "Topknot: some owners keep the hair on top of the head longer and tie it up in a small bow or band to keep it out of the eyes.",
+          "Long coat: the floor-length look seen in the show ring. Beautiful, but it takes daily care, and most busy households find a shorter cut far easier to live with.",
+        ],
+      },
+      {
+        type: "p",
+        text: "Many groomers also trim the hair on the top third or so of a Yorkie's ears short. It's a traditional part of the look, and it lightens the ear so it's easier for it to stand up. When you book, tell us how much brushing you'll realistically do at home. During a wet, muddy Washington County winter, plenty of owners go a little shorter and let the coat grow out again in spring.",
+      },
+      { type: "h2", text: "Brushing a Silky Coat at Home" },
+      {
+        type: "list",
+        items: [
+          "Brush a few times a week for a puppy cut, and every day for a longer coat. Short, gentle sessions work better than one long one for a small dog.",
+          "Use a pin brush or soft slicker brush, then check with a fine metal comb. If the comb can't slide from the skin to the tips, keep working that spot gently.",
+          "Pay extra attention behind the ears, under the collar or harness, in the armpits, and on the back legs, where fine hair knots first.",
+          "Mist the coat lightly with water or a dog-safe detangling spray before brushing. Brushing a completely dry silky coat can break the hair.",
+          "Don't bathe over tangles. Water tightens knots, so brush them out first or leave them for your groomer.",
+        ],
+      },
+      { type: "h2", text: "Eyes, Ears, Nails, and Teeth" },
+      {
+        type: "list",
+        items: [
+          "Eyes: hair near the eyes can poke and irritate them, and some Yorkies get tear staining. Keeping that hair trimmed or tied up, and gently wiping the area each day, helps.",
+          "Ears: check them weekly. Some Yorkies grow hair inside the ear canal that can hold in wax. Redness, odor, or a lot of head shaking or scratching are worth a call to your veterinarian.",
+          "Nails: a Yorkie is light enough that nails rarely wear down on their own, so regular trims keep their small feet comfortable. Don't forget the dewclaws.",
+          "Teeth: small breeds like Yorkies have a lot of teeth in a small mouth, and many owners find tartar builds up quickly. Brushing at home helps, and your veterinarian is the right person to check their teeth and recommend dental care.",
+        ],
+      },
+      {
+        type: "p",
+        text: "Small dogs also get chilly after a bath in cold weather. Plan to keep your Yorkie inside and warm for a while after a groom on a cold day, and if you ever notice lumps, sore spots, or skin changes while brushing, have your veterinarian take a look.",
+      },
+      { type: "h2", text: "Yorkie Grooming in Funkstown" },
+      {
+        type: "p",
+        text: "Sittin' Pretty Pet Grooming has been grooming dogs in the Funkstown area for over 40 years, and our salon is cage-free, so small dogs aren't kenneled between steps. Our full-service Dog Grooming includes a bath, brush-out, and a breed-appropriate haircut or trim, and Nail Trim & Ear Cleaning is available as part of a full groom or on its own. If you've just brought home a Yorkie puppy, our Puppy's First Groom is a gentle, low-stress introduction to the grooming table. Call (301) 790-0466 to schedule. We're open Tuesday through Friday 8 AM to 4 PM and Saturday 8 AM to 2 PM.",
+      },
+    ],
+    relatedServiceSlugs: ["dog-grooming", "nail-trim-ear-cleaning", "puppy-first-groom"],
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
