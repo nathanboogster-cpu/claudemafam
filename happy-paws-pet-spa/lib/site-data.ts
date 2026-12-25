@@ -634,6 +634,11 @@ export const serviceAreas: ServiceArea[] = [
     },
     faqs: [
       {
+        question: "Is there a dog groomer near Auburndale, FL?",
+        answer:
+          "Yes. Happy Paws Pet Spa is a dog and cat grooming salon at 5131 Florida Ave S, Suite 6, in south Lakeland, southwest of Auburndale. The Polk Parkway (State Road 570) has an exit at South Florida Avenue, the road we're on. A full dog groom starts at $80 for small dogs.",
+      },
+      {
         question: "Do you groom cats for Auburndale families?",
         answer: "Yes: baths, lion cuts and full haircuts for long and short-haired cats, at our Lakeland salon.",
       },

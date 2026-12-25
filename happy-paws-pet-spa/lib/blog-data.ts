@@ -68,10 +68,11 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "cat-lion-cut-guide",
     title: "Lion Cuts for Cats: What They Are and When They Help",
-    seoTitle: "Lion Cuts for Cats: What They Are and When They Help",
+    seoTitle: "Lion Cut for Cats: What It Is and When It Helps",
     description:
-      "A lion cut shaves a cat's body short and leaves the head, legs and tail tip full. When it makes sense, what it costs in Lakeland and what to expect.",
+      "What is a lion cut? The cat's body is clipped short while the head, lower legs and tail tip stay fluffy. When it helps, aftercare and Lakeland prices.",
     publishedAt: "2026-12-11",
+    updatedAt: "2026-12-25",
     photo: "tuxedo-cat-dragon-cut",
     question: "What is a lion cut for a cat?",
     shortAnswer:
@@ -79,6 +80,8 @@ export const blogPosts: BlogPost[] = [
     relatedServiceSlugs: ["cat-grooming"],
     blocks: [
       { type: "p", text: "Cat grooming is the thing our Google reviewers mention most, and the lion cut is the haircut they ask about by name. Here is what it is and how to decide whether your cat needs one." },
+      { type: "h2", text: "What a lion cut looks like" },
+      { type: "p", text: "The body, from behind the shoulders to the base of the tail, is clipped short. The fur on the head and around the neck stays full like a mane, the lower legs keep fluffy \"boots\", and the end of the tail keeps a tuft. You may also hear it called a lion clip, a lion shave or a lion's mane cut. They all mean the same haircut." },
       { type: "h2", text: "When a lion cut makes sense" },
       { type: "list", items: [
         "The coat is matted. Tight mats pull at the skin and can't always be brushed out comfortably. Clipping under them is kinder than hours of pulling.",
