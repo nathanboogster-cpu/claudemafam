@@ -488,6 +488,81 @@ export const blogPosts: BlogPost[] = [
     ],
     relatedServiceSlugs: ["dog-grooming"],
   },
+  {
+    slug: "how-often-should-you-trim-your-dogs-nails",
+    title: "How Often Should Your Dog's Nails Be Trimmed? Clipping, Grinding, and the Click Test",
+    metaDescription:
+      "How to tell when your dog's nails are too long, why groomers grind after clipping, and how often to trim. Nail care tips from Bow Wags in Marietta, GA.",
+    excerpt:
+      "If you can hear your dog's nails clicking on the kitchen floor, they're probably due. Here's how often to trim, why grinding helps, and how to make nail time easier.",
+    eyebrow: "Dog Grooming",
+    publishedAt: "2026-12-25",
+    heroImage: { src: "/images/groomed-dog-blue-bow-tie.jpg", alt: "A freshly groomed dog wearing a blue bow tie after a Bow Wags grooming appointment" },
+    body: [
+      {
+        type: "p",
+        text: "Nails are the part of grooming most dogs like least and most owners put off longest. That's understandable, but nails that get too long change the way a dog stands and walks, and they get harder to bring back to a healthy length the longer they're left. The good news is that keeping them short is mostly about doing a little, often, rather than a big trim once in a while.",
+      },
+      { type: "h2", text: "The Click Test: How to Tell Nails Are Too Long" },
+      {
+        type: "p",
+        text: "Listen when your dog walks across tile or hardwood. If you hear a steady click-click-click, the nails are touching the floor with every step, which usually means they're longer than they should be. When a dog is standing still, a healthy nail generally sits just above the ground rather than pressing into it. Other signs to watch for:",
+      },
+      {
+        type: "list",
+        items: [
+          "Your dog slips more than usual on smooth floors, or seems hesitant on stairs.",
+          "Toes look splayed or twisted instead of sitting neatly together.",
+          "Nails snag on carpet, blankets, or your clothes.",
+          "Dewclaws (the nails higher up on the inside of the leg) are starting to curl around toward the skin. They never touch the ground, so they never wear down on their own.",
+        ],
+      },
+      { type: "h2", text: "Why Long Nails Matter" },
+      {
+        type: "p",
+        text: "When a nail hits the ground first, it pushes the toe back and up. Over time a dog shifts their weight to compensate, which puts strain on the feet, wrists, and joints further up the leg. Long nails are also more likely to catch and split, which hurts and can bleed. And there's one more reason not to wait: the quick, the living part inside the nail with a blood supply, grows out along with the nail. The longer a nail gets, the longer the quick gets, so a very overgrown nail can't safely be cut short in one go.",
+      },
+      { type: "h2", text: "How Often to Trim" },
+      {
+        type: "p",
+        text: "For most dogs, a trim every three to four weeks keeps nails at a comfortable length. Some dogs need less, especially active dogs who walk a lot on pavement, which files nails down naturally. Others need more, including small breeds, seniors, and dogs who spend most of their time on grass, carpet, or the couch. Winter can change things too. Fewer and shorter walks mean less natural wear, so nails that stayed short all fall can grow out quickly over the holidays.",
+      },
+      {
+        type: "p",
+        text: "If your dog's nails are already long, a series of shorter trims a week or two apart is the safer way to bring them back. Each trim takes off a little and gives the quick time to recede before the next one.",
+      },
+      { type: "h2", text: "Clipping vs. Grinding" },
+      {
+        type: "p",
+        text: "Clippers are quick and work well for taking off length. The trade-off is that a clipped nail is left with a flat, sometimes sharp edge, and a clip can occasionally crack or split a brittle nail. A rotary grinder works more gradually, filing the nail down in small passes and rounding off the edge so it's smooth.",
+      },
+      {
+        type: "p",
+        text: `At Bow Wags, nail care is part of every full-service groom: nails are trimmed to a safe length and then smoothed with a grinder, so your dog goes home without the sharp edges that clipping alone can leave. ${groomer.name}, who grooms at Bow Wags and is comfortable working with puppies and difficult dogs, takes nails slowly with dogs who are nervous about having their feet handled. Her rule of "${groomer.philosophy}" applies here as much as anywhere: a calm, steady nail trim matters more than a fast one.`,
+      },
+      { type: "h2", text: "Making Nail Time Easier at Home" },
+      {
+        type: "list",
+        items: [
+          "Handle your dog's paws when nothing is happening to them. Hold a foot, touch the toes, press gently on a nail, then give a treat. A few seconds a day adds up.",
+          "If you trim at home, take off only the tip. On light-colored nails the quick shows as a pink area inside the nail. On dark nails you can't see it, so take tiny slivers and stop when the cut surface shows a darker center.",
+          "Keep styptic powder on hand in case you nick the quick. A little bleeding is common and usually stops with gentle pressure.",
+          "Do one paw, then take a break. Nobody says all four have to happen in one sitting.",
+          "Don't forget the dewclaws if your dog has them.",
+        ],
+      },
+      { type: "h2", text: "When to See Your Vet" },
+      {
+        type: "p",
+        text: "Grooming keeps nails at a healthy length, but it isn't a substitute for veterinary care. Call your vet if a nail is cracked or broken near the base, if a toe is red, swollen, or warm, if a nail bleeds and won't stop, or if your dog is limping or licking one foot constantly. Nails that suddenly become brittle, change color, or grow in oddly are also worth having your vet look at.",
+      },
+      {
+        type: "p",
+        text: `Grooming at Bow Wags is full-service for all breeds and booked by phone, with no temperament test needed. Because pricing depends on breed, size, and coat condition, call ${business.phoneDisplay} for current rates and to schedule your dog's next groom.`,
+      },
+    ],
+    relatedServiceSlugs: ["dog-grooming"],
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
