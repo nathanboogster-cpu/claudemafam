@@ -53,6 +53,14 @@ export const business = {
   regionLabel: "West Cobb / West Marietta",
   county: "Cobb County, Georgia",
   yelpUrl: "https://www.yelp.com/biz/bow-wags-marietta-2",
+  // Profiles tied to this business, used as schema.org sameAs/hasMap so Google
+  // links the site to the right Business Profile. Checked 2026-12-26: the Maps
+  // cid opens "Bow Wags", 1691 Powder Springs Rd SW, (678) 744-9247 (business
+  // id 14509241076746381676); Facebook and Instagram are the profiles listed
+  // on the GBP (Instagram bio: Marietta, GA, links bowwags.com).
+  googleMapsProfileUrl: "https://www.google.com/maps?cid=11769354819771499181",
+  facebookUrl: "https://www.facebook.com/BowWags",
+  instagramUrl: "https://www.instagram.com/bowwags/",
   // Google review link from Bow Wags' own Business Profile ("Get more reviews"), 2026-12-14.
   googleReviewUrl: "https://g.page/r/Ca0CAxTaJVWjEAE/review",
   // Legacy site being replaced by this build.

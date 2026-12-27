@@ -90,7 +90,13 @@ export function localBusinessSchema(pageUrl: string) {
       opens: h.opens,
       closes: h.closes,
     })),
-    sameAs: [business.yelpUrl],
+    hasMap: business.googleMapsProfileUrl,
+    sameAs: [
+      business.googleMapsProfileUrl,
+      business.yelpUrl,
+      business.facebookUrl,
+      business.instagramUrl,
+    ],
     areaServed: [
       { "@type": "City", name: "Marietta, GA" },
       { "@type": "AdministrativeArea", name: "West Cobb" },
