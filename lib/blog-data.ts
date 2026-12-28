@@ -708,6 +708,43 @@ export const blogPosts: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: "new-year-grooming-schedule-that-actually-sticks",
+    title: "Starting the New Year With a Grooming Schedule That Actually Sticks",
+    description:
+      "Why grooming schedules tend to slip over time, and a few practical ways to build one that actually holds up through the year.",
+    date: "2026-12-28",
+    category: "Pet Care",
+    excerpt:
+      "The New Year is a common time to reset routines — including how often a pet actually gets groomed versus how often you meant to book them.",
+    relatedPath: PATHS.membership,
+    relatedLabel: "Learn about our VIP Membership",
+    content: [
+      {
+        type: "paragraph",
+        text: "The New Year is a common time to reset routines, and a pet's grooming schedule is an easy one to lose track of. Unlike a vet visit tied to a specific date, grooming is the kind of thing that's easy to push back a few weeks at a time — until the coat, nails, or matting all catch up at once.",
+      },
+      { type: "heading", text: "Why grooming schedules tend to slip" },
+      {
+        type: "paragraph",
+        text: "There's rarely one clear trigger that says it's time for a groom — it's more of a slow drift, where \"next week\" turns into a month, then two. The result is usually a longer, more involved appointment than if the schedule had been kept, since more coat, more matting, and longer nails all take more time to handle.",
+      },
+      { type: "heading", text: "What makes a schedule actually stick" },
+      {
+        type: "list",
+        items: [
+          "Book the next appointment before leaving the current one, instead of \"I'll call when it's time\"",
+          "Set a reminder around the interval that actually fits your pet's coat — generally every 4–6 weeks for fast-growing or curly coats, 6–8 weeks for others",
+          "Stick with the same groomer and routine where you can — less has to be \"caught up\" each visit when the gap stays consistent",
+          "A standing appointment or membership removes the step of having to remember at all",
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "Our own VIP Membership is one way some pet parents remove that friction — priority scheduling and a consistent discount make it easier to just show up on the interval rather than re-deciding every time. But the real point is picking whatever system actually works for your household, and sticking with it through the year rather than just for January.",
+      },
+    ],
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
