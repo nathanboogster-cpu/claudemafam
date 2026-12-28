@@ -1712,6 +1712,55 @@ export const blogPosts: BlogPost[] = [
     ],
     relatedServiceSlugs: ["dog-grooming", "nail-trim-ear-cleaning", "puppy-first-groom"],
   },
+  {
+    slug: "persian-cat-grooming-guide",
+    title: "Persian Cat Grooming Guide: Daily Combing, Face Care, and Preventing Mats",
+    metaDescription:
+      "How to groom a Persian cat: why the long, fine coat mats so easily, how to comb at home, keeping that flat face clean, and how often to see a professional groomer.",
+    excerpt:
+      "Persians have one of the most beautiful coats in the cat world, and one of the most demanding. Here's how to keep it mat-free and keep that sweet face clean.",
+    eyebrow: "Breed Grooming Guides",
+    publishedAt: "2026-12-28",
+    heroPhotoKey: "catGrooming",
+    body: [
+      {
+        type: "p",
+        text: "Persian cats are famous for their long, flowing coats and calm personalities, and they have plenty of devoted owners around Funkstown, Hagerstown, and Halfway. But a Persian's coat isn't one a cat can keep up with on her own. The hair is long, fine, and dense, and without regular help from you, it mats, sometimes all the way down to the skin.",
+      },
+      { type: "h2", text: "Why the Persian Coat Mats So Easily" },
+      {
+        type: "p",
+        text: "Persians have a thick, soft undercoat under a long outer coat, and the hair is finer than most cats'. Loose undercoat doesn't fall away; it gets caught in the long hair around it and starts to knot. Mats tend to form first in the places that move or rub the most: behind the ears, under the chin and collar area, in the armpits, along the belly, and on the britches behind the back legs. A Persian's own grooming can't keep up, and swallowing all that long hair is also why Persians are prone to hairballs.",
+      },
+      { type: "h2", text: "Combing at Home: A Little Every Day" },
+      {
+        type: "list",
+        items: [
+          "Aim for a short session every day. Five minutes daily is far easier on you and your cat than a long battle once a week.",
+          "Use a wide-tooth metal comb first, then a finer comb. Work in small sections and comb all the way to the skin, not just across the top of the coat.",
+          "Hold the hair near the skin when you hit a tangle so you aren't pulling on your cat's skin, and work the tangle out from the ends.",
+          "Never cut a mat out with scissors. Cat skin is thin and gets pulled up into the mat, and it's very easy to cut the skin by accident. Leave tight mats for a professional.",
+          "Keep sessions calm and short, and stop before your cat gets fed up. Treats at the end help a lot.",
+        ],
+      },
+      { type: "h2", text: "Caring for That Flat Face" },
+      {
+        type: "p",
+        text: "A Persian's short nose and large, round eyes are part of the breed's charm, but they also mean many Persians have runny eyes and tear staining, and food can collect in the folds around the face. Gently wipe around the eyes and face daily with a soft, damp cloth or cotton pad, using a fresh one for each eye, and dry the area afterward. If the discharge changes color, gets heavier, or your cat is squinting or pawing at an eye, call your veterinarian.",
+      },
+      { type: "h2", text: "How Often Should a Persian Be Professionally Groomed?" },
+      {
+        type: "p",
+        text: "Many Persians do well with a professional groom every 4 to 8 weeks, depending on how much combing happens at home and how quickly their coat tangles. A professional groom for a Persian can include a thorough brush-out and dematting, a sanitary trim to keep the rear end clean, nail trims, and, for cats whose coats have gotten away from their owners, a shorter clip such as a lion cut so the coat can start fresh. Senior Persians and cats who no longer groom themselves well often need help more often.",
+      },
+      { type: "h2", text: "Persian Cat Grooming in Funkstown" },
+      {
+        type: "p",
+        text: "Cats need a different touch than dogs, and Sittin' Pretty Pet Grooming is one of the few groomers in the Hagerstown and Washington County area that pet owners trust specifically for cat grooming. Our Funkstown salon has more than 40 years of grooming experience and is cage-free, so cats aren't kenneled between steps. Our Cat Grooming service is for owners who'd rather leave it to an experienced groomer, and Nail Trim & Ear Cleaning is available as part of a full groom or on its own. Call (301) 790-0466 to schedule. We're open Tuesday through Friday 8 AM to 4 PM and Saturday 8 AM to 2 PM.",
+      },
+    ],
+    relatedServiceSlugs: ["cat-grooming", "nail-trim-ear-cleaning", "deshedding-treatment"],
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
