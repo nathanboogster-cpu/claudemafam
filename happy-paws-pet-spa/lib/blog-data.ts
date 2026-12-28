@@ -34,10 +34,11 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "dog-grooming-cost-lakeland-fl",
     title: "How Much Does Dog Grooming Cost in Lakeland, FL?",
-    seoTitle: "Dog Grooming Cost in Lakeland, FL: Prices by Size",
+    seoTitle: "Dog Grooming Cost in Lakeland, FL: Prices by Size & Breed",
     description:
-      "What a dog groom costs at our Lakeland salon by size and coat: baths from $35, full grooms from $80, doodles from $130, and what changes the price.",
+      "How much does dog grooming cost? At our Lakeland salon: baths from $35, full grooms from $80 (Shih Tzu, Yorkie), Labs from $100, doodles from $130.",
     publishedAt: "2026-12-11",
+    updatedAt: "2026-12-28",
     photo: "shih-tzu-daisy-bandana",
     question: "How much does dog grooming cost in Lakeland, FL?",
     shortAnswer:
@@ -50,6 +51,17 @@ export const blogPosts: BlogPost[] = [
         "Bath only, for short-haired breeds: $35 small, $45 medium, $55–60 large, $80–90 and up for extra large, $90 and up for giant breeds.",
         "Face, feet and tail, for medium and long-haired breeds: a bath and brush plus a trim of the face, feet and tail. $75 and up small, $90 and up medium, $110 and up large, $130 and up extra large to giant.",
         "Full grooming: the bath and brush-out plus a full-body haircut and styling, ear cleaning, nail trim, gland expression and paw pad trim. $80 and up small, $80–90 medium, $100 and up large, $120 and up extra large.",
+      ] },
+      { type: "h2", text: "Prices for popular breeds" },
+      { type: "p", text: "Most of the price comes from size and coat, so here is where common breeds land on our price list. These are starting prices for a dog in good coat." },
+      { type: "list", items: [
+        "Shih Tzu, Yorkie and Maltese: a full groom from $80, or $75 and up for a bath with a face, feet and tail trim.",
+        "Cocker Spaniel and Border Collie: a full groom $80–90, or face, feet and tail from $90.",
+        "Golden Retriever: face, feet and tail from $110.",
+        "Labrador Retriever: a bath $55–60, or a full groom from $100.",
+        "Husky and German Shepherd: a full groom from $120, depending on coat length.",
+        "Chihuahua and Jack Russell: a bath $35. Beagle and French Bulldog: a bath $45.",
+        "Goldendoodles, labradoodles and other doodles: from $130. Standard poodles from $135.",
       ] },
       { type: "h2", text: "Why doodles and poodles cost more" },
       { type: "p", text: "Curly coats take longer at every step: brushing out, drying and scissoring. Doodles and poodle mixes start at $130 and standard poodles at $135." },
@@ -195,10 +207,11 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "cat-nail-caps",
     title: "Nail Caps for Cats: How They Work and Whether Your Cat Needs Them",
-    seoTitle: "Nail Caps for Cats: How They Work in Lakeland, FL",
+    seoTitle: "Cat Nail Caps: Do They Work and How Long Do They Last?",
     description:
-      "Soft nail caps cover a cat's claws so scratching does less damage. How they work, how long they last and what nail cap application costs at our Lakeland salon.",
+      "Do cat nail caps work? Soft caps blunt the claws so scratching does less damage. How they work, when they fall off, who they suit and the $25 cost in Lakeland.",
     publishedAt: "2026-12-17",
+    updatedAt: "2026-12-28",
     photo: "long-haired-cat-after-groom",
     question: "What are nail caps for cats?",
     shortAnswer:
@@ -213,6 +226,8 @@ export const blogPosts: BlogPost[] = [
         "The cat can still extend and pull back its claws. The caps just blunt the tips.",
         "As the nail grows and the old outer layer sheds, the caps come off with it. They usually last several weeks, and they don't all fall off at once.",
       ] },
+      { type: "h2", text: "Do cat nail caps work?" },
+      { type: "p", text: "For scratching damage, yes. The soft caps blunt the claw tips, so a scratch slides off the couch or your arm instead of tearing it. They don't stop your cat from scratching, and they aren't meant to: your cat still stretches and scratches as usual. Each cap stays on until the nail underneath grows out and it falls off on its own, usually over several weeks, so the caps need replacing as they come off." },
       { type: "h2", text: "Cats that do well with nail caps" },
       { type: "list", items: [
         "Indoor cats that scratch furniture, carpet or doors.",
