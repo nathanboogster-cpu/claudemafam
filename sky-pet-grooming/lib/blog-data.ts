@@ -673,6 +673,79 @@ const servicePosts: BlogPost[] = [
       ...closeService("a second pet"),
     ],
   },
+  {
+    slug: "puppys-first-groom-at-home",
+    service: "full-dog-grooming",
+    title: "Your Puppy's First Groom: Why Starting at Your Door Makes It Easier",
+    metaDescription:
+      "When to book a puppy's first groom, what to practice at home first, which appointment to choose, and why a mobile groom at your door is a gentle start.",
+    excerpt: "A puppy's first few grooms shape how they feel about grooming for life. Here's when to start, what to practice, and what to book.",
+    eyebrow: "Full Dog Grooming",
+    publishedAt: "2026-12-29",
+    photo: "golden-retriever-puppy-doorstep",
+    body: [
+      {
+        type: "p",
+        text: "Plenty of Peninsula families bring a new puppy home around the holidays, and before long the question comes up: when does this puppy see a groomer? Earlier than most people expect. Not because a young puppy's coat needs much work, but because the first few grooms teach a puppy that the tub, the dryer and a stranger touching their paws are nothing to worry about. A puppy who learns that early grows into a dog who is easy to groom for life.",
+      },
+      { type: "h2", text: "When to Book the First Visit" },
+      {
+        type: "p",
+        text: "Ask your vet first. They know where your puppy is in their vaccine series and can tell you when a grooming visit makes sense. After that, don't wait for the coat to get long. A puppy whose first groom is a long session working out tangles starts off with a bad memory. A short, easy visit while there's not much coat to deal with is a much better start.",
+      },
+      { type: "h2", text: "Practice at Home First" },
+      {
+        type: "p",
+        text: "A few minutes a day, with treats and a calm voice, does more than anything a groomer can do on the day:",
+      },
+      {
+        type: "list",
+        items: [
+          "Hold each paw, touch between the toes and press gently on each nail. Feet are where most adult dogs fight grooming, and it's easiest to fix in a puppy.",
+          "Touch the ears, lift the lips and gently handle the face, so having their head held isn't a surprise.",
+          "Brush a little every day, even if the coat is short. The routine matters more than the fur.",
+          "Run the hair dryer or the vacuum in the next room, then a little closer each day, so household noise stops being a big deal.",
+          "Stand your puppy on a non-slip mat on a sturdy table for a minute while you hold them. Never leave a puppy alone up there.",
+        ],
+      },
+      { type: "h2", text: "Which Appointment to Book" },
+      {
+        type: "list",
+        items: [
+          "A dog bath is a good first visit for many puppies: a bath and a full dry, with no haircut to sit through.",
+          `If your puppy is a fluffy breed and the hair is starting to reach the eyes, add a face trim to the bath (${formatPrice(20)}) to keep the eyes clear.`,
+          `Nail trimming can be booked on its own (${formatPrice(50)} for the first pet), which makes a short, easy visit for a puppy who just needs the nails done.`,
+          "When the coat is long enough to need shaping, book a full dog groom. Tell us it's your puppy's first, and anything that already worries them.",
+        ],
+      },
+      { type: "h2", text: "Why a Groom at Your Door Suits Puppies" },
+      {
+        type: "p",
+        text: "For a lot of puppies, the hardest part of grooming day isn't the groom. It's the car ride, which can upset a young stomach, and a busy salon full of barking dogs and strange smells. With mobile grooming, the van parks at your home, with a full bathtub, a grooming table and professional dryers on board. Your puppy skips the drive and the waiting room, and is back inside with you as soon as the groom is done.",
+      },
+      { type: "h2", text: "On the Day" },
+      {
+        type: "list",
+        items: [
+          "Take your puppy out for a potty break and a short play session before the van arrives.",
+          "Skip a big meal right before the appointment. A small snack is fine.",
+          "Keep the handover short and cheerful. Puppies pick up on your mood.",
+          "Expect a sleepy puppy afterward. New sounds and new people are tiring.",
+        ],
+      },
+      { type: "h2", text: "The Coat Will Change" },
+      {
+        type: "p",
+        text: "Doodles, poodles, Shih Tzus and other breeds with coats that keep growing usually go through a coat change in their first year, as the adult coat comes in. During that stretch the coat can tangle much faster than before, so regular grooms every few weeks, plus brushing at home, keep it from getting ahead of you. Short-coated puppies won't need haircuts, but a bath and a nail trim every so often keep the habit going.",
+      },
+      { type: "h2", text: "When to Check With Your Vet" },
+      {
+        type: "p",
+        text: "Grooming is a good chance to notice changes, but it isn't veterinary care. If your puppy has itchy or flaky skin, red or smelly ears, discharge from the eyes, or keeps scratching the same spot, have your vet take a look. And check with your vet about vaccine timing before your puppy's first grooming visit.",
+      },
+      ...closeService("your puppy"),
+    ],
+  },
 ];
 
 const areaPosts: BlogPost[] = [

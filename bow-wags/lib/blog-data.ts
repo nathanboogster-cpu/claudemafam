@@ -563,6 +563,83 @@ export const blogPosts: BlogPost[] = [
     ],
     relatedServiceSlugs: ["dog-grooming"],
   },
+  {
+    slug: "fireworks-and-dogs-new-years-eve",
+    title: "Fireworks and Dogs: Helping a Nervous Dog Through New Year's Eve",
+    metaDescription:
+      "Fireworks frighten a lot of dogs. How to prepare a noise-sensitive dog for New Year's Eve and the Fourth of July, and what to pack if they board at Bow Wags.",
+    excerpt:
+      "New Year's Eve and the Fourth of July are the two loudest nights of the year for a lot of dogs. Here's how to get a nervous dog through them, at home or boarding.",
+    eyebrow: "Dog Boarding",
+    publishedAt: "2026-12-29",
+    heroImage: { src: "/images/boston-terrier-portrait.jpg", alt: "A Boston Terrier relaxing at Bow Wags in Marietta, GA" },
+    body: [
+      {
+        type: "p",
+        text: "For a lot of Marietta and West Cobb dogs, New Year's Eve is the hardest night of the year. The booms start in the early evening, come from every direction, and can keep going well past midnight. Some dogs barely notice. Others pace, pant, shake, and try to squeeze under the bed or out the back door. If your dog is in the second group, a little planning makes the night far easier on both of you.",
+      },
+      { type: "h2", text: "Why Fireworks Are So Hard on Dogs" },
+      {
+        type: "p",
+        text: "Dogs hear more than we do, and fireworks are loud, sudden, and impossible to predict. There's no pattern a dog can get used to, and there's nothing to see that explains the noise. Add flashes of light and the smell of smoke and it's easy to see why a dog who is calm through thunderstorms can still fall apart on New Year's Eve. Common signs of a frightened dog include:",
+      },
+      {
+        type: "list",
+        items: [
+          "Panting, pacing, or trembling when the house is otherwise quiet.",
+          "Hiding in a closet, a bathroom, or under furniture.",
+          "Clinging to you, whining, or refusing to settle.",
+          "Drooling, refusing food or treats, or having accidents in the house.",
+          "Digging or scratching at doors and windows, trying to get out.",
+        ],
+      },
+      { type: "h2", text: "Before the Big Night" },
+      {
+        type: "list",
+        items: [
+          "Get the walk and the last potty break done before dark, and keep your dog on a leash even in a fenced yard. A dog who panics can clear a fence, slip through a gate, or back out of a loose collar.",
+          "Check that your dog's ID tag has your current phone number and that their microchip details are up to date. It takes two minutes and it's the best insurance you have if your dog ever does get loose.",
+          "Set up a quiet spot in an inside room, away from windows. If your dog is crate-trained, a crate with a blanket draped over it can feel like a safe den. Add their own bed and a favorite toy.",
+          "Feed dinner a little earlier than usual so your dog has eaten before the noise starts. Many frightened dogs won't eat once it does.",
+        ],
+      },
+      { type: "h2", text: "When the Fireworks Start" },
+      {
+        type: "list",
+        items: [
+          "Close the windows, blinds, and curtains, and turn on the TV, music, or a fan. Steady background sound takes the edge off the booms.",
+          "Give your dog something to do with their mouth, like a long-lasting chew or a stuffed food toy. Chewing and licking help a lot of dogs settle.",
+          "It's fine to comfort a scared dog. Sitting nearby and talking calmly won't make the fear worse, and staying relaxed yourself helps more than anything.",
+          "Let your dog hide if that's what helps. Don't pull them out from under the bed to cuddle.",
+          "Be careful with the front door if friends are coming and going. Doors that open and close all evening are how a lot of dogs get out.",
+        ],
+      },
+      { type: "h2", text: "If You'll Be Away: Boarding a Noise-Sensitive Dog" },
+      {
+        type: "p",
+        text: `If you're traveling over the holidays or the Fourth of July, boarding means your dog isn't home alone when the fireworks start. At Bow Wags, boarding dogs sleep in private indoor wooden suites rather than cages, and every stay includes approximately 12 hours of supervised daycare each day, so a boarding dog isn't just kept overnight. You're welcome to bring your dog's own bed, blanket, and favorite toy, and familiar things that smell like home help a nervous dog settle in a new place.`,
+      },
+      {
+        type: "p",
+        text: `When you call to book, mention that your dog is scared of fireworks or loud noises, along with anything that usually helps them. If your dog has never stayed with us, plan ahead: a ${temperamentTest.durationNote} (${temperamentTest.price}) and current ${vaccinationRequirements.join(", ")} vaccinations are required before the first daycare or boarding stay.`,
+      },
+      { type: "h2", text: "Getting Ready for Next Time" },
+      {
+        type: "p",
+        text: "Noise fears often get better with slow, patient practice, and the Fourth of July is far enough away to start now. Play a recording of fireworks at a volume so low your dog barely reacts, and pair it with treats or a favorite game. Over several weeks, turn it up a little at a time, always staying below the point where your dog gets worried. If they start to look uneasy, you've gone too far, so turn it back down and keep the sessions short.",
+      },
+      { type: "h2", text: "When to Talk to Your Vet" },
+      {
+        type: "p",
+        text: "If your dog panics so badly that they hurt themselves, damage doors or crates trying to escape, or stay anxious for hours after the noise stops, talk to your vet well before the next holiday. Your vet can check for anything else going on and talk through options that may help, including medication for dogs who need it. Never give your dog human medicine or a leftover prescription without your vet's go-ahead.",
+      },
+      {
+        type: "p",
+        text: `Traveling soon or planning ahead for the Fourth of July? Call ${business.phoneDisplay} to book boarding or schedule your dog's temperament test.`,
+      },
+    ],
+    relatedServiceSlugs: ["dog-boarding"],
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
