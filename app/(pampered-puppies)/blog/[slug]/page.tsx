@@ -28,7 +28,7 @@ export async function generateMetadata({
   if (!post) return {};
 
   return {
-    title: fitTitle(post.title, ["Pampered Puppies Blog", "Pampered Puppies"]),
+    title: fitTitle(post.seoTitle ?? post.title, ["Pampered Puppies Blog", "Pampered Puppies"]),
     description: post.description,
     alternates: { canonical: `${PATHS.blog}/${post.slug}` },
   };
