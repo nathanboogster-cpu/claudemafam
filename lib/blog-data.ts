@@ -8,6 +8,8 @@ export type BlogContentBlock =
 export type BlogPost = {
   slug: string;
   title: string;
+  // Optional search-result title (the <title> tag). The page's H1 keeps `title`.
+  seoTitle?: string;
   description: string;
   date: string; // ISO date, e.g. "2026-08-18"
   category: string;
@@ -326,6 +328,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "flea-and-tick-prevention-what-grooming-can-and-cant-do",
     title: "Flea and Tick Prevention: What Grooming Can (and Can't) Do",
+    seoTitle: "Do Groomers Remove Ticks and Fleas? What a Groom Can Do",
     description:
       "Do groomers remove ticks and get rid of fleas? Yes, during the bath and brush-out. Here's what a groom can handle, what it can't, and when to call your vet.",
     date: "2026-11-23",

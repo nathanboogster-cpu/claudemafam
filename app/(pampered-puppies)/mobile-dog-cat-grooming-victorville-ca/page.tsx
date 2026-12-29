@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { RelatedPosts } from "@/components/RelatedPosts";
-import { PATHS, SITE_URL, serviceAreas, serviceAreaGeneral } from "@/lib/site-data";
+import { PATHS, SITE_URL, serviceAreas, serviceAreaGeneral, dogPricing } from "@/lib/site-data";
 import { CallButton, BookButton } from "@/components/CTAButton";
 import { PhotoPlaceholder } from "@/components/PhotoPlaceholder";
 import { TestimonialCard } from "@/components/TestimonialCard";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { JsonLd, breadcrumbSchema, serviceSchema } from "@/lib/schema";
+import { JsonLd, breadcrumbSchema, serviceSchema, faqSchema } from "@/lib/schema";
 import { TruckIcon } from "@/components/icons";
 import { WhyChooseUs } from "@/components/WhyChooseUs";
 import { ServiceAreaSection } from "@/components/ServiceAreaSection";
@@ -15,9 +15,9 @@ import { FaqBlock } from "@/components/FaqBlock";
 const pageUrl = `${SITE_URL}${PATHS.mobile}`;
 
 export const metadata: Metadata = {
-  title: "Mobile Dog & Cat Grooming | Victorville & High Desert | Pampered Puppies",
+  title: "Mobile Dog & Cat Grooming in Victorville, CA | Pampered Puppies",
   description:
-    "Pampered Puppies At Your Door — mobile dog & cat grooming in Victorville, Hesperia, Apple Valley, Oro Grande, Adelanto, Helendale, Barstow & the High Desert. Call to check availability.",
+    "Mobile dog & cat grooming in your Victorville driveway with Pampered Puppies At Your Door. Also Hesperia, Apple Valley & the High Desert. Call 760-881-3171.",
   alternates: { canonical: PATHS.mobile },
 };
 
@@ -28,6 +28,15 @@ const howItWorks = [
 ];
 
 const mobileFaqs = [
+  {
+    question: "Is there a mobile dog groomer in Victorville?",
+    answer:
+      "Yes. Pampered Puppies At Your Door is our mobile dog and cat grooming service, run from our Victorville studio on Bear Valley Rd. Baths, haircuts, deshedding, nail trims and ear cleaning are all done in your driveway. Call 760-881-3171 with your address and the day you'd like to check availability.",
+  },
+  {
+    question: "How much does mobile dog grooming cost in Victorville?",
+    answer: `Mobile visits start from the same prices as our studio: ${dogPricing.small} for small dogs and ${dogPricing.large} for large dogs, plus about $10\u201315 for gas and a convenience fee. Final pricing depends on breed, coat condition and temperament, and we confirm it with you on a quick call before the appointment.`,
+  },
   {
     question: "What areas does mobile grooming cover?",
     answer: `Victorville, ${serviceAreas.slice(1).join(", ")}, and ${serviceAreaGeneral}. See each area's page below for details.`,
@@ -58,6 +67,7 @@ export default function MobileGroomingPage() {
           { name: "Mobile Grooming", url: pageUrl },
         ])}
       />
+      <JsonLd data={faqSchema(mobileFaqs)} />
       <JsonLd
         data={serviceSchema({
           pageUrl,
