@@ -1761,6 +1761,79 @@ export const blogPosts: BlogPost[] = [
     ],
     relatedServiceSlugs: ["cat-grooming", "nail-trim-ear-cleaning", "deshedding-treatment"],
   },
+  {
+    slug: "maltese-grooming-guide",
+    title: "Maltese Grooming Guide: Puppy Cuts, White-Coat Care, and Keeping Tangles Away",
+    metaDescription:
+      "How to groom a Maltese: how often to book a haircut, the easiest cuts for pets, brushing a fine white coat at home, and caring for eyes, ears, and teeth.",
+    excerpt:
+      "A Maltese's long white hair is gorgeous, and it tangles fast. Here's how often to book, which cuts are easiest to live with, and how to keep that coat bright at home.",
+    eyebrow: "Breed Grooming Guides",
+    publishedAt: "2026-12-29",
+    heroPhotoKey: "creamFluffyDog",
+    body: [
+      {
+        type: "p",
+        text: "The Maltese is a small, gentle dog with a long, pure white coat, and Maltese and Maltese mixes are favorite companions all over Funkstown, Hagerstown, and Boonsboro. That coat is the first thing people notice. It's also the reason a Maltese needs regular grooming: the hair keeps growing, it's fine enough to knot easily, and it shows every bit of dirt, food, and tear staining.",
+      },
+      { type: "h2", text: "Understanding the Maltese Coat" },
+      {
+        type: "p",
+        text: "A Maltese has a single coat of silky hair with no thick undercoat, so you won't find tumbleweeds of fur around the house. The hair that does come loose tends to stay caught in the coat instead of falling out, though, and fine hair tangles quickly wherever it rubs: behind the ears, under the collar or harness, in the armpits, and on the backs of the legs. Left alone for a few weeks, those small tangles tighten into mats close to the skin.",
+      },
+      { type: "h2", text: "How Often Should a Maltese Be Groomed?" },
+      {
+        type: "p",
+        text: "Most pet Maltese in a shorter cut do well with a full groom every 4 to 6 weeks: a bath, a thorough brush-out, a haircut, a tidy face, feet, and sanitary area, and nails and ears. A Maltese kept in a long coat needs brushing at home every day and still benefits from regular professional baths and trims. If you'd like more time between haircuts, a bath and brush partway between full grooms keeps the coat clean and tangle-free.",
+      },
+      { type: "h2", text: "Popular Cuts for Pet Maltese" },
+      {
+        type: "list",
+        items: [
+          "Puppy cut: an even, short-to-moderate length all over with a neat, rounded face. It's the most popular choice for pets because it's comfortable and much easier to brush.",
+          "Teddy-bear face: a puppy-cut body with the hair on the head and muzzle left fuller and rounded, for a softer look.",
+          "Topknot: the hair on top of the head is kept longer and tied up with a small band or bow, which keeps it out of the eyes.",
+          "Long coat: the floor-length look from the show ring. It's beautiful, but it takes daily care, and most busy households find a shorter cut easier to live with.",
+        ],
+      },
+      {
+        type: "p",
+        text: "When you book, tell us how much brushing you'll realistically do between visits, and we can suggest a length that fits. Plenty of owners go a little shorter through the muddy Washington County winter and let the coat grow back in spring.",
+      },
+      { type: "h2", text: "Brushing and Keeping the Coat White at Home" },
+      {
+        type: "list",
+        items: [
+          "Brush a few times a week for a puppy cut, and every day for a longer coat. Keep sessions short and gentle for a small dog.",
+          "Use a pin brush or soft slicker brush, then check with a fine metal comb. If the comb can't slide from the skin to the tips, keep working that spot gently.",
+          "Mist the coat lightly with water or a dog-safe detangling spray before brushing. Brushing a completely dry, fine coat can break the hair.",
+          "Don't bathe over tangles. Water tightens knots, so brush them out first or leave them for your groomer.",
+          "Wipe the beard after meals. Food and water left in the hair around the mouth can stain a white coat and start to smell.",
+          "Dry the coat all the way after a bath or a wet walk. Damp hair close to the skin mats faster and can irritate the skin.",
+        ],
+      },
+      { type: "h2", text: "Eyes, Ears, Nails, and Teeth" },
+      {
+        type: "list",
+        items: [
+          "Eyes: many Maltese get reddish-brown tear staining under the eyes, and it shows clearly on white hair. Keeping the hair around the eyes trimmed or tied up, and gently wiping and drying the area each day, helps.",
+          "Ears: Maltese have drop ears covered in long hair, which can hold in warmth and moisture. Check them weekly, and call your veterinarian if you notice redness, odor, discharge, or a lot of head shaking or scratching.",
+          "Nails: a Maltese is light enough that nails rarely wear down on their own. Regular trims keep their feet comfortable, and don't forget the dewclaws.",
+          "Teeth: small breeds have a lot of teeth in a small mouth, and many owners find tartar builds up quickly. Brushing at home helps, and your veterinarian is the right person to check their teeth and recommend dental care.",
+        ],
+      },
+      {
+        type: "p",
+        text: "If tear staining appears suddenly, the eyes look red or cloudy, or your dog is squinting or pawing at their face, have your veterinarian take a look. The same goes for any lumps, sore spots, or skin changes you notice while brushing.",
+      },
+      { type: "h2", text: "Maltese Grooming in Funkstown" },
+      {
+        type: "p",
+        text: "Sittin' Pretty Pet Grooming has been grooming dogs in the Funkstown area for over 40 years, and our salon is cage-free, so small dogs aren't kenneled between steps. Our full-service Dog Grooming includes a bath, brush-out, and a breed-appropriate haircut or trim, Dog Bath & Brush is a refresh between full grooms, and Nail Trim & Ear Cleaning is available as part of a full groom or on its own. Bringing home a Maltese puppy? Our Puppy's First Groom is a gentle, low-stress introduction to the grooming table. Call (301) 790-0466 to schedule. We're open Tuesday through Friday 8 AM to 4 PM and Saturday 8 AM to 2 PM.",
+      },
+    ],
+    relatedServiceSlugs: ["dog-grooming", "dog-bath-and-brush", "nail-trim-ear-cleaning", "puppy-first-groom"],
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {

@@ -388,6 +388,53 @@ export const blogPosts: BlogPost[] = [
       { type: "callout", text: "Booking a Persian or another long-haired cat? Call (863) 644-4223 or text (863) 393-6530 and tell us about your cat's coat and temperament. We're on South Florida Avenue in south Lakeland, open Tuesday to Saturday, 8am–5pm." },
     ],
   },
+  {
+    slug: "yorkie-haircut-guide",
+    title: "The Best Haircut for a Yorkie (and How Often to Book One)",
+    seoTitle: "Yorkie Haircuts in Lakeland, FL: Best Cuts & How Often",
+    description:
+      "Which haircut suits a Yorkie in Florida heat, how often a Yorkie needs grooming, brushing a silky coat at home, and what a Yorkie groom costs in Lakeland.",
+    publishedAt: "2026-12-29",
+    photo: "yorkie-cut-pink-bow",
+    question: "What is the best haircut for a Yorkie?",
+    shortAnswer:
+      "Most pet Yorkies do best in a puppy cut: an even, short-to-medium length all over with a tidy, rounded face. It keeps the silky coat cool in Florida heat and easy to brush, and most Yorkies need it redone every four to six weeks. At Happy Paws Pet Spa in Lakeland, a full groom for a small dog like a Yorkie starts at $80, or $75 and up for a bath with a face, feet and tail trim.",
+    relatedServiceSlugs: ["dog-grooming"],
+    blocks: [
+      { type: "p", text: "\"Yorkie cut\" is one of the review topics Google shows on our listing, and it's easy to see why Yorkie owners care about it. A Yorkie's coat never stops growing, so the haircut you pick decides how your dog looks, how comfortable they are in Lakeland weather and how much brushing you'll do at home." },
+      { type: "h2", text: "Why Yorkies need regular haircuts" },
+      { type: "p", text: "A Yorkie has a single coat of fine, silky hair, closer to human hair than to the fur of a Lab. With no thick undercoat they shed very little, but the hair they do lose stays caught in the coat, and fine hair knots fast wherever it rubs: behind the ears, under the collar or harness, in the armpits and on the back legs. A regular cut keeps the coat at a length you can actually keep brushed." },
+      { type: "h2", text: "Popular Yorkie cuts" },
+      { type: "list", items: [
+        "Puppy cut: one even length all over, usually short to medium, with a neat, rounded face. The most popular choice for pet Yorkies because it's comfortable and easy to care for.",
+        "Teddy bear face: a puppy-cut body with the hair on the head and muzzle left fuller and rounder, for a softer look.",
+        "Topknot: the hair on top of the head is left longer and tied up with a band or a bow, which keeps it out of the eyes.",
+        "Long coat: the floor-length show look. It's beautiful, but it needs brushing every day and is hard to keep clean and cool in Florida.",
+      ] },
+      { type: "p", text: "Many Yorkies also have the top part of the ears trimmed short. It's a traditional part of the look and makes the ears lighter and neater. Tell us when you drop off what you like, or bring a photo." },
+      { type: "h2", text: "Which cut works best in Lakeland" },
+      { type: "p", text: "With heat and humidity for much of the year, afternoon storms and plenty of wet grass, most Lakeland Yorkie owners are happiest with a shorter puppy cut. A short coat dries faster after a bath or a rainy walk, holds less dirt and is far less likely to mat. If you love a fuller look, a teddy bear face on a short body gives you the soft face without the work of a long coat." },
+      { type: "h2", text: "How often to book, and which visit" },
+      { type: "list", items: [
+        "Full grooming, every four to six weeks for most Yorkies: bath and brush-out, full-body haircut and styling, ear cleaning, nail trim, gland expression and paw pad trim. From $80 for small dogs.",
+        "Face, feet and tail, from $75 for small dogs: a bath and brush with a trim of the face, feet and tail. A good in-between visit that keeps the eyes clear and the feet neat while the body grows.",
+        "Nail trims: walk-in nails only are $20 for small dogs, or $5 added to a bath or groom.",
+        "Teeth brushing can be added to any visit for $5.",
+      ] },
+      { type: "p", text: "If the coat has started to tangle, small mats are usually brushed out at no extra charge, and heavier matting is charged by the extra time it takes. A Yorkie whose coat is matted tight to the skin is kinder to cut short and start fresh than to brush out." },
+      { type: "h2", text: "Brushing a Yorkie at home" },
+      { type: "list", items: [
+        "Brush a few times a week for a short cut, and every day for a longer coat. Short, gentle sessions work best for a small dog.",
+        "Use a pin brush or a soft slicker brush, then check with a fine metal comb. If the comb can't slide from the skin to the ends, keep working that spot.",
+        "Mist the coat lightly with water or a dog-safe detangling spray first. Brushing a bone-dry silky coat breaks the hair.",
+        "Brush out tangles before a bath, not after. Water tightens knots.",
+        "Dry your Yorkie all the way after a bath or a wet walk, so damp hair doesn't sit against the skin.",
+      ] },
+      { type: "h2", text: "When to see the vet" },
+      { type: "p", text: "A groomer isn't a vet. Yorkies are prone to tartar on their small, crowded teeth, so if you notice bad breath, red gums or loose teeth, have your vet check them. Red or smelly ears, a lot of head shaking, eye discharge, a new lump or sore, itchy skin, or a limp or skipping step on a back leg are all worth a vet visit too." },
+      { type: "callout", text: "Ready for a Yorkie cut? Call (863) 644-4223 or text (863) 393-6530 and tell us the look you want. We're on South Florida Avenue in south Lakeland, open Tuesday to Saturday, 8am–5pm." },
+    ],
+  },
 ];
 
 export const getPost = (slug: string) => blogPosts.find((p) => p.slug === slug);
