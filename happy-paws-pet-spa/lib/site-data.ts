@@ -54,7 +54,7 @@ export const business = {
   // link and button opens a text to the salon's text number instead.
   textDisplay: "(863) 393-6530",
   textE164: "+18633936530",
-  smsHref: "sms:+18633936530",
+  smsHref: "sms:+18633936530?&body=Hi%21%20My%20name%20is%20___%20and%20my%20dog%27s%20name%20is%20___",
   email: "info@happypawsspa.com",
   emailHref: "mailto:info@happypawsspa.com",
   addressLine1: "5131 Florida Ave S #6",
