@@ -68,8 +68,7 @@ export default function ContactPage() {
 
             <div className="rounded-2xl border border-border bg-white p-6 shadow-sm">
               <h2 className="font-display text-lg font-bold text-ink">
-                Hours{" "}
-                <span className="text-xs font-normal text-ink-soft/70">(pending confirmation)</span>
+                Hours
               </h2>
               <ul className="mt-4 space-y-1 text-sm text-ink-soft">
                 {hours.map((h) => (

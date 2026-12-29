@@ -18,7 +18,7 @@ export function StudioInfoCard({ className = "" }: { className?: string }) {
         </div>
         <div>
           <p className="text-xs font-semibold uppercase tracking-widest text-terracotta-dark">
-            Hours <span className="normal-case font-normal text-ink-soft/70">(pending confirmation)</span>
+            Hours
           </p>
           <p className="mt-1 text-sm text-ink">
             Mon–Tue &amp; Thu–Sat, 9am–5pm · Closed Wed &amp; Sun
