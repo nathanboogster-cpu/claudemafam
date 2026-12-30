@@ -59,7 +59,7 @@ const servicePosts: BlogPost[] = [
     service: "full-dog-grooming",
     title: "What Happens During a Mobile Dog Groom",
     metaDescription:
-      "Never booked a mobile groomer? What a full dog groom usually involves, step by step, how to get ready, and what changes when the groomer comes to you.",
+      "How does mobile dog grooming work? How the van visit works, what a full groom usually involves step by step, and how to get your dog ready.",
     excerpt: "From the brush-out to the final trim: what a full groom usually involves, and why doing it at your door is different.",
     eyebrow: "Full Dog Grooming",
     publishedAt: "2026-11-02",
@@ -68,6 +68,16 @@ const servicePosts: BlogPost[] = [
       {
         type: "p",
         text: "If your dog has only ever been groomed at a salon, mobile grooming can feel unfamiliar. The groom itself covers the same ground. What changes is everything around it: no drive, no drop-off and no waiting room, because the salon parks outside your home.",
+      },
+      { type: "h2", text: "How Does Mobile Dog Grooming Work?" },
+      {
+        type: "list",
+        items: [
+          "You book online or by phone and choose the groom and any add-ons.",
+          "On the day, the grooming van parks at your home and stays there for the whole appointment.",
+          "Your dog is groomed inside the van, which has a full bathtub with running water, a grooming table and professional dryers on board.",
+          "When the groom is done, your dog comes straight back inside with you. There is no drop-off and no pick-up.",
+        ],
       },
       { type: "h2", text: "What a Full Groom Usually Covers" },
       {
@@ -193,7 +203,7 @@ const servicePosts: BlogPost[] = [
     service: "detangling",
     title: "Detangling or Shave-Down? What to Do When Your Dog Has Mats",
     metaDescription:
-      "Mats pull on the skin and can hide sores. When tangles can be brushed out, when a shorter clip is kinder, and how to stop mats coming back.",
+      "How to get mats out of dog hair, how to tell when a mat is too tight to brush out, when a shorter clip is kinder, and how to stop mats coming back.",
     excerpt: "Small tangles can be worked out. Tight, close-to-the-skin mats often cannot. How groomers decide, and how to prevent them.",
     eyebrow: "Detangling",
     publishedAt: "2026-11-02",
@@ -212,6 +222,21 @@ const servicePosts: BlogPost[] = [
       {
         type: "p",
         text: "When mats are tight against the skin, or the coat has matted into one solid layer, brushing them out would take a long time and hurt. In that case, clipping the coat short underneath the mats is the more humane choice. The good news is that hair grows back, and a fresh start makes the new coat much easier to keep tangle-free.",
+      },
+      { type: "h2", text: "How to Tell If a Mat Is Too Tight to Brush Out" },
+      {
+        type: "list",
+        items: [
+          "Try to slide a metal comb between the mat and the skin. If the comb will not pass underneath, the mat is tight.",
+          "Feel the coat with your fingers. A mat that feels like one solid pad, or a coat that has matted into a single layer, is past brushing.",
+          "Watch your dog. If brushing makes them pull away, cry or snap, stop: the mat is pulling on the skin.",
+          "Look for redness, odor or damp skin under the mat. Those spots need a groomer, and sometimes a vet.",
+        ],
+      },
+      { type: "h2", text: "Getting Small Tangles Out of Dog Hair at Home" },
+      {
+        type: "p",
+        text: "Small, loose tangles near the tips of the hair can often be worked out at home. Hold the hair at the base, close to the skin, so you are not pulling on it. Use a detangling spray and your fingers to loosen the knot, then work through it with a slicker brush and finish with a comb, a little at a time from the ends toward the skin. Never cut a mat out with scissors: skin gets pulled up into the mat and is very easy to cut.",
       },
       { type: "h2", text: "How to Stop Mats Coming Back" },
       {
