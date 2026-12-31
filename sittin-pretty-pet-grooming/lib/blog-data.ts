@@ -17,6 +17,9 @@ export type BlogBlock =
 export type BlogPost = {
   slug: string;
   title: string;
+  // Optional <title> tag wording. The page's H1 and the BlogPosting headline
+  // keep `title`; only the browser/search-result title uses this when set.
+  seoTitle?: string;
   metaDescription: string;
   excerpt: string;
   eyebrow: string;
@@ -954,8 +957,9 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "lion-cuts-and-sanitary-trims-for-long-haired-cats",
     title: "Lion Cuts and Sanitary Trims for Long-Haired Cats: When a Shorter Cut Helps",
+    seoTitle: "Lion Cut & Sanitary Trim for Long-Haired Cats",
     metaDescription:
-      "What a lion cut and a sanitary trim are, when a shorter cut helps a long-haired cat with mats or hygiene trouble, and what to know before choosing one in colder months.",
+      "What is a lion cut for cats? When a lion cut or sanitary trim helps a matted Persian, Maine Coon or other long-haired cat, and what to know first.",
     excerpt:
       "Long-haired cats can mat fast, especially as they age. Here's what lion cuts and sanitary trims are, when they help, and what to consider heading into winter.",
     eyebrow: "Cat Grooming",
@@ -975,6 +979,11 @@ export const blogPosts: BlogPost[] = [
       {
         type: "p",
         text: "A lion cut clips the body short while leaving the fur longer on the head and neck, the lower legs, and a tuft at the end of the tail. It looks dramatic, but it's usually about comfort rather than style: it removes a coat that has become too matted or too hard for the cat to manage and gives everyone a fresh start.",
+      },
+      { type: "h2", text: "Is a Lion Cut Right for a Maine Coon or Persian?" },
+      {
+        type: "p",
+        text: "It can be. Long-haired breeds like Maine Coons, Persians, Ragdolls, and Himalayans are the cats most likely to need one, because their thick, fine coats mat faster than many cats can keep up with on their own. A lion cut makes the most sense when mats have spread across the body or sit tight against the skin. If the trouble is limited to the rear end, the belly, or the backs of the hind legs, a sanitary trim or clipping just the matted spots often solves it while the rest of the coat stays long. A lion cut doesn't replace brushing, either: as the coat grows back over the following months, regular combing is what keeps new mats from forming.",
       },
       { type: "h2", text: "When a Shorter Cut Can Help" },
       {
