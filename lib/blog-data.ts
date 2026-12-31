@@ -748,6 +748,43 @@ export const blogPosts: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: "curly-and-wavy-coats-why-they-need-a-different-approach",
+    title: "Curly and Wavy Coats: Why They Need a Different Approach Than Straight Fur",
+    description:
+      "Why curly and wavy coats like poodles and doodles mat more easily than straight fur, and what actually helps keep them manageable between grooms.",
+    date: "2026-12-31",
+    category: "Grooming Tips",
+    excerpt:
+      "Curly and wavy coats work differently than straight fur, and treating them the same way usually means more mats, not less shedding.",
+    relatedPath: PATHS.dog,
+    relatedLabel: "See our Dog Grooming services",
+    content: [
+      {
+        type: "paragraph",
+        text: "Curly and wavy coats — poodles, doodles, bichons, and similar breeds — work differently than straight fur, and treating them the same way usually leads to more mats, not less shedding. Understanding why makes it a lot easier to keep a curly coat comfortable between grooms.",
+      },
+      { type: "heading", text: "Why curly coats mat more easily" },
+      {
+        type: "paragraph",
+        text: "A curly or wavy coat tends to keep growing rather than shedding out on a cycle the way straight fur does. Loose hair that would normally fall away instead gets caught in the curl itself, tangling with new growth if it isn't brushed through regularly. The result is that a curly coat with the same amount of loose hair as a straight one mats far faster, simply because that hair has nowhere to go.",
+      },
+      { type: "heading", text: "What actually helps" },
+      {
+        type: "list",
+        items: [
+          "Brush all the way down to the skin, not just over the surface — mats start underneath, where it's easy to miss them",
+          "A slicker brush or comb made for curly or wavy coats works much better than a basic bristle brush",
+          "Regular trims, typically every 4–6 weeks, keep the coat at a length that's easier to manage between grooms",
+          "A bath alone doesn't prevent matting, and can actually make it worse if the coat isn't brushed out thoroughly before and after",
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "If mats have already set in close to the skin, professional dematting is usually safer and more comfortable than trying to work them out at home — a mat pulled tight against the skin can be genuinely painful, so that's a question for your groomer or vet rather than something to handle yourself. It's worth asking your groomer about the right trim and brushing schedule for your dog's specific coat.",
+      },
+    ],
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
