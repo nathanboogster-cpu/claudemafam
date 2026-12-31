@@ -1843,6 +1843,65 @@ export const blogPosts: BlogPost[] = [
     ],
     relatedServiceSlugs: ["dog-grooming", "dog-bath-and-brush", "nail-trim-ear-cleaning", "puppy-first-groom"],
   },
+  {
+    slug: "maine-coon-grooming-guide",
+    title: "Maine Coon Grooming Guide: Shaggy Coats, Seasonal Shedding, and Big-Cat Care",
+    metaDescription:
+      "How to groom a Maine Coon: where the shaggy coat mats, how often to comb at home, handling seasonal shedding, and when a professional cat groomer helps.",
+    excerpt:
+      "Maine Coons have a rugged, shaggy coat that's easier than a Persian's but still needs help. Here's where it mats, how to keep up at home, and what to do at shedding time.",
+    eyebrow: "Breed Grooming Guides",
+    publishedAt: "2026-12-31",
+    heroPhotoKey: "catGrooming",
+    body: [
+      {
+        type: "p",
+        text: "Maine Coons are gentle giants: big, friendly, and often as social as a dog. They're popular with cat lovers in Funkstown, Hagerstown, and Halfway, and their thick, shaggy coat is a big part of their look. That coat was built for cold winters, and it's more practical than a Persian's, but a Maine Coon still can't keep all of it in order alone, especially as it gets older or heavier.",
+      },
+      { type: "h2", text: "How the Maine Coon Coat Is Built" },
+      {
+        type: "p",
+        text: "A Maine Coon's coat is uneven on purpose. It's shorter on the head and shoulders and gets longer and fuller down the back and sides, with a long ruff around the chest, shaggy \"britches\" on the back legs, a heavily furred belly, and a big plumed tail. Many have tufts on the ears and between the toes. The outer coat is somewhat water-resistant, and there's a soft undercoat beneath it. The coat is silkier and less prone to felting than a Persian's, but the longest areas still tangle.",
+      },
+      { type: "h2", text: "Where Maine Coons Mat" },
+      {
+        type: "list",
+        items: [
+          "The belly and the insides of the back legs, where the coat is longest and rubs as the cat walks.",
+          "The britches, which can also get soiled and matted around the rear end.",
+          "The armpits and the chest ruff, where the front legs move against the coat.",
+          "Behind the ears and under the collar line, where the fine hair tangles quickly.",
+          "Big, older, or overweight Maine Coons often can't reach their back half well, so mats there are a common sign a cat needs more help.",
+        ],
+      },
+      { type: "h2", text: "Combing at Home" },
+      {
+        type: "list",
+        items: [
+          "Comb two or three times a week, and more often during heavy shedding. A wide-tooth metal comb, followed by a finer comb, works well on this coat.",
+          "Comb in sections all the way to the skin, paying the most attention to the belly, britches, and armpits.",
+          "Go gently on the belly and back legs, where many cats are sensitive. Short, calm sessions with treats work far better than one long struggle.",
+          "Leave tight mats alone rather than cutting them with scissors. Cat skin is thin and easily nicked, and a professional can remove them safely.",
+        ],
+      },
+      { type: "h2", text: "Shedding Season" },
+      {
+        type: "p",
+        text: "Maine Coons tend to shed most heavily in spring, when the thick winter coat comes out, and again in the fall. During those weeks, loose undercoat that isn't combed out gets trapped in the long hair and starts to mat, and more of it ends up swallowed as hairballs. Extra combing at home, plus a deshedding treatment at the start of the season, helps a lot.",
+      },
+      { type: "h2", text: "Nails, Ears, and Bathing" },
+      {
+        type: "p",
+        text: "Maine Coons are big cats with big paws, so regular nail trims protect your furniture, and you. Check those tufted ears now and then for dirt or wax, and call your veterinarian if you notice redness, odor, or scratching. Most Maine Coons don't need frequent baths, but an occasional professional bath and thorough dry can help a greasy or heavily shedding coat, and a sanitary trim keeps the britches clean.",
+      },
+      { type: "h2", text: "Maine Coon Grooming in Funkstown" },
+      {
+        type: "p",
+        text: "Cats need a different touch than dogs, and Sittin' Pretty Pet Grooming is one of the few groomers in the Hagerstown and Washington County area that pet owners trust specifically for cat grooming. Our Funkstown salon has more than 40 years of grooming experience and is cage-free, so cats aren't kenneled between steps. Our Cat Grooming service is for owners who'd rather leave it to an experienced groomer, our Deshedding Treatment is a deeper treatment for heavy-coated cats to cut down on loose fur, and Nail Trim & Ear Cleaning is available as part of a full groom or on its own. Call (301) 790-0466 to schedule. We're open Tuesday through Friday 8 AM to 4 PM and Saturday 8 AM to 2 PM.",
+      },
+    ],
+    relatedServiceSlugs: ["cat-grooming", "deshedding-treatment", "nail-trim-ear-cleaning"],
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
