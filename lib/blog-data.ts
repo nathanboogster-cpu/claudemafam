@@ -376,8 +376,9 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "why-teeth-brushing-belongs-in-your-dogs-grooming-routine",
     title: "Why Teeth Brushing Belongs in Your Dog's Grooming Routine",
+    seoTitle: "Do Groomers Brush Dogs' Teeth? What to Expect",
     description:
-      "Dental care is easy to overlook in a grooming routine focused on coat and nails — here's why it matters and what helps between appointments.",
+      "Do groomers brush dogs' teeth? Many do, and it's on our dog grooming list in Victorville. What a groomer's brushing helps with and what needs a vet.",
     date: "2026-11-26",
     category: "Grooming Tips",
     excerpt:
@@ -418,8 +419,9 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "understanding-double-coats-why-deshedding-matters",
     title: "Understanding Double Coats: Why Deshedding Matters for Huskies, Shepherds, and Similar Breeds",
+    seoTitle: "Double Coat Dogs: Why Deshedding Beats Shaving",
     description:
-      "How a double coat's two layers work, why shaving it down can backfire, and why regular deshedding is the better approach for these breeds.",
+      "What is a double coat? Guard hairs over a soft undercoat. Which breeds have one, why shaving can backfire and why deshedding works better in Victorville.",
     date: "2026-11-30",
     category: "Grooming Tips",
     excerpt:
@@ -445,6 +447,16 @@ export const blogPosts: BlogPost[] = [
           "Regular brushing between grooms helps prevent matting where the two coat layers meet",
           "Shedding season (typically spring and fall) calls for more frequent deshedding sessions than the rest of the year",
         ],
+      },
+      { type: "heading", text: "Which breeds have a double coat?" },
+      {
+        type: "paragraph",
+        text: "If your dog sheds tufts of soft, fluffy fur that is lighter than the outer coat, that's undercoat, and your dog is double-coated. Common double-coated breeds include Siberian Huskies, Alaskan Malamutes, German Shepherds, Golden Retrievers, Labrador Retrievers, Corgis, Australian Shepherds, Border Collies, Pomeranians, Shiba Inus, Chow Chows and Bernese Mountain Dogs. Many mixes of these breeds inherit the double coat too.",
+      },
+      { type: "heading", text: "Deshedding at Pampered Puppies" },
+      {
+        type: "paragraph",
+        text: "Deshedding is on our dog services list, both at the Victorville studio on Bear Valley Road and on Pampered Puppies At Your Door mobile visits around the High Desert. Final pricing depends on breed, coat condition and temperament, and we confirm it at the consultation. Call 760-881-3171 to book.",
       },
       {
         type: "paragraph",
