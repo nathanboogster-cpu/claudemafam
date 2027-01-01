@@ -143,10 +143,11 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "puppy-first-groom-checklist",
     title: "Your Puppy's First Groom: How to Get Ready",
-    seoTitle: "Your Puppy's First Groom: How to Get Ready",
+    seoTitle: "Puppy First Grooming: When to Book & What to Expect",
     description:
-      "How to prepare a puppy for a first grooming visit: handling at home, what happens at the salon and what to tell your groomer when you book.",
+      "When should a puppy have its first grooming? Once your vet says vaccines are done. What a first puppy groom includes, first haircut vs bath, and how to prepare.",
     publishedAt: "2026-12-11",
+    updatedAt: "2026-12-31",
     photo: "shih-tzu-puppy-topknot-bow",
     question: "How do I get my puppy ready for a first groom?",
     shortAnswer:
@@ -165,6 +166,9 @@ export const blogPosts: BlogPost[] = [
       { type: "p", text: "Ask your vet when your puppy's vaccines are complete, then call us. Starting while your puppy is young matters more than waiting until the coat is long enough to need a cut." },
       { type: "h2", text: "What happens at the first visit" },
       { type: "p", text: "A first visit is a bath and brush, a nail trim, ear cleaning and a tidy trim around the face, feet and rear. Price depends on your puppy's breed and size, so call for a quote." },
+      { type: "h2", text: "First grooming or first haircut?" },
+      { type: "p", text: "A puppy's first grooming and first haircut are often two different visits. The first grooming is about getting used to the salon: the bath, the dryer, nails and a light tidy, with no full-body cut. The first real haircut comes once the coat has grown enough to need shaping, and that depends on the breed. Puppies with coats that keep growing, such as doodles, poodles, Shih Tzus and Yorkies, get there first. Short-coated breeds may only ever need baths and nail trims." },
+      { type: "p", text: "When your puppy is ready for a first haircut, tell us the length you want or bring a photo. A Shih Tzu puppy cut is one owners ask for by name." },
       { type: "h2", text: "What to tell us" },
       { type: "p", text: "Tell us your puppy's breed and age, and anything that already worries them, such as the hair dryer at home, having nails touched or being away from you. It lets us plan the visit around your puppy." },
       { type: "callout", text: "Puppies with coats that keep growing, such as doodles, poodles, Shih Tzus and Yorkies, will be groomed every few weeks for life. The first visits are when that becomes normal." },
