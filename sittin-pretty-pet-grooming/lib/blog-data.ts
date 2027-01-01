@@ -1902,6 +1902,81 @@ export const blogPosts: BlogPost[] = [
     ],
     relatedServiceSlugs: ["cat-grooming", "deshedding-treatment", "nail-trim-ear-cleaning"],
   },
+  {
+    slug: "chihuahua-grooming-guide",
+    title: "Chihuahua Grooming Guide: Smooth and Long Coats, Nail Care, and Small-Dog Comfort",
+    metaDescription:
+      "How to groom a Chihuahua: caring for smooth and long coats, how often to bathe, why nail trims matter most, and keeping a tiny dog warm and comfortable.",
+    excerpt:
+      "Chihuahuas don't need fancy haircuts, but they do need regular care. Here's how to look after a smooth or long coat, keep nails short, and make grooming easy on a tiny dog.",
+    eyebrow: "Breed Grooming Guides",
+    publishedAt: "2027-01-01",
+    heroPhotoKey: "tanPugMixBowtie",
+    body: [
+      {
+        type: "p",
+        text: "Chihuahuas are the smallest dogs most of us will ever meet, with big eyes, big ears, and plenty of personality. Chihuahuas and Chihuahua mixes are everywhere in Funkstown, Hagerstown, and Williamsport, and because they don't need elaborate haircuts, their grooming can be easy to overlook. A Chihuahua still needs regular baths, brushing, and, above all, nail care to stay comfortable.",
+      },
+      { type: "h2", text: "Smooth Coat or Long Coat?" },
+      {
+        type: "p",
+        text: "Chihuahuas come in two coat types. A smooth-coat Chihuahua has short, glossy hair that lies close to the body. A long-coat Chihuahua has soft, longer hair with feathering on the ears, a ruff around the neck, fringe on the legs, and a plumed tail. Both shed, usually a little year-round with heavier shedding in spring and fall. Neither coat normally needs a full haircut, but the long coat needs more brushing and a regular tidy.",
+      },
+      { type: "h2", text: "How Often Should a Chihuahua Be Groomed?" },
+      {
+        type: "list",
+        items: [
+          "Smooth coat: a bath and brush every 6 to 8 weeks is plenty for most, or sooner if they roll in something. Frequent baths can dry out the skin of a small, short-coated dog.",
+          "Long coat: a bath and brush every 4 to 6 weeks, with the feet, ear fringe, and sanitary area tidied so the longer hair stays clean and tangle-free.",
+          "Both: nails every 3 to 4 weeks. For many Chihuahuas, this matters more than anything else on the list.",
+        ],
+      },
+      { type: "h2", text: "Why Nails Matter So Much" },
+      {
+        type: "p",
+        text: "A Chihuahua weighs so little that walking barely files the nails down, especially for a dog who gets carried a lot or spends the winter indoors. Long nails push the toes out of position, make it harder to grip smooth floors, and can curl around and catch on blankets and carpet. The dewclaws on the inside of the legs never touch the ground, so they can grow into a curve if they're forgotten. And the longer a nail gets, the longer the quick inside it grows, which makes it harder to bring the nail back to a healthy length. Regular, short trims keep all of that from starting.",
+      },
+      { type: "h2", text: "Brushing at Home" },
+      {
+        type: "list",
+        items: [
+          "Smooth coat: once a week with a soft bristle brush or a rubber grooming mitt lifts out loose hair and spreads natural oils through the coat.",
+          "Long coat: two or three times a week with a pin brush or soft slicker, then a fine comb. Check behind the ears, in the armpits, on the back of the legs, and on the tail, where the soft hair tangles first.",
+          "Use a light touch. A tiny dog has thin skin, and a slicker brush pressed too hard can scrape it.",
+          "Keep sessions short and end with a treat, so brushing is something your dog looks forward to.",
+        ],
+      },
+      { type: "h2", text: "Keeping a Tiny Dog Comfortable" },
+      {
+        type: "list",
+        items: [
+          "Chihuahuas get cold quickly. After a bath, dry them completely before they go outside, especially during a Washington County winter.",
+          "A sweater or coat helps on cold walks, but take it off indoors. On a long-coated Chihuahua, clothing rubbing all day can tangle the hair underneath.",
+          "Support their whole body when you lift them, and don't let them jump down from a grooming table, counter, or high bed. Small legs are easy to hurt.",
+          "Handle the paws, ears, and mouth for a few seconds at a time during quiet moments at home. It makes nail trims and ear checks much easier for everyone.",
+        ],
+      },
+      { type: "h2", text: "Eyes, Ears, and Teeth" },
+      {
+        type: "list",
+        items: [
+          "Eyes: those big, prominent eyes can collect tear residue in the corners. Wipe gently with a soft, damp cloth.",
+          "Ears: large upright ears catch dust and debris. A quick look each week helps you notice redness, wax buildup, or odor early.",
+          "Teeth: Chihuahuas have a full set of teeth in a very small mouth, and tartar tends to build up quickly. Brushing at home helps, and your veterinarian is the right person to check their teeth and recommend dental care.",
+        ],
+      },
+      {
+        type: "p",
+        text: "Grooming is a good time to notice changes, but it isn't a substitute for veterinary care. If you see red or cloudy eyes, squinting, ear redness or odor, bad breath or sore gums, bald patches, itchy skin, or a limp or skipping step on a back leg, have your veterinarian take a look.",
+      },
+      { type: "h2", text: "Chihuahua Grooming in Funkstown" },
+      {
+        type: "p",
+        text: "Sittin' Pretty Pet Grooming has been grooming dogs in the Funkstown area for over 40 years, and our salon is cage-free, so small dogs aren't kenneled between steps. Local pet owners regularly mention how comfortable their nervous dogs are during and after their groom. Dog Bath & Brush is a thorough bath and brush-out that suits most Chihuahuas well, Nail Trim & Ear Cleaning is available as part of a groom or on its own, and full-service Dog Grooming adds a trim for long coats that need tidying. Bringing home a Chihuahua puppy? Our Puppy's First Groom is a gentle, low-stress introduction to the grooming table. Call (301) 790-0466 to schedule. We're open Tuesday through Friday 8 AM to 4 PM and Saturday 8 AM to 2 PM.",
+      },
+    ],
+    relatedServiceSlugs: ["dog-bath-and-brush", "nail-trim-ear-cleaning", "dog-grooming", "puppy-first-groom"],
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {

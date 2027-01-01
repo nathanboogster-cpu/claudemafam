@@ -439,6 +439,58 @@ export const blogPosts: BlogPost[] = [
       { type: "callout", text: "Ready for a Yorkie cut? Call (863) 644-4223 or text (863) 393-6530 and tell us the look you want. We're on South Florida Avenue in south Lakeland, open Tuesday to Saturday, 8am–5pm." },
     ],
   },
+  {
+    slug: "shih-tzu-haircut-guide",
+    title: "Shih Tzu Haircuts: Puppy Cut, Teddy Bear Face and How Often to Groom",
+    seoTitle: "Shih Tzu Haircuts in Lakeland, FL: Cuts & How Often",
+    description:
+      "The best haircut for a Shih Tzu in Florida heat, how often to book a groom, caring for the face and eyes at home, and what a Shih Tzu groom costs in Lakeland.",
+    publishedAt: "2027-01-01",
+    photo: "shih-tzu-teddy-bear-face",
+    question: "What is the best haircut for a Shih Tzu?",
+    shortAnswer:
+      "For most pet Shih Tzus in Florida, a short puppy cut with a rounded teddy bear face is the easiest to live with: it stays cooler, mats less and keeps hair out of the eyes. Most Shih Tzus need a full groom every four to six weeks. At Happy Paws Pet Spa in Lakeland, a full groom for a small dog like a Shih Tzu starts at $80, or $75 and up for a bath with a face, feet and tail trim.",
+    relatedServiceSlugs: ["dog-grooming", "puppy-grooming"],
+    blocks: [
+      { type: "p", text: "Shih Tzus head the small-dog row on our price list, right next to Yorkies and Maltese. That long, flowing coat never stops growing, and unlike a Yorkie's, it has a soft undercoat underneath. That makes a Shih Tzu coat thicker, warmer and quicker to mat, which is why the haircut you choose matters so much in Florida." },
+      { type: "h2", text: "Why a Shih Tzu coat mats so fast" },
+      { type: "p", text: "A Shih Tzu has a double coat: a long outer coat over a softer, woolly undercoat. Loose undercoat doesn't fall out the way it does on a Lab. It gets caught in the long hair and knots, especially where the coat rubs: behind the ears, under the collar or harness, in the armpits, on the belly and on the back of the legs. Add humidity, afternoon storms and wet grass, and a long coat can go from tangled to matted in a couple of weeks." },
+      { type: "h2", text: "Popular Shih Tzu cuts" },
+      { type: "list", items: [
+        "Puppy cut: one even, short-to-medium length all over. The most popular choice for pets, because it's cool, easy to brush and quick to dry.",
+        "Teddy bear face: a puppy-cut body with the hair on the head and muzzle left fuller and scissored round. It's a favorite for a reason: it keeps the face soft without hair hanging in the eyes.",
+        "Topknot: the hair on top of the head is left longer and tied up with a band or a bow. It keeps the hair out of the eyes while leaving some length.",
+        "Long coat: the floor-length show look. Beautiful, but it needs brushing every day and is hard to keep clean, dry and cool in Lakeland weather.",
+      ] },
+      { type: "p", text: "Not sure which to pick? Tell us how much brushing you do at home and we'll suggest a length that fits. Bringing a photo of a cut you like helps too." },
+      { type: "h2", text: "How often to book, and which visit" },
+      { type: "list", items: [
+        "Full grooming, every four to six weeks for most Shih Tzus: bath and brush-out, full-body haircut and styling, ear cleaning, nail trim, gland expression and paw pad trim. From $80 for small dogs.",
+        "Face, feet and tail, from $75 for small dogs: a bath and brush with the face, feet and tail trimmed. A good in-between visit when the face is growing into the eyes but the body is still in good shape.",
+        "Nail trims: walk-in nails only are $20 for small dogs, or $5 added to a bath or groom.",
+        "Teeth brushing can be added to any visit for $5.",
+      ] },
+      { type: "p", text: "Small mats are usually brushed out at no extra charge, and heavier matting is charged by the extra time it takes, from about $10. If the coat is matted tight to the skin, we'll tell you before we start: a short cut is kinder than hours of pulling, and the coat grows back clean." },
+      { type: "h2", text: "Face and eye care at home" },
+      { type: "list", items: [
+        "Shih Tzus have big, prominent eyes and a short muzzle, so hair around the face pokes at the eyes easily. Keep it trimmed short or tied up in a topknot between grooms.",
+        "Wipe around the eyes each day with a soft, damp cloth and dry the area. It cuts down on tear staining and crust.",
+        "Wipe the beard after meals and drinks. Wet, food-covered hair around the mouth starts to smell and stains a light coat.",
+        "Never trim near the eyes with pointed scissors at home. One sudden head turn is all it takes. Leave the face to the groomer.",
+      ] },
+      { type: "h2", text: "Brushing a Shih Tzu at home" },
+      { type: "list", items: [
+        "Brush a few times a week for a short puppy cut, and every day for a longer coat.",
+        "Use a slicker brush, then check with a metal comb. If the comb won't slide from the skin to the ends, keep working that spot gently.",
+        "Mist the coat lightly with water or a dog-safe detangling spray first, so the hair doesn't break.",
+        "Brush out tangles before a bath, not after. Water tightens knots.",
+        "Dry your Shih Tzu all the way after a bath or a rainy walk. Damp undercoat against the skin is where mats and hot spots start.",
+      ] },
+      { type: "h2", text: "When to see the vet" },
+      { type: "p", text: "A groomer isn't a vet. With their flat faces, Shih Tzus can find heat and stress harder on their breathing, so if your dog has any breathing, heart or other health problem, tell us when you book and ask your vet about grooming. See your vet for red, cloudy or squinting eyes, thick eye discharge, red or smelly ears, bad breath or loose teeth, itchy or flaky skin, or a new lump you find while brushing." },
+      { type: "callout", text: "Booking a Shih Tzu? Call (863) 644-4223 or text (863) 393-6530 and tell us the cut you want. We're on South Florida Avenue in south Lakeland, open Tuesday to Saturday, 8am–5pm." },
+    ],
+  },
 ];
 
 export const getPost = (slug: string) => blogPosts.find((p) => p.slug === slug);

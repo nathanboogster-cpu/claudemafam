@@ -640,6 +640,87 @@ export const blogPosts: BlogPost[] = [
     ],
     relatedServiceSlugs: ["dog-boarding"],
   },
+  {
+    slug: "how-often-should-your-dog-be-groomed",
+    title: "How Often Should Your Dog Be Groomed? A Simple Schedule by Coat Type",
+    metaDescription:
+      "How often your dog needs a groom depends on the coat: curly, long, double, wiry, or short. A simple grooming schedule from Bow Wags in Marietta, GA.",
+    excerpt:
+      "A Doodle and a Lab don't need the same grooming schedule. Here's how often each coat type really needs a groom, and the signs your dog is overdue.",
+    eyebrow: "Dog Grooming",
+    publishedAt: "2027-01-01",
+    heroImage: { src: "/images/groomed-dog-polka-dot-bow-tie.jpg", alt: "A freshly groomed dog wearing a polka dot bow tie after a Bow Wags grooming appointment" },
+    body: [
+      {
+        type: "p",
+        text: "A new year is a good time to stop booking the groomer only when your dog starts to smell or the tangles get out of hand. Dogs whose grooms are on a regular schedule are easier to brush at home, rarely need a mat shaved out, and tend to be calmer on the table because the visit is routine. The right schedule has less to do with your dog's size and more to do with the kind of coat they have.",
+      },
+      { type: "h2", text: "A Grooming Schedule by Coat Type" },
+      {
+        type: "list",
+        items: [
+          "Curly coats that keep growing (Poodles, Doodles, Malti-Poos, Bichons): a full groom every four to six weeks, plus brushing at home a few times a week. These coats don't shed out on their own, so loose hair stays in the coat and tangles if it's left too long.",
+          "Long, silky coats (Shih Tzus, Yorkies, Maltese, Lhasa Apsos): every four to six weeks in a shorter pet cut. A long coat can go a little longer between haircuts, but only if it's brushed every day.",
+          "Double coats (Huskies, German Shepherds, Golden Retrievers, Australian Shepherds): these dogs usually don't need a haircut at all. A bath and a thorough deshedding every six to eight weeks works for most, with an extra visit when they drop their coat in spring and fall. Feathered breeds like Goldens also benefit from tidy feet, ears, and feathering.",
+          "Wiry coats (Schnauzers and many terriers): a trim every six to eight weeks keeps the eyebrows, beard, and outline neat and stops the furnishings on the legs and face from knotting.",
+          "Short, smooth coats (Labs, Boxers, Beagles, pit bull mixes): a bath every six to eight weeks, or whenever they get into something. Short coats still shed, and they still need their nails done.",
+        ],
+      },
+      {
+        type: "p",
+        text: "Whatever the coat, nails usually need attention more often than the rest of the groom. Most dogs do best with a nail trim every three to four weeks, so a dog on an eight-week grooming schedule may need a quick nail trim in between.",
+      },
+      { type: "h2", text: "What Can Change the Schedule" },
+      {
+        type: "list",
+        items: [
+          "Lifestyle. Dogs who run in the yard, hike, swim, or come home from a day of play covered in Georgia red clay get dirty faster and may need baths more often than the haircut schedule suggests.",
+          "The season. Double-coated dogs shed hardest in spring and fall, and wet winter walks mean more mud on legs and bellies. Many owners book a little more often during those stretches.",
+          "Age. Puppies do best with short, frequent visits that get them used to grooming. Senior dogs often handle shorter, more frequent sessions better than one long appointment, which is easier on stiff joints.",
+          "The haircut you choose. A shorter trim buys you more time between visits. A longer, fluffier style looks great but needs more brushing and more regular upkeep.",
+          "Your dog's skin. If your vet has recommended a bathing routine for a skin condition, follow your vet's schedule.",
+        ],
+      },
+      { type: "h2", text: "Signs Your Dog Is Overdue" },
+      {
+        type: "list",
+        items: [
+          "You can hear the nails clicking on tile or hardwood.",
+          "Hair is hanging in their eyes, or the beard stays wet and smelly after drinking.",
+          "A comb won't slide through behind the ears, in the armpits, or under the collar.",
+          "The coat smells again only a few days after a bath.",
+          "Fur is balling up between the paw pads, or your dog is slipping on smooth floors.",
+          "The undercoat is coming out in clumps and covering the couch.",
+        ],
+      },
+      { type: "h2", text: "What to Do Between Grooms" },
+      {
+        type: "list",
+        items: [
+          "Brush based on the coat: a few times a week for curly and long coats, once or twice a week for double coats (more during shedding season), and a quick once-over for short coats.",
+          "Check your work with a metal comb. If it won't reach the skin, there's a tangle starting.",
+          "Dry your dog all the way after a bath or a rainy walk. Damp fur close to the skin mats faster and can irritate the skin.",
+          "Wipe muddy paws and legs after walks, and take off sweaters and harnesses indoors so they don't rub the coat into tangles.",
+          "Look in the ears once a week and brush teeth at home if your dog will let you.",
+        ],
+      },
+      { type: "h2", text: "How a Full-Service Groom Fits In" },
+      {
+        type: "p",
+        text: `At Bow Wags, a full-service groom is a complete appointment handled by one groomer from start to finish, for all breeds. It includes a bath with shampoo chosen for your dog's coat and skin, a complete blow-dry, brush-out and de-matting, a haircut styled to breed standard or to the length you prefer, nails trimmed and smoothed with a grinder, ear cleaning, teeth brushing, anal gland expression, a sanitary trim, and a paw pad trim. ${groomer.name}, who has groomed at Bow Wags since ${groomer.since}, can help you pick a length and a schedule that fit your dog's coat and how much brushing you'll realistically do at home.`,
+      },
+      { type: "h2", text: "When to Check With Your Vet" },
+      {
+        type: "p",
+        text: "A regular groom is a good chance to notice changes, but it isn't a substitute for veterinary care. If your dog has red or flaky skin, bald patches, a strong smell from the skin or ears, constant scratching or licking, or a new lump you find while brushing, have your vet take a look rather than waiting for the next grooming appointment.",
+      },
+      {
+        type: "p",
+        text: `Grooming at Bow Wags is booked by phone, with no temperament test needed. Because pricing depends on breed, size, and coat condition, call ${business.phoneDisplay} for current rates and to put your dog on a regular grooming schedule.`,
+      },
+    ],
+    relatedServiceSlugs: ["dog-grooming"],
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {

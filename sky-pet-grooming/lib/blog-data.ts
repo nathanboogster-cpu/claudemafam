@@ -771,6 +771,91 @@ const servicePosts: BlogPost[] = [
       ...closeService("your puppy"),
     ],
   },
+  {
+    slug: "pomeranian-grooming-guide",
+    service: "full-dog-grooming",
+    title: "Pomeranian Grooming: Keeping a Big Coat Mat-Free (and Why Not to Shave It)",
+    metaDescription:
+      "How to groom a Pomeranian: where the double coat mats, how to brush it at home, which trims work, why a close shave is risky, and what to book.",
+    excerpt: "A Pomeranian is a small dog wearing a very big coat. Here's how to keep it fluffy and mat-free, which trims work, and why a shave-down is a last resort.",
+    eyebrow: "Full Dog Grooming",
+    publishedAt: "2027-01-01",
+    photo: "fluffy-pomeranian",
+    body: [
+      {
+        type: "p",
+        text: "Pomeranians are one of the most recognizable small dogs on the Peninsula, and most of that is coat. Under all that fluff is a dog that often weighs well under ten pounds. The coat is what makes a Pom look like a Pom, and it's also what gets them into trouble: it's thick, it sheds, and the places it mats are easy to miss until a brush won't go through.",
+      },
+      { type: "h2", text: "How the Pomeranian Coat Works" },
+      {
+        type: "p",
+        text: "A Pomeranian has a double coat. Underneath is a dense, soft, cottony undercoat, and on top is a longer, straighter outer coat that stands out from the body. The undercoat is what gives a Pom that puffed-up look, and it's also what sheds. Loose undercoat doesn't always fall out on its own. It gets caught in the outer coat, packs down, and turns into mats close to the skin.",
+      },
+      { type: "h2", text: "Where Poms Mat First" },
+      {
+        type: "list",
+        items: [
+          "Behind the ears, where the hair is fine and soft.",
+          "The mane around the neck and chest, especially under a collar or harness.",
+          "The armpits, where the front legs rub against the coat with every step.",
+          "The \"pants\" on the back of the hind legs, and around the rear.",
+          "The tail, which is carried over the back and collects tangles from the coat it rests on.",
+          "Between the toes, where fur balls up and picks up dirt.",
+        ],
+      },
+      { type: "h2", text: "Why a Close Shave Is a Last Resort" },
+      {
+        type: "p",
+        text: "It's tempting to shave a Pom short to cut down on shedding or brushing. It rarely works out the way owners hope. The outer coat protects the skin from sun and weather, and a double coat clipped down to the skin can grow back slowly, unevenly, or with more fluffy undercoat than outer coat. Some Pomeranians are known for hair that takes a very long time to come back after a close shave. Shaving also doesn't stop shedding. It just makes the hairs shorter.",
+      },
+      {
+        type: "p",
+        text: "The exception is a coat that is already matted tight to the skin. Brushing out heavy, packed mats is painful for a small dog, and a short clip lets the coat start fresh. If your Pom is getting there, tell us when you book so we can plan for it.",
+      },
+      { type: "h2", text: "Trims That Work for Pomeranians" },
+      {
+        type: "list",
+        items: [
+          "A natural tidy: the coat keeps its full length, with the feet, the rear, and the edges of the ears neatened and the outline rounded off. This is the look closest to the breed's natural shape.",
+          "A teddy bear trim: the coat is shortened and shaped evenly with scissors, with a round face and round feet. It's easier to brush than a full coat but still leaves the outer coat in place.",
+          "A sanitary trim around the rear and tidy feet between full grooms, to keep a long coat clean.",
+        ],
+      },
+      {
+        type: "p",
+        text: "When you book, tell us the look you like and how much brushing happens at home. A photo helps too.",
+      },
+      { type: "h2", text: "Brushing a Pom at Home" },
+      {
+        type: "list",
+        items: [
+          "Brush two or three times a week, and more when your Pom is dropping coat.",
+          "Use a slicker brush, then check with a metal comb. If the comb can't reach the skin, there's a tangle starting.",
+          "Try line brushing: part the coat with one hand, brush a small section from the skin outward, then move the part over. Brushing only the top layer leaves the undercoat packed underneath.",
+          "Mist the coat lightly with water or a dog-safe detangling spray first. Dry brushing breaks the outer coat and builds static.",
+          "Go gently. Small dogs have thin skin, and a slicker brush dragged too hard can scrape it.",
+          "Dry the coat all the way after a wet walk. On foggy Peninsula mornings, damp undercoat packs down and mats quickly.",
+        ],
+      },
+      { type: "h2", text: "What to Book for a Pomeranian" },
+      {
+        type: "list",
+        items: [
+          "A full dog groom covers the bath, haircut, ear cleaning and a nail trim, in packages sized from Small to XXLarge.",
+          "Add de-shedding when your Pom is shedding heavily. It brushes out the loose, fuzzy undercoat so less of it ends up on your floors and in new mats.",
+          `Add detangling (${formatPrice(30)}) if the coat has knots. Matted coats carry an extra ${formatPrice(30)} charge, so you'll know the price up front.`,
+          `Add teeth brushing (${formatPrice(10)}). Small breeds have small mouths with crowded teeth, and many owners find tartar builds up quickly.`,
+          `Between grooms, a nail trim can be booked on its own (${formatPrice(50)} for the first pet). Pomeranians are light enough that their nails rarely wear down by themselves.`,
+        ],
+      },
+      { type: "h2", text: "When to Check With Your Vet" },
+      {
+        type: "p",
+        text: "Grooming is a good chance to notice changes, but it isn't veterinary care. If your Pom has patches where the coat is thinning or not growing back, itchy, red or darkened skin, bad breath or red gums, red or smelly ears, or a cough or honking sound that keeps coming back, have your vet take a look.",
+      },
+      ...closeService("your Pomeranian"),
+    ],
+  },
 ];
 
 const areaPosts: BlogPost[] = [
