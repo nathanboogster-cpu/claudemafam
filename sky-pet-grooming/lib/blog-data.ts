@@ -22,6 +22,8 @@ export type BlogPost = {
   // links to that service page and the service page lists the post.
   relatedService?: ServiceKey;
   title: string;
+  // Optional <title> tag when it should differ from the on-page H1 (title).
+  seoTitle?: string;
   metaDescription: string;
   excerpt: string;
   eyebrow: string;
@@ -1318,8 +1320,9 @@ const areaPosts: BlogPost[] = [
     area: "san-francisco",
     relatedService: "cat-grooming",
     title: "Cat Grooming at Home: A Guide for San Francisco Cat Owners",
+    seoTitle: "Cat Grooming at Home in San Francisco | Sky Pet Grooming",
     metaDescription:
-      "Long-haired cats mat easily and hate car rides. Brushing tips, how to handle mats safely, and why mobile cat grooming suits San Francisco homes.",
+      "Mobile cat grooming at home in San Francisco's Sunset, Parkside, West Portal and Excelsior: cat grooms and baths at your door, plus brushing and mat tips.",
     excerpt: "Cats groom themselves, but many still need help. Brushing, mats, nails, and why skipping the carrier makes it easier.",
     eyebrow: "San Francisco",
     publishedAt: "2026-11-02",
@@ -1353,6 +1356,23 @@ const areaPosts: BlogPost[] = [
       {
         type: "p",
         text: "For most cats, the car ride and a noisy salon full of barking dogs are the most stressful part of grooming. With mobile grooming, there is no long drive across the city: the van parks at your door and your cat is home again right after.",
+      },
+      { type: "h2", text: "Booking a Cat Groomer in San Francisco" },
+      {
+        type: "p",
+        text: "Sky Pet Grooming grooms cats at home in San Francisco's southern and western neighborhoods: the Sunset, Parkside, Lakeshore, West Portal, St. Francis Wood, Ingleside, Glen Park and the Excelsior. The van comes up I-280 or Skyline Boulevard from our San Bruno base and parks at your door. For a cat, you can book:",
+      },
+      {
+        type: "list",
+        items: [
+          "Cat grooming, or a bath-only cat bath.",
+          "Detangling as an add-on, to work knots and tangles out of the coat.",
+          "A nail trim on its own, with no bath or groom needed.",
+        ],
+      },
+      {
+        type: "p",
+        text: `If you live elsewhere in the city, call ${PHONE} and we'll tell you whether we can reach you.`,
       },
       ...close("San Francisco"),
     ],

@@ -28,7 +28,7 @@ function postFromParam(slug: string): BlogPost {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const post = postFromParam((await params).slug);
-  return pageMetadata({ title: post.title, description: post.metaDescription, path: blogPostPath(post.slug) });
+  return pageMetadata({ title: post.seoTitle ?? post.title, description: post.metaDescription, path: blogPostPath(post.slug) });
 }
 
 function Block({ block }: { block: BlogBlock }) {
